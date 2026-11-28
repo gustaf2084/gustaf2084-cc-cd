@@ -1,103 +1,905 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>导航 · gustaf2084.cc.cd</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b0a09">
+<meta name="description" content="gustaf2084.cc.cd — 个人站点导航：咕咕唧唧、茵臣九华黄精、外星来信翻译表、深空当铺水商手册。">
+<title>gustaf2084.cc.cd · 站点索引</title>
 <style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #0b0a09;
+    --bg-elev: #13110f;
+    --surface: #171512;
+    --surface-hover: #1d1a16;
+    --border: rgba(242, 224, 190, 0.11);
+    --border-strong: rgba(242, 224, 190, 0.22);
+    --ink: #f3ede2;
+    --ink-2: #b8ae9e;
+    --ink-3: #7d7466;
+    --gold: #e7c88d;
+    --gold-soft: rgba(231, 200, 141, 0.14);
+    --serif: "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif SC", "SimSun", Georgia, serif;
+    --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+    --mono: ui-monospace, "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+    --radius-xl: 22px;
+    --radius-lg: 16px;
+    --radius-sm: 9px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html {
+    background: var(--bg);
+    color-scheme: dark;
+  }
+
   body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-    background: #f7f7f5;
-    color: #1a1a1a;
+    margin: 0;
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  /* 克制的环境微光与暗纹网格 */
+  .ambient {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background:
+      radial-gradient(760px 420px at 14% -4%, rgba(231, 200, 141, 0.11), transparent 68%),
+      radial-gradient(640px 440px at 88% 12%, rgba(125, 214, 208, 0.06), transparent 68%),
+      radial-gradient(700px 480px at 50% 105%, rgba(236, 139, 79, 0.06), transparent 65%);
+  }
+
+  .grid-overlay {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background-image:
+      linear-gradient(rgba(242, 224, 190, 0.028) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(242, 224, 190, 0.028) 1px, transparent 1px);
+    background-size: 64px 64px;
+    mask-image: radial-gradient(ellipse 75% 70% at 50% 25%, #000 35%, transparent 100%);
+    -webkit-mask-image: radial-gradient(ellipse 75% 70% at 50% 25%, #000 35%, transparent 100%);
+  }
+
+  .shell {
+    position: relative;
+    z-index: 1;
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 0 28px;
     min-height: 100vh;
     display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 24px;
-  }
-  .card {
-    background: #fff;
-    border: 1px solid #e8e8e4;
-    border-radius: 16px;
-    max-width: 520px;
-    width: 100%;
-    padding: 40px 32px;
-    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
-  }
-  h1 {
-    font-size: 24px;
-    font-weight: 700;
-    text-align: center;
-    margin-bottom: 8px;
-  }
-  .sub {
-    text-align: center;
-    font-size: 14px;
-    color: #888;
-    margin-bottom: 28px;
-  }
-  .links {
-    display: flex;
     flex-direction: column;
-    gap: 12px;
   }
-  .links a {
+
+  /* ── 顶栏 ── */
+  .topbar {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 16px 20px;
-    border-radius: 10px;
-    font-size: 16px;
+    gap: 16px;
+    padding: 18px 0 16px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .domain-mark {
+    display: inline-flex;
+    align-items: center;
+    gap: 11px;
+    color: var(--ink);
     text-decoration: none;
-    color: #1a1a1a;
-    background: #fafaf8;
-    border: 1px solid #e8e8e4;
-    transition: border-color 0.15s, background 0.15s;
+    font-family: var(--mono);
+    font-size: 13.5px;
+    letter-spacing: 0.04em;
   }
-  .links a:hover {
-    border-color: #ec8b4f;
-    background: #fff9f0;
+
+  .domain-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--gold);
+    box-shadow: 0 0 0 4px rgba(231, 200, 141, 0.16), 0 0 14px rgba(231, 200, 141, 0.55);
   }
-  .links a .name { font-weight: 600; }
-  .links a .desc { font-size: 13px; color: #999; }
-  .links a .arrow { color: #bbb; font-size: 18px; }
+
+  .topbar-meta {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    letter-spacing: 0.12em;
+    color: var(--ink-3);
+    text-transform: uppercase;
+  }
+
+  .meta-pill {
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: rgba(255, 255, 255, 0.02);
+    color: var(--gold);
+  }
+
+  /* ── 策展头区 ── */
+  .hero {
+    display: grid;
+    grid-template-columns: 1.35fr 0.65fr;
+    align-items: end;
+    gap: 28px;
+    padding: 26px 0 22px;
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+
+  .eyebrow::before {
+    content: "";
+    width: 24px;
+    height: 1px;
+    background: linear-gradient(90deg, var(--gold), transparent);
+  }
+
+  .hero h1 {
+    margin: 0;
+    font-family: var(--serif);
+    font-size: clamp(30px, 3.8vw, 44px);
+    font-weight: 600;
+    line-height: 1.18;
+    letter-spacing: 0.02em;
+    color: var(--ink);
+  }
+
+  .hero h1 span {
+    color: var(--gold);
+  }
+
+  .hero-desc {
+    margin: 10px 0 0;
+    max-width: 580px;
+    font-size: 14.5px;
+    line-height: 1.68;
+    color: var(--ink-2);
+  }
+
+  .hero-aside {
+    justify-self: end;
+    text-align: right;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-bottom: 4px;
+  }
+
+  .aside-stat {
+    display: inline-flex;
+    align-items: baseline;
+    justify-content: flex-end;
+    gap: 8px;
+    font-family: var(--mono);
+  }
+
+  .aside-stat strong {
+    font-size: 32px;
+    font-weight: 500;
+    color: var(--ink);
+    letter-spacing: -0.04em;
+    line-height: 1;
+  }
+
+  .aside-stat span {
+    font-size: 12px;
+    color: var(--ink-3);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .kbd-hint {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    color: var(--ink-3);
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 5px;
+  }
+
+  .kbd-hint kbd {
+    font-family: inherit;
+    font-size: 11px;
+    padding: 1px 6px;
+    border-radius: 5px;
+    border: 1px solid var(--border-strong);
+    background: rgba(255, 255, 255, 0.03);
+    color: var(--ink-2);
+  }
+
+  /* ── Bento 策展网格 ── */
+  .bento {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    padding-bottom: 28px;
+  }
+
+  .work-card {
+    --accent: #e7c88d;
+    --accent-rgb: 231, 200, 141;
+    --mx: 50%;
+    --my: 30%;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    color: inherit;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.035) 0%, rgba(255, 255, 255, 0.012) 100%), var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xl);
+    padding: 15px;
+    overflow: hidden;
+    transition:
+      transform 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 0.3s ease,
+      box-shadow 0.34s ease,
+      background-color 0.3s ease;
+    isolation: isolate;
+  }
+
+  /* 跟随鼠标的边缘柔和探照光 */
+  .work-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(420px circle at var(--mx) var(--my), rgba(var(--accent-rgb), 0.14), transparent 55%);
+    opacity: 0;
+    transition: opacity 0.35s ease;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .work-card::after {
+    content: "";
+    position: absolute;
+    inset: 0 18px auto 18px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(var(--accent-rgb), 0.55), transparent);
+    opacity: 0.35;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+  }
+
+  .work-card:hover,
+  .work-card:focus-visible {
+    transform: translateY(-4px);
+    border-color: rgba(var(--accent-rgb), 0.45);
+    background-color: var(--surface-hover);
+    box-shadow:
+      0 22px 46px rgba(0, 0, 0, 0.48),
+      0 0 0 1px rgba(var(--accent-rgb), 0.14) inset;
+    outline: none;
+  }
+
+  .work-card:hover::before,
+  .work-card:focus-visible::before {
+    opacity: 1;
+  }
+
+  .work-card:hover::after,
+  .work-card:focus-visible::after {
+    opacity: 1;
+  }
+
+  /* 专属色调 */
+  .card--gugu { --accent: #ec8b4f; --accent-rgb: 236, 139, 79; }
+  .card--yinchen { --accent: #d8a665; --accent-rgb: 216, 166, 101; }
+  .card--aliens { --accent: #ffe6b2; --accent-rgb: 255, 230, 178; }
+  .card--water { --accent: #9fe2b0; --accent-rgb: 159, 226, 176; }
+
+  /* ── 迷你视觉舞台 ── */
+  .stage {
+    position: relative;
+    z-index: 1;
+    height: 148px;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: border-color 0.3s ease;
+  }
+
+  .work-card:hover .stage {
+    border-color: rgba(var(--accent-rgb), 0.32);
+  }
+
+  .stage svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .work-card:hover .stage svg {
+    transform: scale(1.03);
+  }
+
+  .stage-index {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: rgba(11, 10, 9, 0.68);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: rgba(243, 237, 226, 0.88);
+    backdrop-filter: blur(8px);
+    z-index: 2;
+  }
+
+  .stage-chip {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: 0.08em;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: rgba(11, 10, 9, 0.68);
+    border: 1px solid rgba(var(--accent-rgb), 0.35);
+    color: var(--accent);
+    backdrop-filter: blur(8px);
+    z-index: 2;
+  }
+
+  .stage--gugu {
+    background:
+      radial-gradient(240px 150px at 82% 18%, rgba(236, 139, 79, 0.25), transparent 70%),
+      linear-gradient(155deg, #2d2219 0%, #1c1612 100%);
+  }
+
+  .stage--yinchen {
+    background:
+      radial-gradient(260px 150px at 22% 20%, rgba(226, 206, 168, 0.18), transparent 70%),
+      radial-gradient(200px 140px at 84% 78%, rgba(200, 35, 35, 0.16), transparent 70%),
+      linear-gradient(155deg, #241f18 0%, #16130f 100%);
+  }
+
+  .stage--aliens {
+    background:
+      radial-gradient(240px 150px at 50% 45%, rgba(255, 230, 178, 0.12), transparent 72%),
+      linear-gradient(160deg, #16130e 0%, #0c0b09 100%);
+  }
+
+  .stage--water {
+    background:
+      radial-gradient(260px 160px at 55% 45%, rgba(125, 214, 208, 0.18), transparent 70%),
+      linear-gradient(160deg, #102026 0%, #0b1418 100%);
+  }
+
+  /* ── 卡片主体信息 ── */
+  .card-body {
+    position: relative;
+    z-index: 1;
+    padding: 0 6px 4px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+
+  .card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 8px;
+  }
+
+  .card-title {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 650;
+    letter-spacing: 0.01em;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    gap: 9px;
+  }
+
+  .card-tag {
+    font-size: 11.5px;
+    font-weight: 500;
+    padding: 2px 9px;
+    border-radius: 999px;
+    color: var(--accent);
+    background: rgba(var(--accent-rgb), 0.11);
+    border: 1px solid rgba(var(--accent-rgb), 0.24);
+    white-space: nowrap;
+  }
+
+  .card-desc {
+    margin: 0 0 13px;
+    font-size: 13.5px;
+    line-height: 1.64;
+    color: var(--ink-2);
+    flex: 1;
+  }
+
+  .card-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-top: 11px;
+    border-top: 1px solid rgba(242, 224, 190, 0.08);
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--ink-3);
+  }
+
+  .card-path {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .card-path::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    opacity: 0.85;
+    flex: none;
+  }
+
+  .card-go {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--ink-2);
+    font-family: var(--sans);
+    font-size: 12.5px;
+    font-weight: 500;
+    transition: color 0.22s ease;
+    white-space: nowrap;
+  }
+
+  .card-go .arrow {
+    display: inline-block;
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .work-card:hover .card-go {
+    color: var(--accent);
+  }
+
+  .work-card:hover .card-go .arrow {
+    transform: translate(3px, -3px);
+  }
+
+  /* ── 页脚 ── */
+  .footer {
+    margin-top: auto;
+    padding: 22px 0 30px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    font-size: 12.5px;
+    color: var(--ink-3);
+  }
+
+  .footer-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--mono);
+  }
+
+  .footer-sep {
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: var(--gold);
+    opacity: 0.6;
+  }
+
+  /* ── 入场动效 ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero { animation: fadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both; }
+  .work-card { animation: fadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) both; }
+  .work-card:nth-child(1) { animation-delay: 0.06s; }
+  .work-card:nth-child(2) { animation-delay: 0.12s; }
+  .work-card:nth-child(3) { animation-delay: 0.18s; }
+  .work-card:nth-child(4) { animation-delay: 0.24s; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero, .work-card { animation: none; }
+    .work-card, .stage svg, .card-go .arrow { transition: none; }
+  }
+
+  /* ── 响应式适配 ── */
+  @media (max-width: 900px) {
+    .hero {
+      grid-template-columns: 1fr;
+      gap: 20px;
+      padding: 36px 0 30px;
+    }
+    .hero-aside {
+      justify-self: start;
+      text-align: left;
+      flex-direction: row;
+      align-items: center;
+      gap: 18px;
+    }
+    .kbd-hint { display: none; }
+    .bento {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .shell { padding: 0 18px; }
+    .topbar { padding: 18px 0 16px; }
+    .topbar-meta .meta-text { display: none; }
+    .hero { padding: 28px 0 24px; }
+    .hero h1 { font-size: 30px; }
+    .hero-desc { font-size: 14px; }
+    .work-card { padding: 14px; border-radius: 18px; }
+    .stage { height: 158px; margin-bottom: 14px; }
+    .card-title { font-size: 18px; }
+    .footer {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 18px 0 24px;
+    }
+  }
 </style>
 </head>
 <body>
-  <div class="card">
-    <h1>导航</h1>
-    <div class="sub">gustaf2084.cc.cd</div>
-    <div class="links">
-      <a href="/gugujiji.html">
-        <span>
-          <span class="name">🐥 咕咕唧唧</span><br>
-          <span class="desc">群聊 AI 小助手</span>
-        </span>
-        <span class="arrow">›</span>
+  <div class="ambient" aria-hidden="true"></div>
+  <div class="grid-overlay" aria-hidden="true"></div>
+
+  <div class="shell">
+    <header class="topbar">
+      <a class="domain-mark" href="/" aria-label="gustaf2084.cc.cd 首页">
+        <span class="domain-dot" aria-hidden="true"></span>
+        <span>gustaf2084.cc.cd</span>
       </a>
-      <a href="/yinchen/">
-        <span>
-          <span class="name">茵臣九华黄精</span><br>
-          <span class="desc">九华黄精 · 系列产品</span>
-        </span>
-        <span class="arrow">›</span>
+      <div class="topbar-meta">
+        <span class="meta-text">PERSONAL ARCHIVE</span>
+        <span class="meta-pill">04 PAGES</span>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div>
+        <div class="eyebrow">CURATED INDEX · 2026</div>
+        <h1>一方站台，<span>四处风景</span></h1>
+        <p class="hero-desc">
+          收纳于 gustaf2084.cc.cd 的四个独立专题页面——从温暖的群聊 AI 伙伴、九华山道地风物官网，到七腕海洋文明的异星译表与深空净水实验台。
+        </p>
+      </div>
+      <div class="hero-aside">
+        <div class="aside-stat">
+          <strong>04</strong>
+          <span>专题网页</span>
+        </div>
+        <div class="kbd-hint">按 <kbd>1</kbd>–<kbd>4</kbd> 快速直达</div>
+      </div>
+    </section>
+
+    <main class="bento" aria-label="子站点列表">
+      <!-- 01 咕咕唧唧 -->
+      <a class="work-card card--gugu" href="/gugujiji.html" data-key="1">
+        <div class="stage stage--gugu" aria-hidden="true">
+          <span class="stage-index">01</span>
+          <span class="stage-chip">ASTRBOT · AI</span>
+          <svg viewBox="0 0 480 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="gugu-paper" x1="120" y1="24" x2="360" y2="180" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#FFFDF9"/>
+                <stop offset="1" stop-color="#F8EFE2"/>
+              </linearGradient>
+              <linearGradient id="gugu-bar" x1="115" y1="28" x2="365" y2="28" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#CC6628"/>
+                <stop offset="0.55" stop-color="#EC8B4F"/>
+                <stop offset="1" stop-color="#F2C087"/>
+              </linearGradient>
+            </defs>
+            <!-- 背景点阵 -->
+            <g opacity="0.16" fill="#EC8B4F">
+              <circle cx="48" cy="48" r="1.5"/><circle cx="72" cy="48" r="1.5"/><circle cx="48" cy="72" r="1.5"/><circle cx="72" cy="72" r="1.5"/>
+              <circle cx="408" cy="136" r="1.5"/><circle cx="432" cy="136" r="1.5"/><circle cx="408" cy="160" r="1.5"/><circle cx="432" cy="160" r="1.5"/>
+            </g>
+            <!-- 暖色纸张微缩卡 -->
+            <rect x="112" y="24" width="256" height="154" rx="14" fill="url(#gugu-paper)" stroke="#E6D2BA" stroke-width="1.2"/>
+            <rect x="112" y="24" width="256" height="5" rx="2.5" fill="url(#gugu-bar)"/>
+            <!-- 头部徽章 -->
+            <rect x="130" y="42" width="32" height="32" rx="10" fill="#FFE6C9" stroke="#EC8B4F" stroke-opacity="0.4"/>
+            <!-- 简洁可爱小鸡轮廓 -->
+            <circle cx="146" cy="59" r="8.5" fill="#F6B94E"/>
+            <circle cx="143.2" cy="57.2" r="1.2" fill="#3A2A1E"/>
+            <circle cx="148.8" cy="57.2" r="1.2" fill="#3A2A1E"/>
+            <path d="M144.5 60.5L146 62.6L147.5 60.5H144.5Z" fill="#D96524"/>
+            <circle cx="160" cy="72" r="4" fill="#4EC468" stroke="#FFFDF9" stroke-width="1.6"/>
+            <!-- 模拟标题与标签 -->
+            <rect x="172" y="47" width="66" height="8" rx="4" fill="#3A312A" fill-opacity="0.82"/>
+            <rect x="244" y="46" width="40" height="10" rx="5" fill="#EC8B4F" fill-opacity="0.22"/>
+            <rect x="172" y="61" width="96" height="5" rx="2.5" fill="#998E83" fill-opacity="0.5"/>
+            <!-- 模拟 Markdown 正文与引用块 -->
+            <rect x="130" y="88" width="212" height="6" rx="3" fill="#5E554E" fill-opacity="0.34"/>
+            <rect x="130" y="101" width="176" height="6" rx="3" fill="#5E554E" fill-opacity="0.24"/>
+            <rect x="130" y="118" width="220" height="22" rx="7" fill="#EC8B4F" fill-opacity="0.1"/>
+            <rect x="130" y="118" width="3.5" height="22" rx="1.75" fill="#EC8B4F"/>
+            <rect x="142" y="126" width="138" height="5.5" rx="2.75" fill="#CC6628" fill-opacity="0.65"/>
+            <!-- 底栏微型装饰 -->
+            <rect x="130" y="152" width="60" height="4.5" rx="2.25" fill="#998E83" fill-opacity="0.45"/>
+            <rect x="302" y="152" width="48" height="4.5" rx="2.25" fill="#998E83" fill-opacity="0.35"/>
+          </svg>
+        </div>
+        <div class="card-body">
+          <div class="card-head">
+            <h2 class="card-title">咕咕唧唧</h2>
+            <span class="card-tag">群聊 AI 助手</span>
+          </div>
+          <p class="card-desc">
+            基于 AstrBot 的群聊智能伙伴，聊天答疑、检索资料，长回复自动排版为暖杏纸面图文卡片，内置 Markdown 与公式实时预览工坊。
+          </p>
+          <div class="card-foot">
+            <span class="card-path">/gugujiji.html</span>
+            <span class="card-go">进入卡片页 <span class="arrow">↗</span></span>
+          </div>
+        </div>
       </a>
-      <a href="/aliens/">
-        <span>
-          <span class="name">外星来信翻译表</span><br>
-          <span class="desc">外星来信 · 翻译对照</span>
-        </span>
-        <span class="arrow">›</span>
+
+      <!-- 02 茵臣九华黄精 -->
+      <a class="work-card card--yinchen" href="/yinchen/" data-key="2">
+        <div class="stage stage--yinchen" aria-hidden="true">
+          <span class="stage-index">02</span>
+          <span class="stage-chip">30°N · BRAND</span>
+          <svg viewBox="0 0 480 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="yc-mist" x1="0" y1="120" x2="480" y2="120" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#E5D3B3" stop-opacity="0.02"/>
+                <stop offset="0.5" stop-color="#E5D3B3" stop-opacity="0.18"/>
+                <stop offset="1" stop-color="#E5D3B3" stop-opacity="0.03"/>
+              </linearGradient>
+              <linearGradient id="yc-peak1" x1="240" y1="68" x2="240" y2="200" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#5B503E" stop-opacity="0.65"/>
+                <stop offset="1" stop-color="#191611" stop-opacity="0.95"/>
+              </linearGradient>
+              <linearGradient id="yc-peak2" x1="240" y1="108" x2="240" y2="200" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#3E3629" stop-opacity="0.88"/>
+                <stop offset="1" stop-color="#13100D"/>
+              </linearGradient>
+            </defs>
+            <!-- 远山层峦 -->
+            <path d="M0 164C54 134 92 98 148 118C194 135 232 68 292 84C344 98 394 128 480 96V200H0V164Z" fill="url(#yc-peak1)"/>
+            <path d="M0 176C78 156 132 118 204 136C262 150 326 112 396 132C434 143 458 148 480 142V200H0V176Z" fill="url(#yc-peak2)"/>
+            <!-- 云雾丝带 -->
+            <ellipse cx="250" cy="146" rx="220" ry="26" fill="url(#yc-mist)"/>
+            <!-- 细金宣纸框 -->
+            <rect x="64" y="26" width="352" height="148" rx="2" stroke="#D8A665" stroke-opacity="0.22" stroke-dasharray="3 4"/>
+            <!-- 竖排汉字视觉意象 -->
+            <text x="150" y="50" fill="#EFE4CE" font-family="Songti SC, STSong, Noto Serif SC, serif" font-size="21" letter-spacing="2" writing-mode="tb">九华黄精</text>
+            <text x="116" y="54" fill="#B9A686" font-family="Songti SC, STSong, Noto Serif SC, serif" font-size="11" letter-spacing="2" writing-mode="tb">北纬三十度道地</text>
+            <!-- 朱砂印章 -->
+            <rect x="316" y="54" width="46" height="46" rx="6" fill="#C42525" fill-opacity="0.92"/>
+            <rect x="320" y="58" width="38" height="38" rx="3.5" stroke="#F7E4C6" stroke-opacity="0.55" stroke-width="1"/>
+            <text x="339" y="84" text-anchor="middle" fill="#FFF7EA" font-family="Songti SC, STSong, Noto Serif SC, serif" font-size="17" font-weight="700">茵臣</text>
+            <!-- 坐标微注 -->
+            <text x="339" y="122" text-anchor="middle" fill="#D8A665" fill-opacity="0.72" font-family="ui-monospace, monospace" font-size="9.5" letter-spacing="2">YINCHEN</text>
+          </svg>
+        </div>
+        <div class="card-body">
+          <div class="card-head">
+            <h2 class="card-title">茵臣九华黄精</h2>
+            <span class="card-tag">品牌官网</span>
+          </div>
+          <p class="card-desc">
+            安徽茵臣健康产业品牌展示站，呈现北纬 30° 九华山道地生态基地、地/藏/礼赠产品矩阵与水墨云雾交互体验。
+          </p>
+          <div class="card-foot">
+            <span class="card-path">/yinchen/</span>
+            <span class="card-go">访问官网 <span class="arrow">↗</span></span>
+          </div>
+        </div>
       </a>
-      <a href="/water-merchant-guide.html">
-        <span>
-          <span class="name">💧 水商手册</span><br>
-          <span class="desc">深空当铺 · 净水计算器</span>
-        </span>
-        <span class="arrow">›</span>
+
+      <!-- 03 外星来信翻译表 -->
+      <a class="work-card card--aliens" href="/aliens/" data-key="3">
+        <div class="stage stage--aliens" aria-hidden="true">
+          <span class="stage-index">03</span>
+          <span class="stage-chip">1,418 GLYPHS</span>
+          <svg viewBox="0 0 480 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- 星盘经纬圆环 -->
+            <circle cx="240" cy="100" r="76" stroke="#FFE6B2" stroke-opacity="0.1" stroke-dasharray="2 5"/>
+            <circle cx="240" cy="100" r="118" stroke="#FFE6B2" stroke-opacity="0.06"/>
+            <path d="M40 100H440" stroke="#FFE6B2" stroke-opacity="0.06"/>
+            <!-- 4 枚风格化异星铭文石板单元 -->
+            <g stroke="#FFE6B2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <!-- 铭文 1: 七辐"人"意象 -->
+              <rect x="64" y="54" width="76" height="92" rx="10" fill="#17140E" stroke="#FFE6B2" stroke-opacity="0.2" stroke-width="1"/>
+              <g transform="translate(102, 92)">
+                <circle cx="0" cy="-14" r="7"/>
+                <path d="M0 -7V18M0 -2L-15 10M0 -2L15 10M0 4L-11 18M0 4L11 18M-12 -14H-18M12 -14H18"/>
+              </g>
+              <text x="102" y="134" text-anchor="middle" fill="#B89C63" stroke="none" font-family="ui-monospace, monospace" font-size="9">PERSON</text>
+
+              <!-- 铭文 2: 几何肯定/存在 -->
+              <rect x="158" y="44" width="76" height="112" rx="10" fill="#1D1810" stroke="#FFE6B2" stroke-opacity="0.4" stroke-width="1.1"/>
+              <g transform="translate(196, 94)">
+                <path d="M16 -20H-16V20H16M-16 0H10"/>
+                <circle cx="14" cy="0" r="2.2" fill="#FFE6B2"/>
+              </g>
+              <text x="196" y="142" text-anchor="middle" fill="#FFE6B2" stroke="none" font-family="ui-monospace, monospace" font-size="9">BE · #009</text>
+
+              <!-- 铭文 3: 海洋/水流 -->
+              <rect x="252" y="54" width="76" height="92" rx="10" fill="#17140E" stroke="#FFE6B2" stroke-opacity="0.2" stroke-width="1"/>
+              <g transform="translate(290, 92)">
+                <path d="M-16 -10L-8 -18L0 -10L8 -18L16 -10M-16 4L-8 -4L0 4L8 -4L16 4M-14 16H14"/>
+              </g>
+              <text x="290" y="134" text-anchor="middle" fill="#B89C63" stroke="none" font-family="ui-monospace, monospace" font-size="9">OCEAN</text>
+
+              <!-- 铭文 4: 对偶/双菱 -->
+              <rect x="346" y="54" width="76" height="92" rx="10" fill="#17140E" stroke="#FFE6B2" stroke-opacity="0.2" stroke-width="1"/>
+              <g transform="translate(384, 92)">
+                <path d="M-12 0L0 -15L12 0L0 15Z"/>
+                <path d="M-18 -14V14M18 -14V14" stroke-opacity="0.55"/>
+              </g>
+              <text x="384" y="134" text-anchor="middle" fill="#B89C63" stroke="none" font-family="ui-monospace, monospace" font-size="9">AFTER</text>
+            </g>
+          </svg>
+        </div>
+        <div class="card-body">
+          <div class="card-head">
+            <h2 class="card-title">外星来信翻译表</h2>
+            <span class="card-tag">解密辞典</span>
+          </div>
+          <p class="card-desc">
+            《Message From Aliens》全量 1418 词条字形辞典，支持按主题、按字根检索、词条卡片画廊与 TRAPPIST-1 e 文明考据档案。
+          </p>
+          <div class="card-foot">
+            <span class="card-path">/aliens/</span>
+            <span class="card-go">翻阅译表 <span class="arrow">↗</span></span>
+          </div>
+        </div>
       </a>
-    </div>
+
+      <!-- 04 水商手册 -->
+      <a class="work-card card--water" href="/water-merchant-guide.html" data-key="4">
+        <div class="stage stage--water" aria-hidden="true">
+          <span class="stage-index">04</span>
+          <span class="stage-chip">99.90% PURE</span>
+          <svg viewBox="0 0 480 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="wt-area" x1="0" y1="68" x2="0" y2="164" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#B7E6A2" stop-opacity="0.28"/>
+                <stop offset="1" stop-color="#B7E6A2" stop-opacity="0"/>
+              </linearGradient>
+              <linearGradient id="wt-tank" x1="0" y1="44" x2="0" y2="140" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#7DD6D0" stop-opacity="0.32"/>
+                <stop offset="1" stop-color="#7DD6D0" stop-opacity="0.04"/>
+              </linearGradient>
+            </defs>
+            <!-- 仪器底格 -->
+            <g stroke="#2C4950" stroke-opacity="0.45" stroke-width="0.8">
+              <path d="M40 44H440M40 84H440M40 124H440M40 164H440"/>
+              <path d="M90 24V176M190 24V176M290 24V176M390 24V176"/>
+            </g>
+            <!-- 左侧净水器简图 -->
+            <rect x="64" y="46" width="82" height="106" rx="6" fill="#0F1F25" stroke="#7DD6D0" stroke-width="1.3"/>
+            <rect x="74" y="56" width="38" height="11" rx="2" stroke="#7DD6D0" stroke-opacity="0.6"/>
+            <path d="M80 61.5H100" stroke="#B7E6A2" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="130" cy="61.5" r="3.5" fill="#B7E6A2"/>
+            <rect x="74" y="76" width="62" height="64" rx="2" fill="url(#wt-tank)" stroke="#487374"/>
+            <path d="M84 86H126V130H84Z" stroke="#7DD6D0" stroke-opacity="0.5"/>
+            <path d="M105 86V130M84 108H126" stroke="#7DD6D0" stroke-opacity="0.35"/>
+            <!-- 连接流向 -->
+            <path d="M154 102H192M186 96L193 102L186 108" stroke="#7DD6D0" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- 右侧纯度曲线监控 -->
+            <rect x="206" y="46" width="210" height="106" rx="6" fill="#0D191E" stroke="#2D4A50"/>
+            <path d="M222 72H400" stroke="#B7E6A2" stroke-opacity="0.35" stroke-dasharray="3 4"/>
+            <path d="M222 138C252 132 276 94 314 81C346 70 374 71 400 70V144H222V138Z" fill="url(#wt-area)"/>
+            <path d="M222 138C252 132 276 94 314 81C346 70 374 71 400 70" stroke="#B7E6A2" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="222" cy="138" r="3.5" fill="#EDC88D"/>
+            <circle cx="314" cy="81" r="3.5" fill="#7DD6D0"/>
+            <circle cx="400" cy="70" r="4" fill="#B7E6A2"/>
+            <text x="222" y="63" fill="#8AA6A8" font-family="ui-monospace, monospace" font-size="9">PURITY CURVE · OVERNIGHT</text>
+            <text x="398" y="63" text-anchor="end" fill="#B7E6A2" font-family="ui-monospace, monospace" font-size="9">100.0%</text>
+            <text x="105" y="168" text-anchor="middle" fill="#7DD6D0" fill-opacity="0.8" font-family="ui-monospace, monospace" font-size="9">UNIT 06</text>
+          </svg>
+        </div>
+        <div class="card-body">
+          <div class="card-head">
+            <h2 class="card-title">水商手册</h2>
+            <span class="card-tag">深空当铺</span>
+          </div>
+          <p class="card-desc">
+            《深空当铺》交互式净水器逐晚试算工具，含铁锈水性能门槛速查、质量纯度上限分档、净水工具分工与社区公式核对。
+          </p>
+          <div class="card-foot">
+            <span class="card-path">/water-merchant-guide.html</span>
+            <span class="card-go">打开计算器 <span class="arrow">↗</span></span>
+          </div>
+        </div>
+      </a>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-left">
+        <span>GUSTAF2084.CC.CD</span>
+        <span class="footer-sep" aria-hidden="true"></span>
+        <span>STATIC PAGES INDEX</span>
+      </div>
+      <div>四个独立专题 · 各自完整保留风格与功能</div>
+    </footer>
   </div>
+
+  <script>
+    (function () {
+      const cards = document.querySelectorAll('.work-card');
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      if (!reduceMotion) {
+        cards.forEach((card) => {
+          card.addEventListener('pointermove', (e) => {
+            const rect = card.getBoundingClientRect();
+            card.style.setProperty('--mx', (e.clientX - rect.left) + 'px');
+            card.style.setProperty('--my', (e.clientY - rect.top) + 'px');
+          });
+        });
+      }
+
+      // 键盘数字 1-4 快速跳转对应页面
+      document.addEventListener('keydown', (e) => {
+        if (e.metaKey || e.ctrlKey || e.altKey) return;
+        const tag = (e.target && e.target.tagName) || '';
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+        const target = document.querySelector('.work-card[data-key="' + e.key + '"]');
+        if (target) {
+          e.preventDefault();
+          window.location.href = target.getAttribute('href');
+        }
+      });
+    })();
+  </script>
 </body>
 </html>

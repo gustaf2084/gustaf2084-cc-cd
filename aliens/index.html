@@ -3,152 +3,1066 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>外星来信翻译表</title>
-<meta name="description" content="Message From Aliens 外星文字翻译表。">
+<meta name="theme-color" content="#0a0908">
+<title>外星来信 · 翻译表</title>
+<meta name="description" content="Message From Aliens 外星文字翻译表：1418 词条全量字形对照、按主题与字根检索、七腕头足类文明考据。">
 <style>
 :root {
-  --bg: #0d0c0a;
-  --panel: #16140f;
-  --line: #2c271d;
-  --text: #e9e2d3;
-  --muted: #9a9080;
+  --bg: #0a0908;
+  --bg-2: #12100d;
+  --panel: #16130f;
+  --panel-2: #1c1812;
+  --panel-hover: #221d15;
+  --line: rgba(255, 230, 178, 0.12);
+  --line-strong: rgba(255, 230, 178, 0.24);
+  --text: #eee7d8;
+  --text-2: #cfc5b3;
+  --muted: #938876;
   --gold: #ffe6b2;
-  --gold-dim: #b89c63;
+  --gold-dim: #c6a96c;
+  --gold-soft: rgba(255, 230, 178, 0.11);
   --guess: #8fc7a8;
-  --unk: #d28c7a;
+  --guess-bg: rgba(143, 199, 168, 0.12);
+  --unk: #e2907c;
+  --unk-bg: rgba(226, 144, 124, 0.12);
+  --serif: "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif SC", Georgia, serif;
+  --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, sans-serif;
+  --mono: ui-monospace, "JetBrains Mono", Consolas, "SF Mono", Menlo, monospace;
 }
-* { box-sizing: border-box; }
-html { scroll-padding-top: 150px; }
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  background: var(--bg);
+  color-scheme: dark;
+  scroll-behavior: smooth;
+  scroll-padding-top: 156px;
+}
+
 body {
-  margin: 0; background: var(--bg); color: var(--text);
-  font: 15px/1.6 "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", system-ui, sans-serif;
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(880px 420px at 12% -5%, rgba(255, 230, 178, 0.085), transparent 68%),
+    radial-gradient(660px 380px at 88% 4%, rgba(143, 199, 168, 0.05), transparent 68%),
+    var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
 }
+
 a { color: var(--gold); text-decoration: none; }
 a:hover { text-decoration: underline; }
-.wrap { max-width: 1180px; margin: 0 auto; padding: 0 16px; }
-header { padding: 28px 0 8px; }
-h1 { margin: 0; font-size: 26px; color: var(--gold); letter-spacing: 2px; font-weight: 600; }
-.sub { color: var(--muted); margin-top: 4px; }
-.stats { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
-.stat { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 6px 12px; }
-.stat b { color: var(--gold); font-size: 18px; margin-right: 4px; }
-details { margin: 14px 0 4px; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 8px 14px; }
-summary { cursor: pointer; color: var(--gold-dim); }
-details ul { margin: 8px 0 4px; padding-left: 20px; color: #cfc6b5; }
-details li { margin: 3px 0; }
-.bar {
-  position: sticky; top: 0; z-index: 5; background: rgba(13, 12, 10, .96);
-  border-bottom: 1px solid var(--line); padding: 10px 0; backdrop-filter: blur(4px);
+button, input { font-family: inherit; }
+button:focus-visible, a:focus-visible, input:focus-visible, summary:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
 }
-.bar .wrap { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-#q {
-  flex: 1 1 220px; min-width: 0; background: var(--panel); color: var(--text); border: 1px solid var(--line);
-  border-radius: 8px; padding: 8px 12px; font: inherit; outline: none;
+
+.wrap { max-width: 1240px; margin: 0 auto; padding: 0 22px; }
+
+/* ── 顶栏返回条 ── */
+.topnav {
+  border-bottom: 1px solid var(--line);
+  background: rgba(10, 9, 8, 0.82);
+  backdrop-filter: blur(12px);
 }
-#q:focus { border-color: var(--gold-dim); }
-.chips { display: flex; flex-wrap: wrap; gap: 6px; width: 100%; }
-.chip {
-  background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 999px;
-  padding: 3px 11px; font: inherit; font-size: 13px; cursor: pointer;
+.topnav .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 12px;
+  padding-bottom: 12px;
 }
-.chip span { color: var(--muted); margin-left: 5px; font-size: 12px; }
-.chip.on { border-color: var(--gold); color: var(--gold); }
-label.tog { color: var(--muted); font-size: 13px; display: flex; align-items: center; gap: 4px; cursor: pointer; white-space: nowrap; }
-#count { color: var(--muted); font-size: 13px; white-space: nowrap; }
-section { margin: 26px 0; }
-h2 { font-size: 18px; color: var(--gold); margin: 0 0 8px; font-weight: 600; }
-h2 small { color: var(--muted); font-size: 13px; margin-left: 8px; font-weight: normal; }
-table { width: 100%; border-collapse: collapse; }
-th { text-align: left; color: var(--muted); font-weight: normal; font-size: 13px; padding: 6px 8px; border-bottom: 1px solid var(--line); }
-td { padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: middle; }
-tr:target td { background: #2a2313; }
-td.no { color: var(--muted); font-size: 12px; width: 36px; }
-td.g { width: 72px; }
-td.g img { display: block; margin: 0 auto; }
-td.m { font-size: 17px; color: var(--gold); white-space: nowrap; }
-.unk { color: var(--muted); }
-.tag { font-size: 11px; border-radius: 4px; padding: 0 5px; margin-left: 6px; vertical-align: 2px; border: 1px solid; }
-.tag.guess { color: var(--guess); border-color: var(--guess); }
-.tag.unk-t { color: var(--unk); border-color: var(--unk); }
-.hide { display: none !important; }
-footer { color: var(--muted); font-size: 12px; padding: 20px 0 40px; border-top: 1px solid var(--line); margin-top: 30px; }
-@media (max-width: 760px) {
-  thead { display: none; }
-  table, tbody { display: block; }
-  tr {
-    display: grid; grid-template-columns: auto 1fr; column-gap: 12px; row-gap: 2px;
-    padding: 10px 0; border-bottom: 1px solid var(--line);
-  }
-  td { border: 0; padding: 0; }
-  td.no { display: none; }
-  td.g { grid-row: span 2; width: 60px; align-self: center; }
-  td.m { white-space: normal; }
-  .chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
-  .chips::-webkit-scrollbar { display: none; }
-  .chip { flex: none; }
-  html { scroll-padding-top: 190px; }
+.back-home {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.02);
+  color: var(--text-2);
+  font-size: 13px;
+  text-decoration: none;
+  transition: border-color 0.2s, color 0.2s, transform 0.2s;
 }
-details.alien { padding: 10px 16px; }
-details.alien summary { color: var(--gold); font-weight: 600; }
-details.alien p { margin: 10px 0; color: #cfc6b5; line-height: 1.75; max-width: 54em; }
-details.alien b { color: var(--text); font-weight: 600; }
-details.alien p.lead { color: var(--gold); font-size: 16px; margin-top: 12px; }
-.facts { display: grid; grid-template-columns: max-content 1fr max-content; gap: 4px 16px; margin: 10px 0 14px; max-width: 760px;
-         padding: 10px 12px; border: 1px solid var(--line); border-radius: 6px; font-size: 14px; color: #cfc6b5; }
+.back-home:hover {
+  border-color: var(--gold-dim);
+  color: var(--gold);
+  text-decoration: none;
+  transform: translateX(-2px);
+}
+.topnav-tag {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+/* ── 头部档案区 ── */
+header.hero {
+  padding: 34px 0 18px;
+}
+.hero-top {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: var(--gold-dim);
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+.hero-eyebrow::before {
+  content: "";
+  width: 20px;
+  height: 1px;
+  background: var(--gold-dim);
+}
+h1 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(28px, 3.6vw, 40px);
+  color: var(--gold);
+  letter-spacing: 0.06em;
+  font-weight: 600;
+  line-height: 1.2;
+}
+.sub {
+  color: var(--muted);
+  margin-top: 8px;
+  font-size: 14.5px;
+}
+
+/* 可交互统计指标卡 */
+.stats {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.stat {
+  appearance: none;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 7px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.028), rgba(255, 255, 255, 0.008)), var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 9px 14px;
+  color: var(--text-2);
+  font-size: 13px;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s, transform 0.2s;
+}
+.stat:hover {
+  border-color: var(--gold-dim);
+  transform: translateY(-1px);
+}
+.stat.is-active {
+  border-color: var(--gold);
+  background: rgba(255, 230, 178, 0.12);
+  box-shadow: 0 0 0 1px rgba(255, 230, 178, 0.14) inset;
+}
+.stat i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  align-self: center;
+  background: var(--gold);
+}
+.stat[data-st-filter="已确认"] i { background: #d7c086; }
+.stat[data-st-filter="推测"] i { background: var(--guess); }
+.stat[data-st-filter="待确认"] i { background: var(--unk); }
+.stat b {
+  font-family: var(--mono);
+  color: var(--gold);
+  font-size: 19px;
+  font-weight: 600;
+}
+.stat[data-st-filter="推测"] b { color: var(--guess); }
+.stat[data-st-filter="待确认"] b { color: var(--unk); }
+
+/* ── 外星种族考据卷宗 ── */
+details.alien {
+  margin: 22px 0 6px;
+  background: linear-gradient(180deg, rgba(255, 230, 178, 0.035) 0%, rgba(255, 255, 255, 0.01) 100%), var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  overflow: hidden;
+  transition: border-color 0.25s;
+}
+details.alien[open] {
+  border-color: var(--line-strong);
+}
+details.alien summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  user-select: none;
+}
+details.alien summary::-webkit-details-marker { display: none; }
+details.alien summary:hover {
+  background: rgba(255, 230, 178, 0.03);
+}
+.alien-sum-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.alien-badge {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  padding: 3px 8px;
+  border-radius: 6px;
+  color: var(--gold);
+  background: var(--gold-soft);
+  border: 1px solid rgba(255, 230, 178, 0.22);
+}
+.alien-sum-title {
+  color: var(--gold);
+  font-weight: 650;
+  font-size: 15.5px;
+}
+.alien-sum-preview {
+  font-size: 13px;
+  color: var(--muted);
+}
+.alien-sum-toggle {
+  font-size: 12.5px;
+  color: var(--gold-dim);
+  white-space: nowrap;
+  flex: none;
+}
+details.alien[open] .alien-sum-toggle {
+  color: var(--gold);
+}
+
+.alien-body {
+  padding: 4px 20px 22px;
+  border-top: 1px solid var(--line);
+}
+details.alien p.lead {
+  color: var(--gold);
+  font-size: 16px;
+  line-height: 1.75;
+  margin: 16px 0 12px;
+  padding: 13px 16px;
+  background: rgba(255, 230, 178, 0.055);
+  border-left: 3px solid var(--gold);
+  border-radius: 4px 10px 10px 4px;
+  max-width: none;
+}
+details.alien p {
+  margin: 11px 0;
+  color: var(--text-2);
+  line-height: 1.85;
+  max-width: 68em;
+}
+details.alien b {
+  color: var(--gold);
+  font-weight: 650;
+}
+details.alien code {
+  font-family: var(--mono);
+  font-size: 13px;
+  padding: 1px 6px;
+  border-radius: 5px;
+  background: rgba(255, 230, 178, 0.07);
+  border: 1px solid var(--line);
+  color: var(--gold);
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: max-content 1fr max-content;
+  gap: 8px 18px;
+  margin: 16px 0 18px;
+  max-width: 860px;
+  padding: 14px 16px;
+  background: rgba(10, 9, 8, 0.52);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  font-size: 13.5px;
+  color: var(--text-2);
+}
 .facts span:nth-child(3n+1) { color: var(--muted); }
-.facts span:nth-child(3n) { color: var(--gold-dim); white-space: nowrap; }
-.facts .h { color: var(--muted) !important; font-size: 12px; border-bottom: 1px solid var(--line); padding-bottom: 2px; }
-a.ig { display: inline-block; vertical-align: -0.45em; }
-a.ig img { height: 1.6em; display: block; }
-@media (max-width: 760px) {
-  details.alien { padding: 8px 12px; }
-  .facts { gap: 3px 10px; font-size: 13px; padding: 8px 10px; }
+.facts span:nth-child(3n) {
+  color: var(--guess);
+  white-space: nowrap;
+  font-family: var(--mono);
+  font-size: 12px;
 }
-details.alien code { font: 13px Consolas, "SF Mono", Menlo, monospace; color: var(--gold-dim); }
-td.en { color: #cfc6b5; font: 14px/1.4 Consolas, "SF Mono", Menlo, monospace; word-break: break-all; }
-.modes { display: inline-flex; flex: none; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
-.modes button { background: var(--panel); color: var(--muted); border: 0; padding: 7px 13px; font: inherit; font-size: 14px; cursor: pointer; }
-.modes button + button { border-left: 1px solid var(--line); }
-.modes button.on { color: var(--gold); background: #2a2313; }
-.rgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); gap: 6px; margin: 18px 0 6px; }
+.facts .h {
+  color: var(--gold-dim) !important;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  letter-spacing: 0.08em;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 6px;
+  margin-bottom: 2px;
+}
+
+a.ig {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: -0.38em;
+  padding: 2px 5px;
+  margin: 0 2px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 230, 178, 0.16);
+  transition: transform 0.18s, border-color 0.18s, background 0.18s;
+}
+a.ig:hover {
+  transform: scale(1.16);
+  border-color: var(--gold);
+  background: rgba(255, 230, 178, 0.14);
+  text-decoration: none;
+}
+a.ig img {
+  height: 1.5em;
+  width: auto;
+  display: block;
+}
+
+/* ── Sticky 控制中枢 ── */
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: 15;
+  background: rgba(10, 9, 8, 0.9);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 12px 0;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+.bar-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.modes, .view-switch {
+  display: inline-flex;
+  flex: none;
+  padding: 3px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.modes button, .view-switch button {
+  background: transparent;
+  color: var(--muted);
+  border: 0;
+  border-radius: 7px;
+  padding: 6px 13px;
+  font-size: 13.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.18s, color 0.18s;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.modes button.on, .view-switch button.on {
+  color: var(--gold);
+  background: rgba(255, 230, 178, 0.14);
+  font-weight: 600;
+}
+.modes button:hover:not(.on), .view-switch button:hover:not(.on) {
+  color: var(--text);
+}
+
+.search-box {
+  position: relative;
+  flex: 1 1 240px;
+  min-width: 180px;
+  display: flex;
+  align-items: center;
+}
+.search-icon {
+  position: absolute;
+  left: 12px;
+  color: var(--muted);
+  pointer-events: none;
+  display: flex;
+}
+#q {
+  width: 100%;
+  background: var(--panel);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 8px 60px 8px 36px;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+}
+#q::placeholder { color: var(--muted); }
+#q:focus {
+  border-color: var(--gold-dim);
+  background: var(--panel-2);
+  box-shadow: 0 0 0 3px rgba(255, 230, 178, 0.08);
+}
+.search-kbd {
+  position: absolute;
+  right: 10px;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: 1px 6px;
+  pointer-events: none;
+}
+#clearQ {
+  position: absolute;
+  right: 8px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 0;
+  background: rgba(255, 230, 178, 0.12);
+  color: var(--gold);
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+.search-box.has-val #clearQ { display: inline-flex; }
+.search-box.has-val .search-kbd { display: none; }
+
+.toggles {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+label.tog {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border-radius: 9px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 13px;
+  cursor: pointer;
+  white-space: nowrap;
+  user-select: none;
+  transition: border-color 0.18s, color 0.18s, background 0.18s;
+}
+label.tog:hover { border-color: var(--line-strong); color: var(--text); }
+label.tog input { accent-color: var(--gold); margin: 0; cursor: pointer; }
+label.tog:has(input:checked) {
+  border-color: var(--gold-dim);
+  background: rgba(255, 230, 178, 0.09);
+  color: var(--gold);
+}
+
+#count {
+  margin-left: auto;
+  font-family: var(--mono);
+  font-size: 12.5px;
+  color: var(--gold-dim);
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(255, 230, 178, 0.06);
+  border: 1px solid var(--line);
+  white-space: nowrap;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  width: 100%;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 230, 178, 0.07);
+}
+.chip {
+  background: var(--panel);
+  color: var(--text-2);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 12.5px;
+  cursor: pointer;
+  transition: border-color 0.18s, color 0.18s, background 0.18s;
+}
+.chip:hover { border-color: var(--gold-dim); color: var(--gold); }
+.chip span {
+  font-family: var(--mono);
+  color: var(--muted);
+  margin-left: 5px;
+  font-size: 11px;
+}
+.chip.on {
+  border-color: var(--gold);
+  background: rgba(255, 230, 178, 0.14);
+  color: var(--gold);
+  font-weight: 600;
+}
+.chip.on span { color: var(--gold-dim); }
+
+/* ── 主体词条区域 ── */
+main.wrap { padding-top: 10px; padding-bottom: 48px; }
+
+section {
+  margin: 28px 0 36px;
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 640px;
+}
+h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 18px;
+  color: var(--gold);
+  margin: 0 0 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+  font-weight: 650;
+  letter-spacing: 0.02em;
+}
+h2::before {
+  content: "";
+  width: 4px;
+  height: 16px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, var(--gold), var(--gold-dim));
+}
+h2 small {
+  font-family: var(--mono);
+  color: var(--muted);
+  font-size: 12px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  font-weight: normal;
+}
+
+/* ── 默认模式：铭文卡片画廊 (view-cards) ── */
+body.view-cards table { display: block; width: 100%; }
+body.view-cards thead { display: none; }
+body.view-cards tbody {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(214px, 1fr));
+  gap: 12px;
+}
+body.view-cards tbody tr {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 16px 14px 14px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.025) 0%, rgba(255, 255, 255, 0.008) 100%), var(--panel);
+  border: 1px solid var(--line);
+  cursor: pointer;
+  transition: transform 0.22s ease, border-color 0.22s ease, background-color 0.22s ease, box-shadow 0.22s ease;
+}
+body.view-cards tbody tr:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255, 230, 178, 0.36);
+  background-color: var(--panel-2);
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.36);
+}
+body.view-cards tbody tr:target {
+  border-color: var(--gold);
+  background: linear-gradient(180deg, rgba(255, 230, 178, 0.14), rgba(255, 230, 178, 0.04)), var(--panel-2);
+  box-shadow: 0 0 0 2px rgba(255, 230, 178, 0.25), 0 12px 28px rgba(0, 0, 0, 0.45);
+}
+body.view-cards td { border: 0; padding: 0; display: block; }
+body.view-cards td.no {
+  position: absolute;
+  top: 10px;
+  left: 12px;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--muted);
+  opacity: 0.78;
+}
+body.view-cards td.no::before { content: "#"; opacity: 0.55; }
+body.view-cards td.g {
+  width: 100%;
+  height: 82px;
+  margin: 6px 0 10px;
+  border-radius: 10px;
+  background: radial-gradient(circle at center, rgba(255, 230, 178, 0.08) 0%, rgba(10, 9, 8, 0.48) 72%);
+  border: 1px solid rgba(255, 230, 178, 0.07);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px;
+}
+body.view-cards td.g img {
+  max-height: 64px;
+  max-width: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+body.view-cards td.m {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--gold);
+  line-height: 1.4;
+  white-space: normal;
+  word-break: break-word;
+  margin-bottom: 5px;
+}
+body.view-cards td.en {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--muted);
+  word-break: break-all;
+  margin-top: auto;
+  padding-top: 2px;
+}
+
+/* ── 列表表格视图 (view-list) ── */
+body.view-list table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+}
+body.view-list th {
+  text-align: left;
+  color: var(--gold-dim);
+  font-family: var(--mono);
+  font-weight: 500;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  padding: 11px 14px;
+  background: rgba(255, 230, 178, 0.04);
+  border-bottom: 1px solid var(--line);
+}
+body.view-list td {
+  padding: 10px 14px;
+  border-bottom: 1px solid rgba(255, 230, 178, 0.07);
+  vertical-align: middle;
+}
+body.view-list tbody tr {
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+body.view-list tbody tr:hover td {
+  background: rgba(255, 230, 178, 0.045);
+}
+body.view-list tbody tr:last-child td { border-bottom: 0; }
+body.view-list tr:target td { background: rgba(255, 230, 178, 0.14); }
+body.view-list td.no { font-family: var(--mono); color: var(--muted); font-size: 12px; width: 58px; }
+body.view-list td.g { width: 92px; }
+body.view-list td.g img { display: block; margin: 0 auto; max-height: 48px; width: auto; height: auto; }
+body.view-list td.m { font-size: 16.5px; color: var(--gold); font-weight: 500; }
+body.view-list td.en {
+  color: var(--text-2);
+  font-family: var(--mono);
+  font-size: 13.5px;
+  text-align: right;
+  word-break: break-all;
+}
+body.view-list th:last-child { text-align: right; }
+
+.unk { color: var(--muted); }
+.tag {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 500;
+  border-radius: 999px;
+  padding: 1px 7px;
+  margin-left: 6px;
+  vertical-align: 1px;
+  border: 1px solid;
+}
+.tag.guess { color: var(--guess); border-color: rgba(143, 199, 168, 0.45); background: var(--guess-bg); }
+.tag.unk-t { color: var(--unk); border-color: rgba(226, 144, 124, 0.45); background: var(--unk-bg); }
+.hide { display: none !important; }
+
+/* ── 字根视图 ── */
+.rgrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+  gap: 8px;
+  margin: 18px 0 12px;
+}
 .rc {
-  display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 3px; min-width: 0;
-  background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 6px;
-  padding: 7px 3px 5px; font: inherit; cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  min-width: 0;
+  background: var(--panel);
+  color: var(--text-2);
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  padding: 9px 4px 7px;
+  cursor: pointer;
+  transition: border-color 0.18s, background 0.18s, transform 0.18s;
 }
-.rc:hover { border-color: var(--gold-dim); }
-.rc img { display: block; margin: auto 0; }
-.rc b { font-weight: normal; font-size: 12px; line-height: 1.3; max-width: 100%; text-align: center; overflow-wrap: anywhere; }
-.rc i { font-style: normal; font-size: 11px; line-height: 1; color: var(--muted); }
-.rc.on { border-color: var(--gold); background: #2a2313; }
-.rc.on b { color: var(--gold); }
-.rc.none { opacity: .35; }
+.rc:hover { border-color: var(--gold-dim); transform: translateY(-1px); }
+.rc img { display: block; margin: auto 0; max-height: 36px; width: auto; height: auto; }
+.rc b { font-weight: 500; font-size: 12px; line-height: 1.25; max-width: 100%; text-align: center; overflow-wrap: anywhere; }
+.rc i { font-style: normal; font-family: var(--mono); font-size: 10.5px; color: var(--muted); }
+.rc.on {
+  border-color: var(--gold);
+  background: rgba(255, 230, 178, 0.14);
+  box-shadow: 0 0 0 1px rgba(255, 230, 178, 0.15) inset;
+}
+.rc.on b { color: var(--gold); font-weight: 650; }
+.rc.none { opacity: 0.28; }
+
 h2.rhead { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-h2.rhead img { display: block; }
-h2.rhead small { margin-left: 0; }
+h2.rhead::before { display: none; }
+h2.rhead img {
+  display: block;
+  padding: 5px;
+  border-radius: 8px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
 h2.rhead button {
-  margin-left: auto; background: var(--panel); color: var(--muted); border: 1px solid var(--line); border-radius: 999px;
-  padding: 2px 11px; font: inherit; font-size: 13px; font-weight: normal; cursor: pointer;
+  margin-left: auto;
+  background: var(--panel);
+  color: var(--text-2);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 4px 13px;
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
 }
 h2.rhead button:hover { color: var(--gold); border-color: var(--gold-dim); }
+
+/* 空结果提示 */
+.empty-state {
+  text-align: center;
+  padding: 56px 20px;
+  margin: 24px 0;
+  border-radius: 16px;
+  background: var(--panel);
+  border: 1px dashed var(--line-strong);
+  color: var(--muted);
+}
+.empty-state p { margin: 0 0 14px; font-size: 15px; color: var(--text-2); }
+.empty-state button {
+  padding: 8px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--gold-dim);
+  background: var(--gold-soft);
+  color: var(--gold);
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* ── 词条检视弹窗 Modal ── */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: rgba(5, 5, 4, 0.78);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.modal-backdrop[hidden] { display: none; }
+.modal-card {
+  width: 100%;
+  max-width: 480px;
+  border-radius: 20px;
+  background: linear-gradient(180deg, #1b1711 0%, #12100c 100%);
+  border: 1px solid var(--line-strong);
+  box-shadow: 0 28px 64px rgba(0, 0, 0, 0.72);
+  overflow: hidden;
+}
+.modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--line);
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--gold-dim);
+}
+.modal-close {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--text-2);
+  font-size: 16px;
+  cursor: pointer;
+}
+.modal-close:hover { border-color: var(--gold); color: var(--gold); }
+.modal-stage {
+  height: 178px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(circle at center, rgba(255, 230, 178, 0.11) 0%, transparent 66%),
+    linear-gradient(rgba(255, 230, 178, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 230, 178, 0.04) 1px, transparent 1px),
+    #0b0a08;
+  background-size: auto, 24px 24px, 24px 24px, auto;
+  border-bottom: 1px solid var(--line);
+}
+.modal-stage img {
+  max-height: 124px;
+  max-width: 80%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  image-rendering: auto;
+}
+.modal-body { padding: 18px 20px 20px; }
+.modal-meaning {
+  font-family: var(--serif);
+  font-size: 26px;
+  color: var(--gold);
+  font-weight: 600;
+  line-height: 1.3;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.modal-meta {
+  margin-top: 8px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--muted);
+}
+.modal-meta span {
+  padding: 2px 9px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--line);
+}
+.modal-rads {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+.modal-rads-title {
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+.modal-rad-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.modal-rad-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 8px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  color: var(--text);
+  font-size: 12.5px;
+  cursor: pointer;
+}
+.modal-rad-btn:hover { border-color: var(--gold); color: var(--gold); }
+.modal-rad-btn img { height: 18px; width: auto; display: block; }
+.modal-actions {
+  margin-top: 18px;
+  display: flex;
+  gap: 10px;
+}
+.modal-btn {
+  flex: 1;
+  padding: 9px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--line-strong);
+  background: var(--gold-soft);
+  color: var(--gold);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.modal-btn:hover { background: rgba(255, 230, 178, 0.2); }
+
+/* ── 回到顶部按钮 ── */
+#backTop {
+  position: fixed;
+  right: 22px;
+  bottom: 24px;
+  z-index: 30;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--line-strong);
+  background: rgba(22, 19, 15, 0.92);
+  color: var(--gold);
+  font-size: 18px;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(8px);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(10px);
+  transition: opacity 0.22s, transform 0.22s, border-color 0.2s;
+}
+#backTop.show {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+#backTop:hover { border-color: var(--gold); }
+
+footer {
+  color: var(--muted);
+  font-size: 12.5px;
+  padding: 24px 0 42px;
+  border-top: 1px solid var(--line);
+  margin-top: 32px;
+}
+.footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* ── 响应式适配 ── */
 @media (max-width: 760px) {
-  .rgrid { grid-template-columns: repeat(auto-fill, minmax(60px, 1fr)); gap: 5px; }
-  .rc b { font-size: 11px; }
+  html { scroll-padding-top: 24px; }
+  .wrap { padding: 0 14px; }
+  .topnav-tag { display: none; }
+  header.hero { padding: 20px 0 12px; }
+  .stats { width: 100%; gap: 8px; }
+  .stat { flex: 1 1 44%; justify-content: center; padding: 7px 10px; }
+  .alien-sum-preview { display: none; }
+  .facts { grid-template-columns: max-content 1fr; gap: 6px 12px; font-size: 13px; }
+  .facts span:nth-child(3n) { display: none; }
+  .bar { position: relative; top: auto; padding: 10px 0; }
+  .bar-row { gap: 8px; }
+  .modes { order: 1; }
+  .view-switch { order: 2; margin-left: auto; }
+  .search-box { order: 3; flex: 1 0 100%; }
+  .search-kbd { display: none; }
+  #q { padding-right: 36px; }
+  .toggles { order: 4; gap: 6px; }
+  label.tog { padding: 5px 9px; font-size: 12px; }
+  #count { order: 5; margin-left: auto; font-size: 11.5px; padding: 4px 9px; }
+  .chips {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-bottom: 4px;
+  }
+  .chips::-webkit-scrollbar { display: none; }
+  .chip { flex: none; }
+  body.view-cards tbody {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  body.view-cards tbody tr { padding: 12px 10px; }
+  body.view-cards td.g { height: 68px; }
+  body.view-cards td.m { font-size: 14.5px; }
+  body.view-list thead { display: none; }
+  body.view-list table, body.view-list tbody { display: block; }
+  body.view-list tbody tr {
+    display: grid;
+    grid-template-columns: 64px 1fr;
+    column-gap: 12px;
+    row-gap: 2px;
+    padding: 11px 12px;
+    border-bottom: 1px solid var(--line);
+  }
+  body.view-list td { border: 0; padding: 0; text-align: left !important; }
+  body.view-list td.no { display: none; }
+  body.view-list td.g { grid-row: span 2; width: 64px; align-self: center; }
+  .rgrid { grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); gap: 6px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; }
 }
 </style>
 </head>
-<body>
-<header class="wrap">
-  <h1>外星来信 · 翻译表</h1>
-  <div class="sub">Message From Aliens 外星文字翻译表。</div>
-  <div class="stats">
-    <div class="stat"><b>1418</b>词条</div>
-    <div class="stat"><b>1406</b>已确认</div>
-    <div class="stat"><b>6</b>推测</div>
-    <div class="stat"><b>6</b>待确认</div>
+<body class="view-cards">
+<nav class="topnav" aria-label="站点导航">
+  <div class="wrap">
+    <a class="back-home" href="/">← 返回 gustaf2084.cc.cd</a>
+    <span class="topnav-tag">TRAPPIST-1 e · GLYPH ARCHIVE</span>
+  </div>
+</nav>
+
+<header class="hero wrap">
+  <div class="hero-top">
+    <div>
+      <div class="hero-eyebrow">MESSAGE FROM ALIENS · LEXICON</div>
+      <h1>外星来信 · 翻译表</h1>
+      <div class="sub">Message From Aliens 外星文字全量翻译对照与字根索引，点击任意词条可放大检视字形与关联字根。</div>
+    </div>
+    <div class="stats" role="group" aria-label="按确认状态快速筛选">
+      <button type="button" class="stat is-active" data-st-filter=""><i></i><b>1418</b><span>词条</span></button>
+      <button type="button" class="stat" data-st-filter="已确认"><i></i><b>1406</b><span>已确认</span></button>
+      <button type="button" class="stat" data-st-filter="推测"><i></i><b>6</b><span>推测</span></button>
+      <button type="button" class="stat" data-st-filter="待确认"><i></i><b>6</b><span>待确认</span></button>
+    </div>
   </div>
   <details class="alien">
-    <summary>外星种族总结</summary>
+    <summary>
+      <span class="alien-sum-left">
+        <span class="alien-badge">CIVILIZATION DOSSIER</span>
+        <span class="alien-sum-title">外星种族考据总结</span>
+        <span class="alien-sum-preview">红矮星 · 海洋行星 · 七腕头足类 · 变色语言 · 七进制</span>
+      </span>
+      <span class="alien-sum-toggle" aria-hidden="true">展开档案 ▾</span>
+    </summary>
+    <div class="alien-body">
     <p class="lead">围绕红色恒星的海洋行星上，有一个七腕头足类文明：靠头部变色说话，看不见蓝紫色，种海藻、养鱼，用七进制，有三种性别。</p>
     <p>这份总结依据游戏词典里每个词的定义和字形部件。英文名是开发者起的，不一定是外星人自己的概念，比如 <code>week</code> 其实是它们的一年。</p>
     <div class="facts"><span class="h">项目</span><span class="h">结论</span><span class="h">把握</span>
@@ -175,18 +1089,40 @@ h2.rhead button:hover { color: var(--gold); border-color: var(--gold-dim); }
     <p><b>数字和时间都按七进位。</b>数字只有 1 到 6，七写作 <a class="ig" href="#w161" title="7（1×7¹）（1e1）"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFgAAABZBAMAAABI5/6iAAAAGFBMVEX///+9vb23t7e0tLSysrKurq4LCwsAAABv9zLbAAAACHRSTlP/////////AN6DvVkAAACHSURBVHjaYyxnIB4wkaCWgQXOeo9LiSCS4ncf3jOcRRJ7j6HmPQMDgzGDIKMiC8PrDdhNRuXvYWBgLSLRzaKh75GshIDbl4MwbBFkZGBhEBLCNOI2gxLFQTeqeFTxqOJRxaOKRxWPKh5VPKp4VPGo4lHFI12xAtOgcIZoIIEOLzLA1kck1RkAJBsTGUCcUf4AAAAASUVORK5CYII=" alt="7（1×7¹）（1e1）"></a>，<code>n8</code> <a class="ig" href="#w162" title="8（n8）"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFgAAABMBAMAAAAb/G2KAAAAGFBMVEX////a2tq2tra0tLSRkZFiYmIkJCQAAACtkcjoAAAACHRSTlP/////////AN6DvVkAAACPSURBVHjaYyxnIB4wkaCWgYXh7QOCioQVGBgY3j4yZGG4c4CgYtYiBgaGO0cMmRgeEOmGD/8ZWBiMPqKJ/v8ogCYiCnezigia1CrmUDQRQbhiRkE0gxGSFAXdqOJRxaOKRxWPKh5VPKp4VPGo4lHFo4rRAKMAI1aVAowMLJiiJmZYFauwYVOsjKOzIkyamwENCxJ1vW/m0gAAAABJRU5ErkJggg==" alt="8（n8）"></a> 就是 7＋1。一年（<code>week</code>，定义是“母星公转的周期”）＝7 <code>day</code>＝343 <code>hour</code>＝16807 <code>minute</code>＝823543 <code>sec</code>，这些倍数都写在词典定义里。<code>year</code>、<code>century</code> 是在 <code>week</code> 字形上加横的更长单位，词典给的换算还没读懂。</p>
     <p><b>已经是现代文明，也知道地球。</b>词表里既有皇帝 <a class="ig" href="#w960" title="皇帝（emperor）"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADYAAABZBAMAAACHycphAAAAGFBMVEX////t7e3Kysqfn59xcXFBQUEXFxcAAABMHFMoAAAACHRSTlP/////////AN6DvVkAAAHmSURBVHja1dZBbtNAGIbh17+HNW4a9sEJe5P0AE3gBBUnYcPlAuUCJt63aYtgGdcRsMSZLmLPjGdshCqE1Kwy+fI4mn8+jRJ9YPAlPC5T7D4/3wcfR4lWS8V2O6CWf37m9FvSF2iFYvzuX+/hf2eKw6Y/OZ0ortb92bP3wn7giRrFKOqf2QsUs4GZjVBE6dOYmb4d2EOiuL4E9L7bQGB8obivwplUwE+EZODXIhSv3g6cEQpZPPUOCvrOrm7s28Me4XptZlmvCzO29SeE+3Jj52i+Vm5uERLysKI6J0KYUYetLwtWCPF5CHWOyhA4C2FZ8AYE4pUPdc4sO+59PvFgWci0mUucdqHOSbN2Zh5s2DHrwpY1s+7AljWZCw1rz8iBhrWZhZaZszXQMpO10GG2Ew10mM2O0GVOl+aTuqB2mJPFKQW1w9wOzpOaIpr23YNV9PoSTn+vORm4B3cf//oePDHLCuxijGIWt6urKr35cdF7D+4KSQ93X5c9e9A5o8VLtwDiHveChVsA6bak0xzxWuI2R7yWuFD8ljhQ/HI5UPxyOVD8cjlQfOZA8ZkDJWAWSsAslJAZKCEzUHpYCwWdI5mXHaE0d4kPqTcIW1QWZPE5XxDoYXB2/P/yPevJ4tUvokf+B3sAi2fg/mh3vDEAAAAASUVORK5CYII=" alt="皇帝（emperor）"></a>、奴隶 <a class="ig" href="#w1040" title="奴隶（slave）"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABYBAMAAAC3wuwbAAAAGFBMVEX////b29u6urqPj49PT08lJSUREREAAADz+MUCAAAACHRSTlP/////////AN6DvVkAAAHtSURBVHja1dY9bttAEAXgx8dtUoWC0kdYI3BlgBTblL6Cz5JDJfEFYsAHCEL7ApR5AscX4CYFf3aGnKUMJI23G+rpg8id4Sr7gu1FnA303zpR//wuivDjEcSpbcS100kUbXMCAbSdrYcGAOGL0NiBtss8iLxKEKHBvgSBOkG0XVYDRIoYABApYgBAJIgRGJ6kRYzAEDCICRj3Yk1MwBhYETMw7eaSmIEpsCAiMPeDJiIwBxQhgNhRkhBADAhCAqInIyEBEZgJBciunggFyMBIaEDNxUBoQAXyCi2gAT1ZdREADehAXqELGoBDfy/K4gXZx7tYfygdwi/dKn9kfVkST1uz/QyHi12sd6EDD7/jhSMc8utY97fZ+5f8BnPEwwE+NtJX7K/u2+Nhl7jNtsvqZXdy2crLBueqlRcEV628ILhuZU1wPQuaoDELiqAxC4qgNQuSoDFMiqABKIIGoAhagCRoAZKgCQiCJiAI2kAkaAORYAKYCSaAmWAKmAimgIkg+gQA1EV4BPGUAIC8wjMInwKAuvDIP/NdlTyWd0cQOKaH++JVh/sbCDiEh42P9weH/m4jcHk4+xqkeIcZy8PBXW8EajigfvuP+n9slljDMZEVi0PtduP7n0qn/0GuZqd8xW/w/sxu5jf/dpt/AYlv7tCi/ajNAAAAAElFTkSuQmCC" alt="奴隶（slave）"></a>、多神 <a class="ig" href="#w1007" title="多神（multigod）"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFgAAABYBAMAAACDuy0HAAAAGFBMVEX////b29u5ubmRkZFxcXE1NTUVFRUAAACOHRg0AAAACHRSTlP/////////AN6DvVkAAARYSURBVHjatZe/ctxUFMZ/OtJMGgYUeykMM0GJoEi3u3IDkyLBwwPAIzC8AUWehhdgSNIHHG/LZHejOvGO1WMnMpSJJIp77t9NAUXc+N6ro998kr/vHDl7yH//Ef5X8avHurx0i0fw/Ew3r9ziMcJ215ndZtcDMG123bjd6Ga7MVfH7Q6Bcav3TubXVQswvDC7Xi/uOhCWWLTesiGvZM6mD0/HLTVCXTm0BZ/AsUNbsCwRJEZPG4o55Pcj9LilrhAStAGn6F0nSxBitIITtAEjxGgLjtEGjBChHThCK9j8uT36qs1OLO64tOhzAzbFsuS8U/Dh3BbnC0WPZwasRqqraauKG/8KGlW96w1Yi1V1oDhQbRU7i9bV+AyGQLGqbr1iVyxLLiFUbFWDVezNX1dTT5s1sdubcmCyin2xLOmmBAz5gn50YAouW7OqOrIv/jB3fquvEsoe+dic5g8KNm3oOACyO7dOveVGPc0fCP1+MCfef1qwvNZ1T1bqA1Qsur3TGQVfzgAYfoGp+N7IgO8M+q8nMH0119OC7CbA9JTyerq8tg9uTsdfKa+nzaKMX91Vm1WoQ4KA9II489niacMhe0Eft9SwcL4WB27gsBqfhcXnnSygcWgh8LEsuQzQ6mPnay22Pq4j1dbH1tem2Pk4CrrzsUujxMkLg75zPrZplDh5AdoHxKmWJHke7cFOtSTJc+gA7FRL2IRCdAi27UnSSCs6Alu0JGCLjsGKFmKwohOwQSP0MRjqaoQEDMdMCLdnCr4tpaLzMpsrOKsObAIPyO8dHaq1b35uF58dZQcHurljF0eHZfYBx/FobeYXF/B6/7RDWJ/aXPxm7faon55b8/1us7M+Rbiw/eti7NVuQz+1ar6pe22uDmevEUpOk0h3AsnYhTUZQsO7No10JWnQhxUNwuE8RhtXpBN9Tb5AyGK0HaYxeljRlAgJ2totRq/JFyDEaGe3CG3ACDHa+zhEGzBChA58HKCHFcel9cbMoc8DH9eu863J73sjWfR4FgTEdb5hpa3CFFv0rg8DYjvfmvxBaNET3rV7kVbVw4rjyM/FnFO4TJJXV+OZV+zN3/AunNLhRF+55maLZ3Na+jTSdTUxWMVQMBkXNy0T9SdvALLSni67Hpo3Juhl9tB+xoZD8yeevmdo/lCwfeMHrl12t4IPQHt6jVDupzjj/acFTa7TrcM+tlSc2I9qkIX2JFyTefkEKH5OaH+ugE9/TF7deEaVJWmEYUUpfjaKn3kl8zToa3IyPxslnNJp0I3dvK8l9HGRoI0rvK9N8fjCuCJGq4/9RJcoebMIbX3sJrrEyTsJ0M7HLo0SRzpU7X1sgy7JMPWqh8DHipZkmHrVa+9ji5Y0eVZ1AHZoSYdprmhtQhFa0khre9LuFqNlb0qbzheDFS2kUzprGLqxjcAGrf8uuYAo2nzqmA9oh4b83o23X+vxPwtN8d/fZNPsrtnc+Oi2Lt7e/XDj+F9ONFMv78D89wAAAABJRU5ErkJggg==" alt="多神（multigod）"></a> 这些古代概念（词典说奴隶制已经废除），也有银行 <a class="ig" href="#w931" title="银行（bank）"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFgAAABZBAMAAABI5/6iAAAAGFBMVEX////e3t67u7u0tLSwsLCFhYUTExMAAADibGB+AAAACHRSTlP/////////AN6DvVkAAAHMSURBVHja7Ze/TsJQFMa/c7kuLl4wOhpo6AOQxl30BerQF3HxqUBWjRIHJyKRxJVoZxUlcZM/14ECbem5vQ7oIEwl95fT757v62kvncP+J7AuWGIQAk/RvyKAj4xrwAFETaJ/a1P0CZC1H8qAPLIix3eQGGrPCr7Ua2zdBk45CAB4HxogqiTh15YB3jpLyghNt5+mZIAUy+rPNCwCFu48pmEUN3Zv4F+GFfHMYm39T7e7zzOLtTlcKvHwYu3fDMbZ6IlNx2hCDRUD6/v4xDs8uDhR05sTxcDtxD23+5567XvKRjOZNQu/JU+jIdsQR1/mDboYizIA6CtU1Yu5deSjCQB46xXqeX0mF6NwtlNP5ZoiZqUHoahZOOhiFEJ3UVUWMPlocopT3Zipfu5kK141RfhoMIozHHQxYRRnwMIHozgD1j1MhrbwIERkYz6su4hstIDfeoVjnyudgnUbnmJLi7RiUZsnJA+OUsGVFmnF9XiuTfA8x8SUFiuKY7k2wbEcZ5dOwD2qL3P9YIYJe2qZ6woBIHDji4Ll+BdBaScoYy/gYDjJawcgZ/NV8BdvK0XdxXmQPxE6UAQJjK8tz4M/lVGV1tuT2N1dTze+Aec/ewRg0ubrAAAAAElFTkSuQmCC" alt="银行（bank）"></a>、计算机 <a class="ig" href="#w510" title="计算机（computer）"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFgAAAA8BAMAAAAQ3mBLAAAAGFBMVEX///+9vb20tLSVlZWRkZFxcXFDQ0MAAAC4BcTFAAAACHRSTlP/////////AN6DvVkAAAGGSURBVHja7dXBbcIwFAbgn+dkADZAovScA71HdIGoQ7BCd2GFjlBReQCr8gAI9V6pLBCXHojt90LQCxVHcoGX/Pr0jJ/J5BXjL8L/wocrwmHjx4cdtqPDwaL1Y8MOUGnKMFSaEkyYaTQluEap0RThsgI1Ck0RfgGwUGiK8AxQaWKwShODVZo4rNHEYY0mASs0CVihCcFixW489OkDD+9QVOyZafDBs2FjWdjjWUhzBF46OBauek1uYThsEXwOz2WTwYsliDNBKGpBO7GE05mw+adbcjpYsYTTmXA5bDjtUEq4QZG6JgBPmRa72e2XSftEctfEbrIzYfOIpoEYggFquq5JDMQgDCy6ronP2u8gnDFK1RF4H4ZT18Sq1g/DqWtKlUe4BMeuKVVHfF2CY9dFrGoLFBJu9gBa/OwBlGhtHcNYWoip2AFvp2/f3ednnf6fTSVPzPmxDew1scKcP6rOwib1fHY9rvt3JpfDk+ntXpr38D18izANzHvvyvNs1tMr2pjetuc/+Dqe6/jGjuIAAAAASUVORK5CYII=" alt="计算机（computer）"></a>（字形是“电” <a class="ig" href="#w517" title="电（elec）"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAD4AAABYBAMAAABfQlkwAAAAGFBMVEX////b29vAwMC0tLSpqallZWUrKysAAABzYzxAAAAACHRSTlP/////////AN6DvVkAAAGoSURBVHja7ZVdToNAGEUPn/WdGH1HpO/GbsA2LqBxM27OkG6A2AUQZANtWEABH4af+YYpSWN8MGlfT+65NwVmgg9mf8JFvM2qWZ5/pnO8KSjKGV7sqYvzvM0AvUDxvBSiJj3Hm4JH7vQCUe3yyiKqUz9vM1YhwYpD5eV5eRMD8bO9YORNShwBEpOXHp5XsgEgidp0ytsvViGAXiBOO84CcdpxFojb7iwQt91ZIJN2vUAm7XqBTNvVApm2qwXiabcXiHnuqr1bUJQdL/ZOu1lQF4ab5+7+ghVZBeJtHxeIt31cIP72YYFQ+9q7BXsE+Kq8vD0AwpLTt5cfd7wjyJbUJ2hzHiIElqFXcNwFGxCQtU/Q5txH5v9NfAITR/ALurh5vh5BFzd8Kujj3fs1EfTxjruCId6/345giPdcC8b48H0pwRgfuC2w4uP3bQms+MhHgR23zpdBYMct3gtU3D7fOoGK29wIdFydr0l4KmlUXHFZs+Ok4vp8T8KavYprLmvQced+SYDNzP0jW26jufvtiZdf3Z9XfuX/mQeEf+qXN+eqXEzuvMv8P/kizRmBEKqlAAAAAElFTkSuQmCC" alt="电（elec）"></a> 加“脑” <a class="ig" href="#w698" title="脑（brain）"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFgAAAAwBAMAAABnHKAwAAAAGFBMVEX////Nzc27u7uysrKsrKxISEggICAAAABETNQbAAAACHRSTlP/////////AN6DvVkAAAE9SURBVHjatdbRTcMwFAXQ69sMUFC+kZUyAGIDKiZhCYZiBRQmoOoAaZQBkJIO0JSPRE6w37ONEP6KXq5eztd1zCvyD/Hn8OkgjgtpOL6fb23u5na4trmM8QQcusxwcwQudV54/IAlvrqscDuYrdlKakriEniS1BTEmz1w/yCoKYgfLcCdoA7CzWAqAKgENcPFpQUACmoGizf76UlQUxQDopqyeFbXsbATz2pvNRXxpPZWUxGLampiSU1NLKmpigU1VbGgpi4O1dTFoZoRcaBmRByoGRP7asbEvppRsadmVOyp6bqi0op2UdN1hVVb2am56grtODUT4h9qpsTrDmFKvO4QJsWrDmFSvFIzLV7UTIsXdYHmyLs3vx6v/uTGdvVLgR7jp3BXhKP+d9dxgfK5nz6kZub3BgV2//RX8A0ll6mt3ck3AAAAAABJRU5ErkJggg==" alt="脑（brain）"></a>）、核反应 <a class="ig" href="#w535" title="核反应（核变）（nuke）"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFIAAABZBAMAAABfxW5rAAAAGFBMVEX////w8PDe3t63t7eMjIxXV1ceHh4AAAC1T5bYAAAACHRSTlP/////////AN6DvVkAAAFCSURBVHja7ZcxbsIwFIZ/R2ZPCexp6AFAcAWOwEW69FBtpe5B5QDIJyhUDIwNycBau0Mcx47jmkqlXfwWW3++vGfZL79i8oALI8LvkxSfG0NIZvXIXw15NKXYM0MaSPJkyuNpBGEWEZ1RRgUKYK4p+7Oa6jIDKIC7tM1YnLWlqSln19mlQAYykG4PcQZ/t8iiUB9xpT3KmwmJG3LtKSLKn68z0xd3VNNl3GZ9qsmFJuXatrQZuMxJbiynCx0SyED+g9uU0kKEJE+8l8ztnPlFRb6pjtvWz0qAIuk87nMbPAIUycogh263IVnoEH+H8EMGAPwgX02dZPG8SgG8vch/2ntnddlJlc/pI/sUfb00qY9/e/SSdT+IbTj3P3Sb3U6/s6j4WFsk67cK1q1OTIF0RhkxKCZz83bW9JYpj0CucIv8AnsdSjFRJK6wAAAAAElFTkSuQmCC" alt="核反应（核变）（nuke）"></a>、火箭 <a class="ig" href="#w544" title="火箭（rocket）"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFgAAAAkBAMAAAD/W+C9AAAAGFBMVEX////Ly8uXl5dycnJNTU0kJCQREREAAAA9mD3WAAAACHRSTlP/////////AN6DvVkAAAIhSURBVHjatZRBcpswFIY/BOxp0gMoIdlj8AHcIQfI+DK9RQ/QOzTTbWds7H0KYV9odAAnaB8jdQFOjMkw7aKsQPr4+OfxnpzP/P0l+Fe4zbqHle5Xf6oxud928KrbfMk3/fo6G7H22z0C2Je2AMwdVWe07EbqSlkEsIZaQa0wRZctsKdqUyAQ8FISmKwDaw3gXozUtWKOgAxxwU7VigTTpU5P1bbAXSDYl1yngS0K3JuoT+3OTtSVYg6CNeLWnXXfSTElAMlQbQrcBQgU1xAHBneBF/HMO+paMQcEARUU2qHdsleHXzpQd4lBsKT93j5wLqnItLNgrO4Sg8CXVLl2kpjn1SNXkpG6TwwClrQPnEehtL+1iA+2I3WfGAT4Eu0kiJiGUL4G7dSNfk0MHrD8wnkEoVRO/FYBd7bZfQWg6cUIwJdOAoiYj/KouElgm6ZpmuYgnmp+9+Jw14vxgF+KPAJTsFPHavlwCWBU8AabAp7KiEphCzmQ+7fAj+OxqhWBzTEbPlCr6Rk0Be6Mp7LSThiYbBpuFfMksPmGs3T2zjwN4DvchTvjSTtXJIHdTsKaS4gDi1jgSswkLKkVmRa0W/YlZ5Nwiin2j4SSe9aI20nYi6gzLeIlZlVyNVUND9LSPBJKpMoRnwa7bX4Ke1GpRQzLL3AdDI+hanQwphBK8OV04g72oq6PlyeJD33iHDUS3PgSwE/mw4hJD7++9d9O/j906OwIIvCbVwAAAABJRU5ErkJggg==" alt="火箭（rocket）"></a> 和宇航员 <a class="ig" href="#w564" title="宇航员（astronaut）"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFgAAAAqBAMAAADFUYHNAAAAGFBMVEX////c3NzAwMC2traRkZFOTk4mJiYAAAC8hH9yAAAACHRSTlP/////////AN6DvVkAAALhSURBVHjatZVPkps4GEefZLJX2xwAgw7gdF8AmD7JXGIOM3dIUpVtx+QAwbDJKthmP8atqqlZpZFmIcDq1Cwmi7Dhn+rVk/T9Pok/+P+X5KcHd830OuznH930ZJ/65YMEsJ/2BgDXfZl+cTz4J1f7uz0e/ODOvHj08Nkt6PHkB0+vp9Zr2ApqA7gaLhM642ACXXvkHgl8M5EaG2BoRT6j0924Dwaf2lWKBPuBsqA2uJpY85dHy4xTH4KzBAkd0VarsWFoRbnOuaFPIbgAia0olSyon2viROjZWmYc+sBYgaQz0Ra0Gk+tKGEdWh9CY5CcKRXIgifiBITmyg/W9hNZAkgUDeDO3HE1wIDghwXpzKrw2+0lh1Y8qrEBW1GyoC+934d75Qevc/cOVxOnBbWZpjCj3cGD06mQhOZ7P7SiRKuxse8pFTf0sceevTFIWOfsa+IEWVB33MCQ7mzL2HpjkCA0l1aUgFZjFYBBZpy5Tsa+kNa5I04AWWBCMKQ7Sz8ZQwSI7LPwK6CVmcFd/3w3wZKuA5BlBLDJv04zKD7O4GO74I/+tip/KoORD4joEwBbvTTTzLOV3+kGNvPCRT4gbv+731fqt15aawD7Jw/19TG5rcbQimVffWSWqzOrdLfkUoKrif2HzkSFT+NcxxX3abbkUsLQivKBS4+tKPUrdGdW6VwhgMTVxMlm5/Z0ZrWVRZBqW5ElyIxuCg/XVpSIBy6nigeFVi/nJXm+jhdrSUecwGbnnkz0FmQxJ3ZOHjLj2vvBhi0gtjyjFLAJmtBUFXMaJVtqA7bikaEH94V12CvCNEr8/L+ZKM3dO782Ya8Ie4hEFtTGfqC803zvXe2r9WY89xADErQam45oyzpn/wqcBnU9ViBBFhzeUyqE5hKCJ+NbGiWg1YtP3jp3/2W8WEufJp88oZnBBMazte/8Wk3JW+czGAJjj56KX/72t6cI/c/smb1JXp9U2RvELzsH/wUKPl848aiwdQAAAABJRU5ErkJggg==" alt="宇航员（astronaut）"></a>。它们的纪元以皇帝登基那年为元年。地球人 <a class="ig" href="#w913" title="地球人（人类）（terran）"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACwAAABYBAMAAAB8GQjlAAAAGFBMVEX////b29uvr6+SkpJubm4wMDAXFxcAAAAjrmRDAAAACHRSTlP/////////AN6DvVkAAAIvSURBVHjarZVBjptAEEU/v30ANL6AbTR7DJ59FB8qp8oVcoGogQPEHktZM2KRbZssuruq2pOREilskL6ens2vgq6+4E8X8UH84+tj9v0biPkylWkYRhBYfRn7BSCeMBd4GLEH0exK3C/sQLAr8DCi2YF4wP3CDiBKPMIgSjzCIAD2gocR/S4//KHNuF/cQTphk/AwottpVU3C/eI602AV8TCiq22x0Z7NErPBPIlZx9C0qxezxlWDWcxmaId2FbOJ2UDMdsRvwOv7yYcRpkhqda7VIqlwr0VK7Bd33CpOgbu6agSn7Vl7J0zP0nuKcxu59xhLz2KnnaDaGeFD7vkQcepuxN7jzlAWKeFxxVjCGWcJZ5y4FDDQ7NYBxGsBA+zwBqLGZbHxOqACcarvo43nW3UG4Vr4m6Z3D9eCwKkOV42vU3UGCLgjBrGvF2zb+PB9HcQ+T1WfOnFHsd89tm0uthf7NcIxFnsy56FlezLnONmzWRYi2rNZYnfEsIhZl62vwyhmjd0RXsxmkfs6KKyxO0Jh85I8Afv3L8n9Agy3d/F1qkzvND2b3ml6Nr3T9Gx6p+1Ze6edoE6VdoI6VdoJ6lQZzXiKzj2indFsrmFJ8TxVmkY7gbvPiqjxN4DAdapajV0drgBhJqg7Q8wTevuTPcII4oJNa2P3CQOIBefygDlhxQaHX20Zu88/scHz8+Ph9fLy8VH3H+M13pa/o9M9fxQ26auQ/rxLX4vqn07u3ys8EhB77mSvAAAAAElFTkSuQmCC" alt="地球人（人类）（terran）"></a> 的定义是“地球上的外星人”；外星人 <a class="ig" href="#w830" title="外星人（alien）"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFgAAABYBAMAAACDuy0HAAAAGFBMVEX////Nzc26urqxsbGrq6tISEgqKioAAABp7yeSAAAACHRSTlP/////////AN6DvVkAAAI/SURBVHjatddNbtswEAXgpxdlWcANcgAF8gl8Azs36SV6qJ6h8gUCI90WUit07TY6gZyFfkjODEllUS+Jh/Fni36ki6/Y/iI+FG6bbcm2AdG99Fuy4/cLCNwuW8LdABBP6DaMHi94ALGvxg3qtucJBA+4ZkePZ9QVCNS7vLobigNAgMeserzgsZoeSl7d9jzNTzCrnsTz486pJ/Eczqhn8bKR0upZvIST6kW8btGUehGv4YR6FbvNH1evYheOqp3Y+1nF1E7shSPqsVnF/g/WVrfDKvbDptoXB1VQ726NHuzEQZhHNXo8e+KwZPaVHB2Iw7BSh2JRX1IdikVYqIVYFmOoFmIZDtRSrCrXV0uxCntqJdZl7tRKrMOrWouNY2JRa7ERntWG2DqAJrUhtsI84NpbYvNoq3e3xhKbYR5xtcRAibYH3sLFqh/46Vuw9BngqUT3atbFL7V0d/rQcVyivgveDABeBhTPy9qb+3gl9ns54OcA3H582fRtjGdUNJuPVgkVu8LoECs8nvEIHK3RjLSb7hArPO8Ks/kYazer+YhIuxnNp8JuHxtqRvvYUDPex1rNeB9rNRN9rNRM9LFSM9XHUk2k+lioiUQfSzXjJ4hW0z6lbTWte0Wg/tsbYe9eEai9E50JsVIzJZb3EKbE8h7CpFiomRQLNdPiUM20OFQzIw7UzIgDNXNiX82c2FczK/bUzIo9NfNip2Ze7NTcIF7VxO+seFb/A4G8eFIDJep7Pbi+16Of/6D4b/+O3wHB+kPNYuizMwAAAABJRU5ErkJggg==" alt="外星人（alien）"></a> 的定义是“人在水面上的倒影，或母星以外的文明”，所以字形正好是“人”上下颠倒。</p>
     <p><b>还有没解开的部分。</b>X 开头的一组词都围绕一种未知粒子 <code>xtron</code> <a class="ig" href="#w490" title="未知粒子（xtron）"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFgAAAA8BAMAAAAQ3mBLAAAAGFBMVEX////AwMC0tLSRkZF0dHRjY2M/Pz8AAAAnW28fAAAACHRSTlP/////////AN6DvVkAAAHvSURBVHjalZZNSsRAEIVfqvsA6RtoQLcGDLhtiTdS8C5zBW8wEMjeEQJuRcSt4Iz7ibpI0tM/Ve3Yi2FCHh+P5NWrFPc4/tA/tND4+SqFe1sDANvXGXtaaqyf73jtfnVlgXHluLeE3djz4g47AN/u+huEE2x48ICTxPNlP/aWBasaAHA+3V2/g6BrFr0f0Ez/CmOMMWZ6dC041x2UZZ4ziz6Ao5fCoTkwCCyaBU+v+yZBs+BJrGI0D56DFLvmwbM4ci2Al4iGrgXwIlbWQ0tgF/7GQ3fQVgj/gu431oFbXzK+xmI0LnwddO2LX14WE24GnesYzA7s4joGM56d6xR8dg1gi8d3vwomdAomY4ypqrA3lMUm5zgsmQZjn3EcipXFJgcO66vBmAOHYmWRA0fFuAN2x4r3A4R6YsQdNKTmi8X7Aa3NoSkE100OTSE4HBk5SHMqmqRUP9PwL6nwRmY+Hw9J+F3cMq4pAiPnWsfg1PX5BQD44fdyHKOLqqqqIPx+jkXXxHSF6JrAdIWEJq4rFL/AZrHbefPhF9gkTmpT2I3E9/ENiya+j3nXJBQ965qEomddk7RBONda2iCqHuZcj08H8ZOwmtphHOq4+d+E1aRrvCWeSx4MtCiDiSYU939+qrlclxqFpIXxfv//xfgL14TFHVNRTmUAAAAASUVORK5CYII=" alt="未知粒子（xtron）"></a>：含这种粒子的物体是 <code>xx</code>，<code>xx</code> 上升变成 <code>xxx</code>，含它的燃料 <code>xfuel</code> 能驱动 <code>xmotor</code>，词典没说它到底是什么。第三性是不是生来就定的，也还没有答案。</p>
+  
+    </div>
   </details>
 </header>
+
 <div class="bar">
   <div class="wrap">
-    <div class="modes"><button type="button" data-mode="theme" class="on">按主题</button><button type="button" data-mode="rad">按字根</button></div>
-    <input id="q" type="search" placeholder="搜索释义或英文原名" autocomplete="off">
-    <label class="tog"><input type="checkbox" id="hideKnown">隐藏已确认</label>
-    <label class="tog"><input type="checkbox" id="hideUnk">隐藏待确认</label>
-    <span id="count"></span>
+    <div class="bar-row">
+      <div class="modes" role="group" aria-label="浏览维度">
+        <button type="button" data-mode="theme" class="on">按主题</button>
+        <button type="button" data-mode="rad">按字根</button>
+      </div>
+      <div class="search-box" id="searchBox">
+        <span class="search-icon" aria-hidden="true">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        </span>
+        <input id="q" type="search" placeholder="搜索中文释义或英文原名（支持多关键词）" autocomplete="off">
+        <span class="search-kbd" aria-hidden="true">/</span>
+        <button type="button" id="clearQ" aria-label="清空搜索">×</button>
+      </div>
+      <div class="view-switch" role="group" aria-label="布局切换">
+        <button type="button" data-view="cards" class="on" title="卡片画廊视图">卡片</button>
+        <button type="button" data-view="list" title="经典表格视图">列表</button>
+      </div>
+      <div class="toggles">
+        <label class="tog"><input type="checkbox" id="hideKnown">隐藏已确认</label>
+        <label class="tog"><input type="checkbox" id="hideUnk">隐藏待确认</label>
+      </div>
+      <span id="count"></span>
+    </div>
     <div class="chips"><button class="chip on" data-cat="">全部<span>1418</span></button><button class="chip" data-cat="语法与逻辑">语法与逻辑<span>123</span></button><button class="chip" data-cat="数字与数学">数字与数学<span>167</span></button><button class="chip" data-cat="几何与空间">几何与空间<span>77</span></button><button class="chip" data-cat="物理与化学">物理与化学<span>127</span></button><button class="chip" data-cat="电与科技">电与科技<span>67</span></button><button class="chip" data-cat="时间与天文">时间与天文<span>51</span></button><button class="chip" data-cat="自然与环境">自然与环境<span>73</span></button><button class="chip" data-cat="生物与身体">生物与身体<span>102</span></button><button class="chip" data-cat="日常与饮食">日常与饮食<span>41</span></button><button class="chip" data-cat="交流与人物">交流与人物<span>95</span></button><button class="chip" data-cat="社会与建筑">社会与建筑<span>142</span></button><button class="chip" data-cat="学科与知识">学科与知识<span>32</span></button><button class="chip" data-cat="颜色与艺术">颜色与艺术<span>47</span></button><button class="chip" data-cat="游戏与界面">游戏与界面<span>43</span></button><button class="chip" data-cat="动作与行为">动作与行为<span>134</span></button><button class="chip" data-cat="性质与事物">性质与事物<span>90</span></button><button class="chip" data-cat="部件与代号">部件与代号<span>7</span></button></div>
   </div>
 </div>
+
 <main class="wrap">
 <div id="themeView">
 <section data-cat="语法与逻辑"><h2>语法与逻辑<small>123</small></h2><table><thead><tr><th>#</th><th>字形</th><th>释义</th><th>原名</th></tr></thead><tbody><tr id="w1" data-s="形容词 adj" data-st="已确认"><td class="no">1</td><td class="g"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFgAAAAcBAMAAAAXcmV9AAAAGFBMVEX////c3NzExMS2traUlJRaWlopKSkAAACu4XIJAAAACHRSTlP/////////AN6DvVkAAAF6SURBVHjalZRBToNAFIa/obinlAMg5QBaLtBwBI/gJbxVT9CgcY9lL46YuJOm7E0ZF5TODBC1rB7w5ePP470RD/z/ci5gcf94f9Dl3ITr57sR+1roepFquM3LKhywSkp985HqzLJQmQm2LyDMB0LHUG9Qm+rXbeQRB3B8hDgEobuxL8TaVqsGlklyu2OFXCTJ6gy3OUFMXY37UTaz5KbNzD7LQqT+Wm1GbPtI4i87jXNOHIQi5rsai91bohuVabguRAr+ms1YnHo4ndrp2xSEMKEum9k1EIUq62FZiBQm1O2OxAOclLrq+qzeCEIAET99W7+xrGbHLcAhrGTo6sSd+im7N+B3jnlfv6SOTtyp+ap+HVF5Fo/Uy5mufVwj8Sm1OSFxPNiUvSEGfzAhNtzmhhjE9IScMktLbKYuSwv1Vy57S9ylbjyAfOBdOTS2GPz1dAiFy/JqsHki/vSAIOqX+rThC8TUIdOlOAjP2pv59LnhnZTW9+YXnkg/JdmOlzUwYGUAAAAASUVORK5CYII=" width="53" height="17" alt="形容词" loading="lazy"></td><td class="m">形容词</td><td class="en">adj</td></tr><tr id="w2" data-s="之后 after" data-st="已确认"><td class="no">2</td><td class="g"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFgAAAAuBAMAAABewMPbAAAAGFBMVEX////c3NzAwMCenp6BgYFHR0cnJycAAAABPK4RAAAACHRSTlP/////////AN6DvVkAAAImSURBVHjanZU9j5RQFIYfDui2k7itCVmsDQPTbGKxZjrL+Q3+Awt/ne70DgxWFu5sKDfRiWhhJWDB/TjcmcKV6ubmzcMLPIcbveffL3lElkStf9hFtPCbY+d3VfjrrbvdW7/7qbGry40PD7Uj06Z21TsCP1XnQ8uZGjt/j8h3HmqgNDVcuN+CLKd17MOHVl42n98Fz78jft7+2gSvbqjJ1vxp5tl+S1lw1wbhQytFkvPhBLzM0rGeh4eaLCVE91tWCyncs5vwXSsFhOgd8Q1k6fBRh4dbshQCdL9lBUjB91aFD50UEKInMLjW4hsToA0YXGvxjUO0BfvWohrP0Q7sW4tqPEd7sGsturFGK7BrLdPHU9Ng0BoMWTrUIAHYomdgi5YADElOBdUMbNDC/RwMJcdu3Fu3Pfr+cdMtXOmBAsaKZ4toSdXp3aHmCjEP6q9jQwkl/V7vHlopEJSvBpzkEN/M0NMrE+3rBI7WAKuFRk/2iPbVNM4BYt3a2CPa1wlc2jfo0cYe0b4qMMSvHdp+ZNG+ajCUrrX1XbSvjBWXuQ07tPNdtK8cm0h5khm08120r6qxeiFeS9FTphv71l5LcVId2wBsWivfRfk6WTGzmH6vfI9fmT/1xZdueEg2gZNP2off3Yvr8LTK0qFhHRq8oleDJGoUSPIwPP0YT8/BLD0Fwwo1obYzRBff3pyZpKfJtT+C1HHcLc7M3RidP47PZYn+9+z+CyvZBucH4yXmAAAAAElFTkSuQmCC" width="53" height="28" alt="之后" loading="lazy"></td><td class="m">之后</td><td class="en">after</td></tr><tr id="w3" data-s="再次 again" data-st="已确认"><td class="no">3</td><td class="g"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADgAAABYBAMAAABSXCl3AAAAGFBMVEX////f39/ExMSmpqZ9fX06OjoPDw8AAAAQdx0HAAAACHRSTlP/////////AN6DvVkAAADKSURBVHja7ZVLCsIwEIa/1B6gaVe6aynuKy5deSnvJHgCwQuIUvdVvIA24FrjQvuSFB87Ndnkn3zMP2RIGDGhfTm8BM8zBaCXqQFusz3AZbE2QF0I9W5NCy200MKfgm6pYt8DEGG/POqMSo+oCyB6oclWNrZvbMJhM67Gh8orFCQu2WrgFXGW1vMSB6VbTHWttwC+lOT3Ph1PuHg1OIwrPRUPmUI2ppd9t//4P7XQCkBo4dXh3JQlb1Dv2kyf1AwiaSR5gEscf3aVK4gUKBn50WIcAAAAAElFTkSuQmCC" width="34" height="53" alt="再次" loading="lazy"></td><td class="m">再次</td><td class="en">again</td></tr><tr id="w4" data-s="所有 all" data-st="已确认"><td class="no">4</td><td class="g"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEYAAABZBAMAAABxgE/5AAAAGFBMVEX////g4ODCwsK2traSkpJGRkYaGhoAAAAO5S1gAAAACHRSTlP/////////AN6DvVkAAAGOSURBVHja7ZfBSsMwHMZ/6fIA3Zh32RPM1d0VfQERn8BH8OA76RMIA91Rt4LiTRgTPG7Sih7t4iFN0o6ydtCDg+aSf778yZek358vFdeUNo96ciSzOUTQBnHi8GkMEcKHzkCyDA0uAt+EKoztKgOPuIRJIcE70IPkJTvV6uv+8wMJHGqKR2LHhTjVwU19Z29yaskR/oZ54VfVIYSFM2E2JxmZdbMpvwZtVeUye1Zf65sFUN9I8C706G2c02qKPr0igXYhQzt7P2pTZai40dh/ypHAzAycsMWaDlflOvRLmAQSYRX3k+Hqjw0qkQy7Rfsf7pmog0T0Cs/b2/bsam7z9x2+erdcvmRyb/OvXM7kwUTdSw9l8cSJXz3bMKaqX5zrwSJXg/IsJdV+0dHXtcj5BfrwatJoftf8QgJR4WyUq8Fb+60zLXGoBBUV1alFK/tF6zit8LwOj3S/1F4QkL5bci1F7yrfT+MXO+YXU1RMmyTnF2qUvqq1VsMiHSbhln7RDdafKoAIYucFoqZ/hz/DmGx0qrT9HAAAAABJRU5ErkJggg==" width="42" height="53" alt="所有" loading="lazy"></td><td class="m">所有</td><td class="en">all</td></tr><tr id="w5" data-s="也 also" data-st="已确认"><td class="no">5</td><td class="g"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADgAAABYBAMAAABSXCl3AAAAGFBMVEX////Nzc22trZ1dXVJSUlCQkIzMzMAAABjUm92AAAACHRSTlP/////////AN6DvVkAAAEnSURBVHja7dU9boMwGIDh1x90Z8gBEFwAcYL+HKqHitQjJL0AlKVTA0Sd28hTpzp0AAoGI7VVhkYKC5Ze0GMBxuqe5UP4cXx5WI5msysWY66bcimaCqpiIZZ7CY+5O5otUcRb4Yy5VnEaNJkrmpxV4t3wXjhiqSWFOGzyeTRbogS8sfodM61igLHaR/PEKgEYq2KJYKliiWCpYou2KrZoqzIRLVUmoqXKVOzUso+mHomdWhVdLPdjsVWPeRsn4kiV9j1OP8pWFUw1EQdVOMzETq0RNjOxU3cIgcSupZCGCp+7j8QVvdtn1IlW2f+Kuj01rvi51gDN+tERs0MBYOrspBMK+oE6/2d7iZd4iecZdT9ofnunmv3K8Idd5vUawE+vhuv/vK98AXRVdqQc3Fc1AAAAAElFTkSuQmCC" width="34" height="53" alt="也" loading="lazy"></td><td class="m">也</td><td class="en">also</td></tr><tr id="w6" data-s="总是 always" data-st="已确认"><td class="no">6</td><td class="g"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFgAAABZBAMAAABI5/6iAAAAGFBMVEX////Jycm4uLi0tLSvr693d3cPDw8AAACgBmBTAAAACHRSTlP/////////AN6DvVkAAAHTSURBVHja7dcxbsIwFAbg3085QCzRtYqa7pVyg7ZcgCP0FD0WF0DQCzRDZ4K8E9XeWyUdQsAvflZCVaQOMGHpx/l4PBtbvWL6i87IIuHD1kHbfqBSC83DlbOw7BP9yA9qaFUkqN9iT7UDRHGuOXngsshTtEIC184vUrpr+Bq+xBr0ViNc0OZyuHI7WECluFPFSLhZue7NJ3ZJMWKu3HRzUwLqud88RsK1oVvz8TKpdM0SeYG9mRTeOlXkabueEm42uMlogdpMCNeOHoFZ1m7Gw80SeQaQpCZJDACSmiQxAEhqEsWAqCZRDIhqksWymmSxrKaIWFRTRCyqifexvy6APG3LWLgpPfFBXZlIeGt8cadu1pGwZeKD2v7FJqO5sPsWOhK+z5pNsBqfIuGgroO6c/OwG7aDutOgrn43sE4Jq8G7gXdKEGbqoTios68eioOwpw7E4S94UgfiMHxUh2KhN3p1KBbCB7UglrquUwtiKUwF9kYSizt/nrrySxALM1vQAlUpiPnMlduhdYBOnRHEPNyfSi0giaNrUBLzmWenc6bKxsL59Yx0Df/3s6iFbo8HQG2h0kE4VSv2/yXdBo/3QXy/T7kN/uI+OJvb6ffB/EKl+wHtJL8XfAv/HAAAAABJRU5ErkJggg==" width="53" height="53" alt="总是" loading="lazy"></td><td class="m">总是</td><td class="en">always</td></tr><tr id="w7" data-s="和 and" data-st="已确认"><td class="no">7</td><td class="g"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFgAAAAkBAMAAAD/W+C9AAAAGFBMVEX////c3Ny9vb2SkpJubm5GRkYdHR0AAACKBvblAAAACHRSTlP/////////AN6DvVkAAAE5SURBVHjapdTBbYMwFMbxj0cHQGmVsysvQCAbVJ2pS3WFthkARyxQhQFClUOv4B6MsZ/xkyqF818/fbLQK97w/49wR3wRy3lI4+v7IMXdRxJbM5+Fdvr6SeKxx7dAdyh4bA0qgZ5OaHk89mgEukN5YLE1eGpVlp5OaCsWj33RUp7uUB7YO1uDxxpazZ8CHMdjX7QANbgOeTiKHQxoZc95OIodDGRWL3CIPYztag+H2MOZ1R5e4wBvVq/wGgd4s3qFfRzDyeoA+ziGk9UBXmIOs9URvMQcZqsj2MUpHK2OYRenMEANxiGFQVkY0O6/ZjAoC6+rGQzKwwvNYVAeXmgOgwQY0Go2HAYJsKM5DIJBWWdPhVaWwyDc8CLczCaB8YDn31o4b1rtqyQ+7sVz/LpL7zMp8STv7rn8f78SmSqGKKnhAAAAAElFTkSuQmCC" width="53" height="22" alt="和" loading="lazy"></td><td class="m">和</td><td class="en">and</td></tr><tr id="w8" data-s="相反 anti" data-st="已确认"><td class="no">8</td><td class="g"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFgAAAAxBAMAAACsQHOVAAAAGFBMVEX///++vr63t7e0tLSvr691dXUFBQUAAAA8l17uAAAACHRSTlP/////////AN6DvVkAAACoSURBVHja7ZXBCQIxEEXfyFyFBLYCtwAhViDYk73YieDBg1dL0AqEpAAhHtxdVrIrCXiSzGVg8ubPJ5cve/JrUcCi7xbDd8wGAyi34LkDdnjxPTGarLDilMf5EyFZAriCulLPuh4dnCvP8oIS4i5L9hjLvq7CFa5whSv8B7BOBJWYWdjIAdtt2C5sNuIS0ggKTz9I9/2k7geem6lkk3TUbFHaTNm20MYLuxkeOvPnHRcAAAAASUVORK5CYII=" width="53" height="29" alt="相反" loading="lazy"></td><td class="m">相反</td><td class="en">anti</td></tr><tr id="w9" data-s="是 be" data-st="已确认"><td class="no">9</td><td class="g"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFgAAABZBAMAAABI5/6iAAAAGFBMVEX///++vr61tbWurq6enp4JCQkFBQUAAABUlk1rAAAACHRSTlP/////////AN6DvVkAAADuSURBVHja7ZfRCYNADIZ/7xzArFAdoDNId+ou3angAFqEDpBboNiHuxxXrVbBUgrJS3LeJ4Qj4U+yM9ab2cAi925w0RPLXVYwyIfkCgA52p7BgHwGIDQlZwKZOkfXvCKY/BRiW2/MubScpDBnDDLIUVXfeTqFFd6zB8UGBwwZhxbEqNBTuO1v4VZ6knEw9Xu4a9K+89HV1nvkbI/LL5DCbjhpbSissMIKK7yggxzHUnKFl8IZuLhfgvoh6uGsDuLBUQfF76ODpcV6Hfw4lWptKPyjHpTpEwySzRAgjj0Y/HQfHG+Dq/ZBHp/+cx98AtGqRfOT1+J6AAAAAElFTkSuQmCC" width="53" height="53" alt="是" loading="lazy"></td><td class="m">是</td><td class="en">be</td></tr><tr id="w10" data-s="因为 because" data-st="已确认"><td class="no">10</td><td class="g"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACoAAABZBAMAAAC6W6sHAAAAGFBMVEX////R0dG+vr62trasrKxJSUkkJCQAAABdacriAAAACHRSTlP/////////AN6DvVkAAAHjSURBVHjavZXBcdswEEU/18ydYlQADfBujqQKqPSU6mI1EMksgIJYgOTABQj0ASJ2QTAzziU8/nkDLvb/XWQ/sfARvq7mOF9GmxXAaIGsAIByk+N6TMjN304oQa1URlsih266jzapgTROQ1qZau4mVUnj95DeQjWjSdUUJnj4NVVJ4zqk3ZnDXp3Djz7M4Ic6g6eexfCkxnDobwQHNYLZCwmzKmHhm4CFKmDpMcNSZTjKQzAlUoMpcXYmOFanbMxy9sjGTCWN45CmWjXOpKo/Ocmvau4mVUnjbWFaVAPk6VTpbwsq6vqfpvD/qlyv4+S0rJow+3kbTnDnpRNMB6xfrP9Xzujqz229i2vou+xHMU+fO2Cn9vP09fZJJelzB2yqJH29fVIyqsSoiCoJlGESKMMk0RBVAtxlQkNUCTBdQKeoEtyZUU5fhIb03VBW0rLnxfT5eld4l4vIXbACoS6i5Wm6rAWB9nIful/YVX7Tit3i70kAPfO6cAeUle9DzYb1NmunTbvHzcPuDbuKN607AQDOg7+n37QK/eCjpir2TVfjK4De0kZu2i2uA9wB2yrZtOwJhU69m0vo3tSzuribLmvF+waMNlOno6/Vq/y+sSey6+xJjvXWv4vAdzEBWn913j4BmsvM2FBaIvwAAAAASUVORK5CYII=" width="25" height="53" alt="因为" loading="lazy"></td><td class="m">因为</td><td class="en">because</td></tr><tr id="w11" data-s="之前 before" data-st="已确认"><td class="no">11</td><td class="g"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFgAAAAuBAMAAABewMPbAAAAGFBMVEX////c3NzAwMCenp6BgYFISEgnJycAAADx7QOFAAAACHRSTlP/////////AN6DvVkAAAIOSURBVHjanZWxbptQGEYPP1RdHdUPgEIeAIOXSh1SWX2Bvkyfqn2DJN5rMFuHhogxQyzRpVOBDnDv/bkwNGWxhT4dfVzOZwdf+PdL+M9wuxYY1sM/v66Fv39bC/flS7XMdg91sxKuG+6W4RN9uQz3JfxZoLsjOLQ4sKRL9Ikwdmhx4OSwQHdH8ozHxgvXjWTRAn0i3CXxUM7DfUkS46O7I/uNZLb1FH5sJAMffSK8hSTu73W4fyCJwUN3R/aAZLw0Kly3koGPHsFgW4trjIeewGBbi2vsow3YtRbVeI62YNdaVOM52oFta9GNNVqBbWsZX547AoPWYEjivgTxwAY9Axu0eGCIUgooZuAJLTzNwZBzaYcz+XyrGU+vXfe1mgLAUPBuE+woZmPvS66R6UHddanIIac767t1IxmC8nUCRymEtzP0eGSifR3BwQFgv9Ho0R7Rvk6NU4BQt57sEe3rCM7NCTr0ZI9oXxUYwo8WbV6yaF81GHLb2vgu2leGgm1qwhZtfRftK5cqUJ4kE9r6LtpX1VgdiNNS9Mp0Y9faaSlWqkvjgafWyndRvo5WzCymOyvfww/jZ/D2R9s/R589J980z7/bm/dmF5g/h7ipOCgZzE+NGlJEUelFGUXuWrUoJ3+rt2rDrR6UI2e/7MO7o5Cd9XAbq/DN1nwP1KN9sugrNXyCq7Vtrt591br/ApjoEoEdWmDbAAAAAElFTkSuQmCC" width="53" height="28" alt="之前" loading="lazy"></td><td class="m">之前</td><td class="en">before</td></tr><tr id="w12" data-s="不是 benot" data-st="已确认"><td class="no">12</td><td class="g"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFgAAABZBAMAAABI5/6iAAAAGFBMVEX///++vr61tbWurq6enp4JCQkFBQUAAABUlk1rAAAACHRSTlP/////////AN6DvVkAAADsSURBVHja7ZdNCoMwEIWfJgdwTlConiSX6pl6mILQrRahB5hcoKSLJDb+oYKFFmY2k5hPGWQeL5NdsD3yHSy0T872mTieZQWD/JJsAUCj6RgMxMcAIk3JnkC50WjrIYLJS2GtzM6aS8VJCUvBoBwaVfWdXyewwEdqMIazgMs4SBCjRk/hpnuE06hJxjk383Bbp7rzq5syB9Rcqun5674Az6nx6qQ3BBZYYIHFBxOLCtdSsoW3whUf/NxMGacn1n2wz+qImud8cPC1NR+U3hD4FzQYb59gUJwMAeJegyFP58HxNLhpHuTx7j/nwTfrVEi7gIGG8QAAAABJRU5ErkJggg==" width="53" height="53" alt="不是" loading="lazy"></td><td class="m">不是</td><td class="en">benot</td></tr><tr id="w13" data-s="之间 between" data-st="已确认"><td class="no">13</td><td class="g"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFgAAAArBAMAAAAODVJoAAAAGFBMVEX////Nzc25ubm2traxsbFXV1cfHx8AAABdidWMAAAACHRSTlP/////////AN6DvVkAAAFCSURBVHjatZW9UoRAEISbYSOjg8Ic2XsA3NgIH8q3uzeQ2ipTwK0yuETvzuQySwPxBGaAMZCw+aqr92d6owfoP8J/wQbtu5N+tM84joQkdQbNU5oLcOOnSuwI+Oj0MayvC8Ha+shNl2dQlL4T4GJzoortBjnUQdimey4TkJVi6oLLBERWtuYyyR699Y7Dc6ktXgM/7ox59NafOw5HzEO2JtlDtv6Gyams+yuaqax7WJea5lYuyT+wKvVlrDSpL7AmNc2fF5d/YUXqQRWspx7A66lp6ZZN5SG8mnpUX/OpOw5HFoelaaS1iR5O4xien8ZD4JW73CETeKFDTkB8N5Y35/3VDac35/3LLWt+sniUrd8CDJoAoG/5BEAexFItfZcbtKzi60qy9nWlfoCKEjDYxslIPSIVn7XtNQys1VnbP76DX/pulOaopOHsAAAAAElFTkSuQmCC" width="53" height="26" alt="之间" loading="lazy"></td><td class="m">之间</td><td class="en">between</td></tr><tr id="w14" data-s="但是 but" data-st="已确认"><td class="no">14</td><td class="g"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEwAAABZBAMAAABmot8wAAAAGFBMVEX////Kysq4uLi2traurq5ISEgQEBAAAACgvn2IAAAACHRSTlP/////////AN6DvVkAAAGCSURBVHja7ddBUoMwFAbgn0dct8z0AEzoARhuIHoSL9FDeQJntF241Q5unTbDAVTi3oILbEpCErC6hA2Q+fkgZF4yCVYYc9CoFFj3ppHdu2Deje1KzMpTQ/VzjlQLx2fOsC+sr6nUlUCYj/+2MI38ma9HMADXA9Td6B8yxabYFJtif51U781Hc1vs8Gy0hfn5L03CoUeTCwSrabDO+727cthyr4D6IJ87ptGTRHBVGR1gWC61plcZzOTLzUBP6w0Wl3grB2JChvkybYQ/Vu+RxZRgW3pjogg5wNOD8MXqB2Qx0Of02E6GHAB4eli7Y/UGWQwAlBidJRsG8LRZu2IK63NkxXocWbEeR3bM5MiOmRw5MIMjB2Zw5MJ0jlyYzpET0zhyYhpHbqzLkRvrcnSsAG4rT8WRqgDrrJDgo1SxtgLsXFsV5MNOVUFeTHHkxRRHfuzIsRZrZGTdLsg5JcWWxwyioPdb924BFJciZtijFp7dAgBsfzFbLgYiVTtb/uO68A0bVKPejMVG+AAAAABJRU5ErkJggg==" width="46" height="53" alt="但是" loading="lazy"></td><td class="m">但是</td><td class="en">but</td></tr><tr id="w15" data-s="通过 by" data-st="已确认"><td class="no">15</td><td class="g"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFgAAAAuBAMAAABewMPbAAAAGFBMVEX////o6Oja2tqkpKRpaWk+Pj4kJCQAAADxBOjZAAAACHRSTlP/////////AN6DvVkAAAE4SURBVHjalZXNbYNAEIXfshSAhH2NkGlgxVYQKyW4gxSR5tKCAw1AcAGWVsrZdg7+A+bBjjmOPj0+7c7OmC/ov+QFFikuQRRNxqsp2lqWd/iWcL5N0Xbyf/3bjywettQ5yUzBnX1jKgGj6q2bVC1S5K45fIqQsujtuzw643FspEmFfSDnnLtLK/02xakmsPHoZLQl0QmA3J1JdCmjE8xFJxX2PekNHr0pTr8E1lpfb1BpfYWV1rfe0FnfYJ31vetU1ndYZf3oZ431A9ZYP1+KwvoJK6wHbzBuPYDj1sPXHbUewlHr0dyIWY/gmPV4IkWsx3DEejLrlq0n8LL1dIouWk/heetAdsqsdU3gJWs5+ResJWw8ukCt2R7M3TkwayAFif4j68f6NYOx+mCrqlzxdZyxosle293/eFeb1r1X87EAAAAASUVORK5CYII=" width="53" height="28" alt="通过" loading="lazy"></td><td class="m">通过</td><td class="en">by</td></tr><tr id="w16" data-s="能够 can" data-st="已确认"><td class="no">16</td><td class="g"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADYAAABZBAMAAACHycphAAAAGFBMVEX////v7+/Hx8evr695eXlEREQKCgoAAADk6Xo1AAAACHRSTlP/////////AN6DvVkAAADRSURBVHja7ZZLDoIwEIb/yrgvxQMg4QJ4Bk7kxsOJN/C1xysQa3RNXaCUNi0+diSdTdv50k7mz3QybAOvzfwI1C1Xyx13rDn1HiUBxgFA3XhSEC4Hz4vFh3hs5SQJCECe/p5DYIEFFtgXTI31waZx9qWUAFTOW/O1P54CQcRutgAhj9xMgMCyqWtNaM99n1dHS896l/HXsa0sPaWSWkJLz4GxpdToYbKo1GwLk0GI964N/wHTrzPv+AICUO+5Ob3oe0ZVDsl4vPwO7/ySlP/k8ARaWCuEaiJh2QAAAABJRU5ErkJggg==" width="32" height="53" alt="能够" loading="lazy"></td><td class="m">能够</td><td class="en">can</td></tr><tr id="w17" data-s="不能 cannot" data-st="已确认"><td class="no">17</td><td class="g"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADYAAABZBAMAAACHycphAAAAGFBMVEX////v7+/Hx8evr695eXlEREQKCgoAAADk6Xo1AAAACHRSTlP/////////AN6DvVkAAADUSURBVHja7ZZBDoIwEEV/YdxD6wGUcAE8Aydy4+HUG6i4R45grJE1dUEorWkxYUfS2TSZl04zP9OZYQd4LfIjUH+8ftxpz56V9igJsAQA1DsRBeFx9UQspt/LP07QtCCI0oW6ZjqHwAILLLDZTAKErvL3rPrkjykneh1P3WQNQh67GQeBZUvXmtDdd3p23AwiNoT6nCVDczelXe0jSKUVVWZENcyq3th2FF61NovLkR1hM3Cu50r4D1h+nXnXFxCA+pLY28t4z6pKk8zaXyC8+8u/HL5gAjAasJQkKAAAAABJRU5ErkJggg==" width="32" height="53" alt="不能" loading="lazy"></td><td class="m">不能</td><td class="en">cannot</td></tr><tr id="w18" data-s="确定 certain" data-st="已确认"><td class="no">18</td><td class="g"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFgAAABZBAMAAABI5/6iAAAAGFBMVEX////S0tK5ubm0tLSurq5dXV0PDw8AAAC53m2CAAAACHRSTlP/////////AN6DvVkAAAGASURBVHja7ZfBToNAEIb/xe2djX0AQu1ZU+O9afBubHwD38GHqhrvNg0PoNWrEQgPULt78GYLHihrEZIdoo1V4TRLvgz/zOwys+wC9MeqwYIXl6mCkPmC2RKiCIdKQhqdCgjW45j5VBG9upr5flFZ5SMhGDhU6m0kdX8e5tVJBbMpcPCgzd2BAU6uPuzIdb5VM++vjIVvhtnhynhqym0N9ZvukWNK3R4AhFNAlL9auZEQRACAL5W7Gu6AeX20HBLsHqSPPk6NnsMYgNXDrOy4BCfjCQC0HZQdlz0rBQBwwMgVnPtIJ1Q4gIWXmAYvfQydZEKr4B0wAubKpnjOglwqkowswzs2SUb3LOtWZjjS59wc4NsoZ61zm7xFU2OA6zqNmtnx2sIYoPsL/0ih3pjJ1HisLq9z8/k2bnr3tkwFUQ1YH6uf1dw6yfXcEAJ0/+9UsLXDyauePIjDSdZSBk2e6XmWEKnuZ0J+7lccNhvT74NY3G/oPtj2JP0+2NlQ6t4BFKpaWqFFvk0AAAAASUVORK5CYII=" width="53" height="53" alt="确定" loading="lazy"></td><td class="m">确定</td><td class="en">certain</td></tr><tr id="w19" data-s="改变词 changeword" data-st="已确认"><td class="no">19</td><td class="g"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFgAAAAiBAMAAAApAgOgAAAAGFBMVEX////Pz8+Tk5N1dXVtbW1WVlYsLCwAAADe+WNhAAAACHRSTlP/////////AN6DvVkAAAHBSURBVHjanZTBbdswFIY/yuTdjjoAXWQAHjJAqqQLCEEn6AgtskVGyAIBvEBsbxBYAxgNB2ht9Wyp7IESJdFS0EYnPuLX44enTxT3/PuT/EcWiXvtlWLZrf/YYfRiLnne9cNfdFg/ReH0a0K/Ma7olmUEcSBBD3Y0QAkgYmKBJCu4mrMAjns7M0D19FkDdxZgb0FeA8dLJErb3TcATmtuAQ6HQgNp6veybTUz7ehy6gLArZAmPnuFvNJswpxVU/y03MTZk+VGZFRF+Cg5VQFuy2yk8czwoW2dAEqzhsp64qjxLYi8aZ2Ap54iNnSgCU0xRQxAQ+1FyqkmiYGW2oeVZpIYQGTURVA0Z5rYt3YbkL4oR+w9WT79aIvssS6MD7stVIWJG/McisW8fDEeo7Jo1sPsUNFjyS/P7FbI1pCekSOKNlYobTdDjjsb/66S1or8IaJO07G/21uhzqjHroLWijPqsXDVGKCC5G+EgwGtiW9cMp0BStu1f61+ATi2H8RP+lJLtp0B+UPtB7Lfj/TdfU/oeaw0dhrCkbBMu+nmwoRjz54LxL37Pe82XpcAwbVF4G4uRtHL4i/Rj93G4t3381+6EKJQEPkiNQAAAABJRU5ErkJggg==" width="53" height="20" alt="改变词" loading="lazy"></td><td class="m">改变词</td><td class="en">changeword</td></tr><tr id="w20" data-s="从句 clause" data-st="已确认"><td class="no">20</td><td class="g"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFgAAABSBAMAAAAiIA5hAAAAGFBMVEX////j4+PFxcWamppxcXFJSUkkJCQAAADbaYbLAAAACHRSTlP/////////AN6DvVkAAAHLSURBVHja7ZbBbtMwHMZ/tsMRsNnOYLWVuHah3NcxXgDRZ+GhELwApN19SlqJG6xVxLnTMrFj53BI2jpNJhUmJBDxJdGnnz5/+fuzFPGO/Zf8BZageORxttWMCIsXN/ZII49K+DbyHURHA3AR+6o6KmNcVbbLy23yqkrAty9v4IkpIaEBaTm/GcKBKY0MgCIg+Q6oEbD8KF3+0oIgT26GcDgCvp5Jd/1Wg9hMwxjzeEyvz9gYo9dBjDEPz3hh3dQYo/3RXWRy+IrVrDquCHUSMk+rc3YTejroU5kLqxkDurYYoqwYw651hDpGhixTH3YTehp2rFczToGuzRMfLox3rSNUH5BFalk13rFezRgA0LUu2cJr46p1hDou+hYyT9dFclPsp5KwadzfGD97v1ETuy5SymKb9DJ9CsAcX138Vp9VmBmvotYVn9XB+PekhOXrRqfRPa7Vn4MD4HPN4QT9o6aqYQAursHhI27jOtwYI8/uihHWeWnp1PirAwJ6hzVYwGnWoAYI07Rjo/qXHEoL/xtw0eamTjfAyw8A55O94MVlCm662C9zDpC1h9LCLdzCLfz/wFKDsHf/uPpr8ECDGDzfC1YhQPe+mX8C6aiMh7SF5jsAAAAASUVORK5CYII=" width="53" height="49" alt="从句" loading="lazy"></td><td class="m">从句</td><td class="en">clause</td></tr><tr id="w21" data-s="的 de" data-st="已确认"><td class="no">21</td><td class="g"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFgAAAAwBAMAAABnHKAwAAAAGFBMVEX////Nzc3Hx8e2traurq5ISEhAQEAAAABRHgczAAAACHRSTlP/////////AN6DvVkAAAEqSURBVHjapdbBTcQwFIThYYi4IzdghRSwUMKKnmgOLR0QCti1rD0TiQYwHGLYxHn2ewgfrV/Rdxrn6gn2Q/w7nkbxupMu0/P51lu/HGIKVkY6Aa/RGE9v17vP0RanAx7ucIymOET2vZfUlMSD515SUxLfA05SUxJ7gJKakhgAep8OWpxOGDwAcI/3qMSzGADc7mtsx1kMiOoiPmaxrF7H6SWLZfU6nj5+xKKaFbGoZk0sqVkTS2pWxYKaVbGgZl28VbMu3qrZEG/UbIg3arbEpZotcalmU1yo2RQXarbFWR2WcVWc1XlDqIhndd4QKuKVmsut0NRcboWm5morFDVV8UJNXXxRUxdf1DSIf9VEUMVZHUBAF89qoMNw4y0xH8/o4JztlXfub38F3ys0pHrkkcTmAAAAAElFTkSuQmCC" width="53" height="29" alt="的" loading="lazy"></td><td class="m">的</td><td class="en">de</td></tr><tr id="w22" data-s="的（限定词） det" data-st="已确认"><td class="no">22</td><td class="g"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFgAAAAwBAMAAABnHKAwAAAAGFBMVEX////Nzc3Hx8e2traurq5ISEhAQEAAAABRHgczAAAACHRSTlP/////////AN6DvVkAAAEqSURBVHjapdbBTcQwFIThYYi4IzdghRSwUMKKnmgOLR0QCti1rD0TiQYwHGLYxHn2ewgfrV/Rdxrn6gn2Q/w7nkbxupMu0/P51lu/HGIKVkY6Aa/RGE9v17vP0RanAx7ucIymOET2vZfUlMSD515SUxLfA05SUxJ7gJKakhgAep8OWpxOGDwAcI/3qMSzGADc7mtsx1kMiOoiPmaxrF7H6SWLZfU6nj5+xKKaFbGoZk0sqVkTS2pWxYKaVbGgZl28VbMu3qrZEG/UbIg3arbEpZotcalmU1yo2RQXarbFWR2WcVWc1XlDqIhndd4QKuKVmsut0NRcboWm5morFDVV8UJNXXxRUxdf1DSIf9VEUMVZHUBAF89qoMNw4y0xH8/o4JztlXfub38F3ys0pHrkkcTmAAAAAElFTkSuQmCC" width="53" height="29" alt="的（限定词）" loading="lazy"></td><td class="m">的（限定词）</td><td class="en">det</td></tr><tr id="w23" data-s="做 do" data-st="已确认"><td class="no">23</td><td class="g"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAABZBAMAAACK17omAAAAGFBMVEX///+8vLy3t7e0tLSvr6+srKwMDAwAAACuk48eAAAACHRSTlP/////////AN6DvVkAAACVSURBVHjaYyxnwA6YcIgzsECo90hCjAIQibcPzjIIwmUFGRgY3jMYMxmyMNw5gKwBwtrDYojPDhYHqBFIupgYWBg+/DcmybmjEqMSoxK0l3h7HofEnX1Us+PD/9FgH5UYlaCqBKQ+//8BSUgQKiHAOAtaizPA63V9RgYWBoY/7+H1OYw+wILPDhUWjNocUp8LC5PmXAAH2B8N3FaWyQAAAABJRU5ErkJggg==" width="29" height="53" alt="做" loading="lazy"></td><td class="m">做</td><td class="en">do</td></tr><tr id="w24" data-s="每个 each" data-st="已确认"><td class="no">24</td><td class="g"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFgAAABQBAMAAABv6K9qAAAAGFBMVEX////Pz8+0tLSSkpJqampUVFQxMTEAAABpL4FHAAAACHRSTlP/////////AN6DvVkAAACwSURBVHjaYyxnIB4wkaCWgQWN/+88EkdYAb/i0weQJYvxO+MDMuc/KW4WJOBmBsZUOPO9ECHFSMYJUhR0o4pHFY9YxZjZag+CyexIQPH/s7gVU+QMpYdIHFECilVFGBgYGAUY3hNVyAjiKDNG08ao4iGh+PY64lTeXsfAwnDuEXGKzz0aDedRxaOKRxWTVXffI0Hxv9XEOoJENwsQq5SRgYXBVYRIxcIMLAxMxrQJOgBiphf/uce2OgAAAABJRU5ErkJggg==" width="53" height="48" alt="每个" loading="lazy"></td><td class="m">每个</td><td class="en">each</td></tr><tr id="w25" data-s="为了 for" data-st="已确认"><td class="no">25</td><td class="g"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFgAAAAuBAMAAABewMPbAAAAGFBMVEX////a2tq3t7eTk5NpaWlAQEAkJCQAAAAjAb//AAAACHRSTlP/////////AN6DvVkAAAEuSURBVHjalZXNbcJAEIXfDnuPI7kApFCAIRUkUgqgGsqigAhRgQMFGIkCgrRpgM2BP3vneXfwcfzp6TvsvHEr2D/BU3AMbB453G3Y/HtN4Z/DXo/Puy4wuIqtHrvqvGXwAicd7T5AogX1lEXPWLTAfbJoYdGCkeg3Ei0YiZ6QaAHs1gJkrI/kbYxa7whstb68OqP1BTZaX9+zzfoK26xvm2KyvsEm6/sOWqzvsMX6sd0G6wdssO71Rtm6B5et+41UtO7DRetB15WsB3DJetiiBeshXOiQpJ/zHZLAeeu0+bPWKZy1VjelbsajFezeafQcXYDHb/qr2beNai5UYbv0aHXOKbxsdO8fICCHJgZ27yI8Fn/acIr5UU1reMxqfX6Ar0CmHu6VHU06fep2/wNDJqvcZ09tJAAAAABJRU5ErkJggg==" width="53" height="28" alt="为了" loading="lazy"></td><td class="m">为了</td><td class="en">for</td></tr><tr id="w26" data-s="从 from" data-st="已确认"><td class="no">26</td><td class="g"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFgAAABZBAMAAABI5/6iAAAAGFBMVEX////MzMy5ubmvr6+srKxISEgcHBwAAAAIwIAkAAAACHRSTlP/////////AN6DvVkAAAGkSURBVHjatdfLbcJAFIXhw8QFmA4ceSpwB5BOaCLduYSIAkCyWEdJB5CFH8zjPg6LsAP9Mp/Anrmz+wT/CvivuMFlAn6zz9Z3++SzPRCODa5n7UL5JfB2fJHxft4NEL64un5Ag9hNtxP7a4QB3xP90/Xt44uOwwHXif5TYncf6ZhWB4BXB4BXz/8gqZ5jUr3cG5x6iTn1etdR6jWm1Nv9zKi3OBxwmegHNnaPkY4JdfIM9q136SQOB+/S6dPtqtPYVWfrhqfOYk+dr0iOOo8ddbHW2eoittXlKmqqy9hUV+uzpa5iS12v/Ia6jg21sKfoaiHW1dJupaqlWFWL+6CmFmNNLe+wilqOFbWyd8tqJZbV2lQgqrVYVKvzhqRWY0mtTzKCWo8FtTEj1WojrtXW9FWprbhSm3NdqTbjUm1PjIXajgu1M4vmO7oT53OIN+Vmc4gXZ2p3fk7Vbpyq/ck8UftxoiZm/qeaiJ9q5jSxqZl4U1PnlFVNxauaOwEtai5e1OTZalaT8axmT22xu490HAb88MfSvgUa+rD7ceNjxPja6fgP/RynaJ15VvQAAAAASUVORK5CYII=" width="53" height="53" alt="从" loading="lazy"></td><td class="m">从</td><td class="en">from</td></tr><tr id="w27" data-s="从…到 fromto" data-st="已确认"><td class="no">27</td><td class="g"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFgAAAArBAMAAAAODVJoAAAAGFBMVEX////Nzc25ubm2trawsLBVVVUgICAAAABtOWEXAAAACHRSTlP/////////AN6DvVkAAAFRSURBVHjatZUxboMwFIZ/XjJ1gojuBOcAjudO6U1yid6qR8gJKuSqK1CqDFnaki7ZqnSApNjPGEtVGRh+ffr1gfyeoweEP4T/gueoXlsrEwpA9aUccKnt7E0BKF8WWbjGd+1oFjq6b3mB0IWKGZxL/bzlxbnUj1umQQqfjeM3CR4TkEqHHpDzmIBIoHBX2zG5O/rqHYdJ4SnImgAgleddSDUBQCTw7q42Y+o7RqrNuINJBVX3ZyMNqu7hMGsa0XPGFzjI+nqeQ6yvcIg1jf5UR/wLB1gPZnDaegBPW5PnKLB4CE9aG3sjlefaV23A49PYjQxNTfRwZEyYlLfa2nX+HWLBnh1yBGZ3ZhyfDjdLTsenw37NVu6Y9RIfDeZ2nEpdZwDKBsBlFSdI4mOdMTgSutgAqNiFUGzI8eWeC4jprW4BYDVDYuTtwgFDdG/xx3vwB+lql/UaHhIEAAAAAElFTkSuQmCC" width="53" height="26" alt="从…到" loading="lazy"></td><td class="m">从…到</td><td class="en">fromto</td></tr><tr id="w28" data-s="语法 grammar" data-st="已确认"><td class="no">28</td><td class="g"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFgAAABEBAMAAAD3r+/nAAAAGFBMVEX////p6enQ0NC2tragoKBnZ2c0NDQAAAA1mxEQAAAACHRSTlP/////////AN6DvVkAAAHjSURBVHja7ZVNbtNAGIafiX0Aj2PWNUSwJT+FdR1yAXqIXoAFd0GUCyAOgGQk1lSDI2WFMMbquq19gNjDImbixnHjQiqEYCRL9vjxO6++7/WMeEn30eOXYB3m3eFCpbexkd+R578Htlc1znJKygQhnZ3w5SnA2Rk8er7TxqV5TvfsGU4oTp8OedUJFs4SIXW30uV/uinfvkNBHMMyhCKE/qgVjucAqroKBdZoPzYmFhTzCagJKGsIlnlbRjXUvW/jzeDL/NBZKvtIK2tWl/oa1nVftNZZ55uz2nSwMeLFMQzOIdM5wpFgtcNJAvRnUL4WB+m9IxAGLpOSMtn8Qkj0J7xxGgeOCZLD2yr8jXH1sTc98NMo6FBnHTPwxRSVG3hd2WFTeAyeX0TGRv8ko3z3xAd3izCI6Rs1cipYSMmS3oMtjsUYwPPTKNjhWcd4PoAYo/L2Ov8UfrzquPTTKLgZvkCv0/E5uNlG12wAMDiX5j7zrsHNbc6bCcekUNZga+I3pWU9JjVYzDpvX1tGthlBpx3W4caEddwON9Jttbe7WRqBzcUiWC37wUgEwMPGmi42qoILdQ123T3t/GA9q5JQLHbD4rC6ef/vHvT/4d9KXXgLeJ1687Pt7zjuqLw6ju+iGj8AfEmRIVIeKWoAAAAASUVORK5CYII=" width="53" height="41" alt="语法" loading="lazy"></td><td class="m">语法</td><td class="en">grammar</td></tr><tr id="w29" data-s="组 group" data-st="已确认"><td class="no">29</td><td class="g"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFgAAAAkBAMAAAD/W+C9AAAAGFBMVEX////s7Ozl5eW0tLSgoKBaWlpAQEAAAAAlsMp+AAAACHRSTlP/////////AN6DvVkAAABoSURBVHjaYyxnIB4wMZCk+P8H4lT+/8DAxHBnH3GK7+xjYGK4d484xffukermUcWjikcVjypmYGFgYEAqZd6jyzMKoCr+u5o4c5lJdYbSQ1QRQQYcrhJhYGFQESHSXEYGFgZGQdoEHQCa5xE+M92CFAAAAABJRU5ErkJggg==" width="53" height="22" alt="组" loading="lazy"></td><td class="m">组</td><td class="en">group</td></tr><tr id="w30" data-s="有 have" data-st="已确认"><td class="no">30</td><td class="g"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEwAAABYBAMAAACt/gyVAAAAGFBMVEX////MzMy8vLy2traurq5ISEgbGxsAAAAp+xQVAAAACHRSTlP/////////AN6DvVkAAAFnSURBVHja7dZBaoNAFAbg31+zblI8gKgHCL1BvFTPVgjJCRoC2aoJXRdi943pQq113hsnlLaL4qz08fPmE3mj3iNuWcR3Y8VO1gJRqddv95G7W1ldS/emdQHsTs5YvveXl40rVm/xkOD15IiVlRfHc6GjkIURV0JHIcuAVOgoZBFAoRvG8sqLASCeXzf2WL1FGAEAV0Y7Dpv5WXOVLoftKGWA1FGRKToqMkVHTSZ11GRSR1UmdFRlQkddZuqoy0wdLTJDR4vM0NEmG+pokw11tMpaXdnH6qMia3XNVLCfAG11U0G77KuO7WzaTqxWx3Y2rQdbo+OYrNdxTNbrOCr71BFjsk4HAmOyRgcESGaR4xRPZvB++7vwT2MB8hfjLeTyU5QFKA5GrNibMT+7eVOxEt8oXA5aLE2NwtP0TqfYFJtif3Rawntu/g4WAM5teQF0d7xrYu9rVy//9k2T0BE5gwiQ/uCTfgCOSp2xSq8AGwAAAABJRU5ErkJggg==" width="46" height="53" alt="有" loading="lazy"></td><td class="m">有</td><td class="en">have</td></tr><tr id="w31" data-s="如何 how" data-st="已确认"><td class="no">31</td><td class="g"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFgAAAA2BAMAAACxRUMtAAAAGFBMVEX////z8/PGxsaZmZltbW1TU1NAQEAAAADvz1h+AAAACHRSTlP/////////AN6DvVkAAAEaSURBVHja7ZXfCcIwEMa/pPHZ/llAcIIiDiA4gC9u4AiCy7iBbuCDCyi4gNoBlEZfpY0vau9iDVZQROxTcvdL7kv6cREjPP/JCiwU9gkAowEAAQAZk/Q+AdJLRsYKi5VVi8BmTBJeLKHtYiSQ07iBAoTPd2bToBhGUIDoM1iwWa1HEoqvvv+CV6/uD38GVrfR2nJU038MZ1Mrc+w8lmHsTOLQLPwKmr2+vlosBVAfOw8YhtSV2bf+lN28ArxcfoVmbd5s0Q1f3nDB+YRFvGEFGUY74LuqvkNGW/HGeHAdULb+Hek3umjK4nlZ+AbnM+a2K3OakM5ZwNvSyilVLMuf7ItTJX/Uiy7ateAmADFI6M7FAUudGkUvX90ZeBo1cYGe/CEAAAAASUVORK5CYII=" width="53" height="32" alt="如何" loading="lazy"></td><td class="m">如何</td><td class="en">how</td></tr><tr id="w32" data-s="如果 if" data-st="已确认"><td class="no">32</td><td class="g"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADYAAABZBAMAAACHycphAAAAGFBMVEX////j4+O5ubmoqKh8fHwuLi4KCgoAAADB7riUAAAACHRSTlP/////////AN6DvVkAAAHRSURBVHjazdZPUsIwFMfxXx5x6xThAEovQKkHcNQTOJ7EjYfyCiIegMHukYquGdtxXAJ1kf7JS15wxpVsmPY74UNpEqruEXxROEGbt8I53TdttZBHxRONTS63j8lhbwjEkXu6KhFDYzTO3m8D16DOsc1C19e/wDTUaBgYSABGY3kgAUGRgKBIQFA0v4ssmiaL9e8pinUTxeY+SGLTJLG9f4LYNkHs7rsvds0XrfniiVbzRHueuaLdXJHNT0dkzRH5vOYib1x01gMTncZEdx3Zotts0Vt/lug1S/TXbSf6rROF9d6KQmtFaZ9oRKk1ori/1KLYalHel4woNyMG9rP+BZ5CjYaomr3VF5PvYFPXH+H9mk4P7uX/qWnsX+QyONVYPsrt6I5QBj6xgsZJvz0s6j8pAMAQGnGvOVoWwNdN9y01aFQfvGbqal6uL4Vr2K8wSBMs1kJ7y1SKNNp9+m2/wWCMXoLZ2mvFs0oBpNG2cFs1x2AMoJdgWjotz1QKAEijXc6b0WAGNiIxDUwkpoGJxDUmEteYSI5mi+RotkiuZonkapZIntaJ2mgVmzUqSmbTs0gjz9TxgzeTojKfaGxQiU8ws9+eX0ZQoeeXOP7LWvkBXLauyfzGqNIAAAAASUVORK5CYII=" width="32" height="53" alt="如果" loading="lazy"></td><td class="m">如果</td><td class="en">if</td></tr><tr id="w33" data-s="如果全部 ifall" data-st="已确认"><td class="no">33</td><td class="g"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACYAAABZBAMAAACgZ0uJAAAAGFBMVEX////g4ODQ0NC2traqqqqRkZE9PT0AAAA6px/wAAAACHRSTlP/////////AN6DvVkAAAGmSURBVHjarZW9ThtBFEbPXYY6a49MWohFb/FXO+IRSOhB4gXS5GkieqM8gVGSHoFE+ljpbdnjwp3ZoZjZ2Zldg4zMdvf47tk7882u5TuNK2M9ppg+AGANtAC6e4rxfdr199vqezVyGgGrUej+n8fL2nOly+R/fRbds7/qTA5rjRmg+2ljBg1jBg1jBg2jW0dqdCw1+vUmRs8SY7kvsbFksTHsX2QMLDJW+1wZK1YZozyCMWLBGOdWGmNWGpN8vTFh3pieA2dMmTPWzovu2d91JofMGmdS90HVmOx/bDDa7bXP+HszhTXgX5cZgOSK8TUg57tQDAywc5G5Hy0AxjWv9iFfKH666niX4QIFtPNlOcUnu/HMMJ0WvipGntmb0HF3B9sv+iQPZauc+YqnHw6d9Bi4mSXMLC0/c3SrK94y822olreeFdXH6Z6XZlboAwGTA3IgwFb5rROTgx0ZoPM5c/FEGZlNM9povSMaGRXrZKTco2YhIuvm+xoy2u8xcH0tqozIF5ueKzucf/DVZDg3jj2Ejn+vZNQ5ymGeA3I2B6uRNf/LngFbZZU5p8tNygAAAABJRU5ErkJggg==" width="23" height="53" alt="如果全部" loading="lazy"></td><td class="m">如果全部</td><td class="en">ifall</td></tr><tr id="w34" data-s="如果…那么 ifthen" data-st="已确认"><td class="no">34</td><td class="g"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFgAAABFBAMAAAA88zxCAAAAGFBMVEX////S0tK8vLy2trajo6NISEgcHBwAAABd5tTfAAAACHRSTlP/////////AN6DvVkAAAI8SURBVHjazZYxjtpAGIU//0N6SLaOrDFNOgfaNPgMUQ6wl8hhcpREcIGFWEprW9ZWqwiBqy0irUlhGzyeMTtbrBIq9PTr+WPG/3sEX/H/CK81PCErLYMEyO4Tx3CeDjWVAPkvHfpjPK0dzlEaLBwGUbovQ2tYx+n9rW2sp1URWhgSsS8dx7RiV9rMOj4VDuZ5bFELSGR7gOuJAuj4yWWtp8MnSuNx50UtADo+rX2oZQTPKTc3OGKtp6YsXLNembL6BMD08eH3R3t69vjw54P1Io1T56X91o1Rh/XaHh6zXvTlltmPWsCf+rIpHtQC/tRnZh9qAX/q/nY/Sy3gT23kxsg2Rt0TZYB3dRvNRHpmGwUf63YbB1k3Yt1uo4A/9TBFr1IL+FNPLI84LUIgK48w4wjMgGNYrm8nNl66S8BRCAdH8uv4SgHZ1m8AItUCABybKwn+j9L8F3XskMfr2CG/EGOumm9beNdU6lugk+ufsKSVu0upv6fLbfBlWMD1t2q5VZ9D8zSyVA0bBCCrAn3prHa43rDQKys26g03+pIm0jkozTw+7czhvFJJL6jkbBwOGwTqXSsbiZRVSlsNAlkpup+BcjEeNgj1hii0Eqk1hsigziq1MOJVesaDBjHkfZdIRWdsUhdVoM3kFqjzzgFkwaG1rnNuwkuaHJpEKtKzA0Tn+8pSlfQS6akAMRx6v/xC3E+kIg3e/+gdbvt/rqiCuifPplURTsg5bc1LbhLJIb/w5Y+Uc4ld8usl0l+hZyMWYD+lUAAAAABJRU5ErkJggg==" width="53" height="41" alt="如果…那么" loading="lazy"></td><td class="m">如果…那么</td><td class="en">ifthen</td></tr><tr id="w35" data-s="属于/在…内 in" data-st="已确认"><td class="no">35</td><td class="g"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFgAAABZBAMAAABI5/6iAAAAGFBMVEX////MzMy5ubmvr6+srKxISEgcHBwAAAAIwIAkAAAACHRSTlP/////////AN6DvVkAAAGySURBVHjatdfRTcMwEMbxq+GdBjGARTJBN2hGYQm2SzcIDJBIHgCRTuD2IU5iO+e7D4n2iVZ/0p9oeuYOn4Q/DD0qfqbBTeHniYgqIiKqTMvH43f8PPzi4d3ijFvPX7l+ovXtl6v7r9FZLm6a/at+ct0HyjAn+nGwuT5y6kJszjQ6+ENprO/gmFUXP25OXYw5dflGYtTlmFELt2h9vHVwbM75paWbv7HZpaV4pxa/VrlajHO1/IXN1HKcqZVRkKqVOFVrQyZRa3GiVsdXrFbjWK0Pxkitx5EaGLmbGog3NTLMVzUSr2romFhmCBQvMwQ7gMIMweKgBo+2WQ3Gsxo9NBvrOzg2J/p9zNnte3qF48GZFo39hWqLxuP1cELNvqc3i8aDMy3615jFYDyLsTiIsTiIoXgRQ/EQxEjsL0GMxMN1/SfP4GIg3sR6HIn1OBKrcSxW41isxYlYixOxEqdiJU7FcpyJ5TgTi3EuFuNcLMU7sRTvxEK8FwvxuBOX43VWIPE6K4CYExdjTlyKWXG8D07ROvbi2IUw3Qen7fz9wz7IiZd9sMp3TWP5mNsH/2M7vgM6cK9qqTcjjAAAAABJRU5ErkJggg==" width="53" height="53" alt="属于/在…内" loading="lazy"></td><td class="m">属于/在…内</td><td class="en">in</td></tr><tr id="w36" data-s="变为/进入 into" data-st="已确认"><td class="no">36</td><td class="g"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACoAAABYBAMAAABxB3iiAAAAGFBMVEX////Z2dm/v7+2trZ8fHxISEg6OjoAAAAN48NDAAAACHRSTlP/////////AN6DvVkAAAG9SURBVHjaxZXRTcMwFEVvXsI/dILUZgCr6gQtOzEVG6B0gVJ5gDTNAEVkgTp8uLaf/YIEX/TzKDpS7rs3rV6x8CMs075boufTuGS4XRaoxnGSVBl3kpQ0hJkAZW6DpKTxMcq3UMYNkkozAYAyt05S0vgcZTrKuE5S0riOMkll5k7SwhxSz82B5uZ4ocwcaWZO1+TmRLmZXZ6ZGWVm3pJk5jSZs0ZFc0ajOW9fuGBOwwWLpt67UVDS+Jhkq33rSurNDfqiTcYObYOzLXt62i2vpYGuZacbPD//fm//T2UOAO2Wcqh/zsHWhpOb3aCBMpZ2CfZvtRKbd2dsWhCgW7b5wdIGIKDap4fdGdtH/xar9IEYbL1Omz+OzHp/Y93eu9hb2sQcqr0vrjtg+5jSWfni9lO9Fpt3B2+NSep27tBP3hpptcd1CNaU+srM78Gabf4rWLPNo1bybiOcvGY/YRabdwcoufl+ope23Lw7YPu0jw9TeLRehzQi9QmUm78noNt5SNRdfALxgsSulS5I7Fr55gcbcg3doNiBkPNpBIhZk5mYNZmJW6OZwKzBDAKY1ZuBBvqhLb4mD6j+8B/7DQdExp2n9ywjAAAAAElFTkSuQmCC" width="25" height="53" alt="变为/进入" loading="lazy"></td><td class="m">变为/进入</td><td class="en">into</td></tr><tr id="w37" data-s="最少 least" data-st="已确认"><td class="no">37</td><td class="g"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFgAAABYBAMAAACDuy0HAAAAGFBMVEX////a2tq0tLSRkZFzc3MwMDAPDw8AAAAcSYTeAAAACHRSTlP/////////AN6DvVkAAADkSURBVHja7ZdBDoIwEEV/S90a4gkaT6CcAc/kpYwXEDwBcgEFGg9QWbildW07GDFoIik7/rx8fslMBtgW718cn8Lno1u+7PtgU5YuXFWqz7n1n2zHyRzgAP8EFs+32QC4O7l1NlIMFrv1SPbCPH35ApwDLkNvBHgqMJeLAWO1uQ6IweWomY1yNdMA2lcVOIrc28G71h68zVzkEGi0K2vTzpVw1UaHRgrwP6zjmqzUJGwz6vuzI1QB2Btl7KuczsxAqwLga89DGkQr31kASEmfNPRGgCcDx/R0JzPKI7lTA/G1v+MHdMk2D/aznY4AAAAASUVORK5CYII=" width="53" height="53" alt="最少" loading="lazy"></td><td class="m">最少</td><td class="en">least</td></tr><tr id="w38" data-s="较少 less" data-st="已确认"><td class="no">38</td><td class="g"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFgAAAAuBAMAAABewMPbAAAAGFBMVEX////Q0NC4uLi0tLSurq5kZGQODg4AAABOl7OfAAAACHRSTlP/////////AN6DvVkAAAC0SURBVHja7ZNBCsIwEEXf1HSfE/QQ9gQ9VQ8l4g3qAYSeoBQpuFI0HsDGhS5kOoUW3QjNJuTlMfwJGSmZvhJmyTEMYIA4gDGQ0FQan7dw2GnaVDjqTuPr5ZjtU03rjgQv0wJ7mdvgIi/yD2T32m7vo+A/LjV1wEYVyAD6ARUcPFqFW7CoG8nsRzOvCg3F9xbFAbn5TPnyNxb5D+UQZ0z3OrVqFCeDShnv1sRFMWOIOZ3ydYNPWoIm/xnpJ0YAAAAASUVORK5CYII=" width="53" height="28" alt="较少" loading="lazy"></td><td class="m">较少</td><td class="en">less</td></tr><tr id="w39" data-s="让 let" data-st="已确认"><td class="no">39</td><td class="g"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFgAAAA2BAMAAACxRUMtAAAAGFBMVEX////z8/PU1NSVlZVtbW1EREQeHh4AAAAVOynmAAAACHRSTlP/////////AN6DvVkAAAGzSURBVHjandbdbYMwFAXgw7UHSIrUx8qiUp8LYQCGyC4dqh2hqhiA/AzQRCwQJQPUSR/4s43vVVMeosi5+hCYc0Lyhr8fdMcsNE5t9+08LCULAEBqABwu/Q9LgHKNZh9nXgxw/XAWVE64MOc8A7i5CzdomJbMORhcHoEM/emHI4VGWV/TVcg+1eq1u6ZqXHuAhqrqbbHwZ+07Vv1S5t+60thdADdQefw+qwwb/yptPcKzTSlCmoFBmNMc3G13QHNwN+zTLNw/SB7Nwv2wS/Pw8Ig6NA8PwxMtwOPDP9ICPA4PtARPseppCZ6GO1qEncAWxu5k2BlWGTYnEXaroDBWht1hlWEvwN9fXskURoIPW7+R2jvqqwFmaeSGbY0iTCM73EAVRqTJC0iaiTT5AZFp8pOnRJqC5Ik0BckTaQqTJ9EURlqiaRZpgaZZpAWa5pHmaZp3BU9TpCtYmiJdwdIU6wqOplgJcTRFS4ihdbSElGk3ebd49IajXVHWdl8BwM/n9NcNjTbWFaqqj5X3YgEQCItoV5RYAkjcpQQa5WOshNRaAaD1xZU10jS6W8/O57/ekX4B83ysza3+5QcAAAAASUVORK5CYII=" width="53" height="32" alt="让" loading="lazy"></td><td class="m">让</td><td class="en">let</td></tr><tr id="w40" data-s="可能 likely" data-st="已确认"><td class="no">40</td><td class="g"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFgAAABZBAMAAABI5/6iAAAAGFBMVEX///+/v7+2tra0tLSxsbGVlZULCwsAAAAoOUCWAAAACHRSTlP/////////AN6DvVkAAAHpSURBVHja7ZdBToNQEIb/h7gHLHua0K1pwwmweoCaeACv4Mbb6AHqBUwquHBlbGzcSix2SxXStfJclFLAeT6ImhiV1eTxMfkzb4b8w45R/1EasFDXYSxi9DX8FALj4lH+VfHEAZSeiuBSlLh4MgLUXkPNtlqPfLmCiq2tevA5b1a6Xw9Xi8wTsivewdEM4+x1nIOL7mxAwc+jUj9k0WiT1Dyhhb7SmlmfYG8WAtgh4GDxh677H/4KuLtBAcXTAtwZULC5T7ao0qZgw/jx/41s0Ker6dZhtCVwNFrHm0cSGZMmMtxT1n9YCkraMti0wrtDAIhOmCurButhngDgHjqatHQdK/UBzEPFldeZ7SBIkHqwtRqX0rJSH0E5sRBmLoLYLycWX7dppcOknLgIP08rquNK4iIcnVVUg7nCrpt8okXnIbhfE0496AiSenAQKgda6teC+S1sfVBJrQgVKy5Mq5xaAHMPtpZ1iBSOll3RKqemYe6jpSGO2Q7uE9mkzEO2PQQAaIk/kMAeeD7f0y/9yexd6JnfeIAtg42DVeT8aV9X8udME8P8+rHi6mI4oH1daeTi3OvTvq7bRLOxSxIzEjZNEnb+nYyszvJ1MN8HP94GAQcaw2of/HgbXO6D+KZ9EEqDfbBp6d4A7hWPtIpuKIkAAAAASUVORK5CYII=" width="53" height="53" alt="可能" loading="lazy"></td><td class="m">可能</td><td class="en">likely</td></tr><tr id="w41" data-s="连接词 linkword" data-st="已确认"><td class="no">41</td><td class="g"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFgAAAAiBAMAAAApAgOgAAAAGFBMVEX////Y2NiYmJhvb29ra2tSUlItLS0AAADGzTvIAAAACHRSTlP/////////AN6DvVkAAAFQSURBVHjazZRNTsJAFIC/GYZ9Kz3ASLiARPcNPxcw4QZegXgbLkDCAQwh3RpQOEBT8QDSJi6B4oJWyrRAjS6cVd97X795femMeKT8kj9gUcTL/VvaLCWFg1crxvP9Y9+EhwZce5C8FXvYRUZihcTK9xYBCLMgUPQmNrDxDtnNsKuB9juAv4TaDRA2UMgOwHN2v9VCA44DrMc0Xz8+3VKjG1HpaGal5rxecitabL0y8IiKi5Oq5UUxiPtELS+LoZqo5WUxkHQtS4hJu1bflekTNnStAjGiNYg9N2MOwjAIAq9IDI7ezbLmoo6bQRq0BrHnHuA6AG5WzHSaBrYV+Rn4Tp/7RUMIz0xDWAXH6uRqL47jyjnY6fzqdP8TWBFPALZH2e1LaHA2YUOr3F0C4PsF3nlfEpVtYofkGvOus4vhKxTdhvml1d5JWNRz6fpfjO4LgpBkLz4pD44AAAAASUVORK5CYII=" width="53" height="20" alt="连接词" loading="lazy"></td><td class="m">连接词</td><td class="en">linkword</td></tr><tr id="w42" data-s="许多 many" data-st="已确认"><td class="no">42</td><td class="g"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEYAAABZBAMAAABxgE/5AAAAGFBMVEX////f39/Dw8O2traVlZVBQUEXFxcAAAAKpJsPAAAACHRSTlP/////////AN6DvVkAAAFdSURBVHja7ZdLSsUwFIb/k2YBudIF+NiAUBegxQ04cAUuwYGLcgXCBXWo3oLotMIFp0Kj49seB2nTpPRxxQpFmslJT//k5PGlJ6UrDBaBcTTSfUjXAGtSgIi7NG/PVS2IO2Kxbqs2+kFwaGz+0jke4NSYmz+Z+6yZjqax78mwJl+2df/zWKRKVL+6NeLc2Mc+Vhfznv43DqnkUPVoNqNwSHuf9sOoumIdha3dexqx/4u5F2ur3639rldidWv1l7Xm6a6qhRcCXJ9SJxfYzAENAT0wGoYEREwKYL259wZ6ZnJL+g4J4MAs2AO0qhvDrAOnM/MT05DqeU/K8Jy1vs1c5otru9duWqi9EuCqBXloVd5g23ManJSH3efw2NiPV0gAEUoOvRLZK8yW68N9J4P1zNjU8sUKrLFA7qQJAi+RlXcCCRRJG4d54nCoBiIRJMKoeWsBQJEFZgc00r/DNxPYVrztm19zAAAAAElFTkSuQmCC" width="42" height="53" alt="许多" loading="lazy"></td><td class="m">许多</td><td class="en">many</td></tr><tr id="w43" data-s="我 me" data-st="已确认"><td class="no">43</td><td class="g"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFgAAAArBAMAAAAODVJoAAAAGFBMVEX////T09O7u7u2traysrJhYWEwMDAAAABwoBRPAAAACHRSTlP/////////AN6DvVkAAAH0SURBVHjatZVNjtMwAIU/O1kjV4lmDdMLJPEcYEbcgBtwCu7CHVAugDrsmdCI2balsE3DWGILmEX+7DiRYEEXlfr09PyavPcs3vD3H8n/Isccvzx5yIYkB9pvOQD201ZBB8Qc6rlAlAMPjy8UwO/3P24B7MNjvm7j19772dYQo2vx0jcSAei6ytWE2QpNTJLVn1+HwklW7165wlGORBS0JiQLzcm4wluFhDSb2RukHbitozuQIDTVsnR1dhyr7qUkq9I713FHFgUfl6W/d7B9x1YNrzvNbLks3cGNie7GbAhNsyzdnAFbotUUpGRN2u464dxJnSjWpC9nnu3ps9RnY9W1/cDPunM8ktddt+wplB/+Nde3FhNdj+HvNYq6MU7KuHw9wQYLPD8ceOJa5gOZNKtLN3zV1IkjAKd4Cv+K61kHnQC70jrt+nIPadb/vYk8c52mAPYtumq3KpiCpWfdmEhPsPSjMHNtS/SmT8hsZMJn3ZgoHxIyIwcJsSVbhdBcTDhfaWa9yrRdjscT5bx2xt8K1SfkHA6j38a+eVMbfbIoHOluK9w2zrbO3ZB2zPFwogzHwviOHViu7tDouIfvQ/LoenLcSx9NeE0Mrh3H44lyaeIAHMcjLBca7VwWPhyHjb65Ari5UgEcLzQ6mb59+J/uwT8fodcz4p8HIwAAAABJRU5ErkJggg==" width="53" height="26" alt="我" loading="lazy"></td><td class="m">我</td><td class="en">me</td></tr><tr id="w44" data-s="更多 more" data-st="已确认"><td class="no">44</td><td class="g"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFgAAAAuBAMAAABewMPbAAAAGFBMVEX////Q0NC4uLi0tLSurq5kZGQNDQ0AAACdFhQPAAAACHRSTlP/////////AN6DvVkAAAC3SURBVHja7ZVBCsJADEV/arqVUTyAZ6gX0FP1UnoAN+IJpOBKsOLGlYNMTxA3IpJJoYNuhJnl4xF+YD6hGsNfgW/lYEEJpnzfWPJ5Z8oPfzXooU3I7OgHC2Y5y6kyv2rwbsfksxyKMtpwUQPGgE0Zfm8Vbh2zUV9m6cvMS8V8A4sewQiyUPjUACBNt/lvZPkP5CDDzCBgVKXG09kcq5umVQmqpXPREAehqJadK0AuvmJA5IJc2oJPPV0uTdk/FsQAAAAASUVORK5CYII=" width="53" height="28" alt="更多" loading="lazy"></td><td class="m">更多</td><td class="en">more</td></tr><tr id="w45" data-s="最多 most" data-st="已确认"><td class="no">45</td><td class="g"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFgAAABYBAMAAACDuy0HAAAAGFBMVEX////a2tqgoKB4eHhUVFQkJCQQEBAAAABxu9hZAAAACHRSTlP/////////AN6DvVkAAADmSURBVHja7ZfRCcIwEIbvYvA5OEHMBD44giPoLM4k6ABCNyjaAZS22AFawefoa7lcSwMtWLi85c9H8gf+XBI8wvCmYDz4cYmA73kZYeM7lWeBBZ4A1u1OWkbAeQhjlw3fxNgANPRUvXvgHYHTHhgchSUbAs8VVmZFh9dou8K/ryi8XXbaWNhg4c2oG/QZR/qShZ8JV0CShIULz5WxupYgCfz/1zEbXl7VcMu49+e5YVQNec1NXHCO1YDHbbvIKMv5DdUXaAA4EPkKAIBUPUk2BJ4lbNCgQfakOE01V1lwn0DVgJP9jn+sszXne0wz3AAAAABJRU5ErkJggg==" width="53" height="53" alt="最多" loading="lazy"></td><td class="m">最多</td><td class="en">most</td></tr><tr id="w46" data-s="必须 must" data-st="已确认"><td class="no">46</td><td class="g"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFgAAABGBAMAAAC6Z07sAAAAGFBMVEX////h4eHT09O3t7eVlZViYmImJiYAAABIqXGCAAAACHRSTlP/////////AN6DvVkAAAKTSURBVHja7ZbBbpRQFIY/DtetAzN1aULKuDPKzHRroq3utX0UFz6Nb+AjaJ2tcYay7zDlAVqHdF3ABQzce8GkjdveBZA/Jx8/N/ecH+cL91/ygFoU6VVPHM+HVcX1uv+6w9Eq63PnQn5fExWK0K2fiwSZNWSPxaR+vMlwo/3nKaYTxwOuv8qr5PYUqHIHwlq9XLvPM/cdUOU+Ar4HVGvCkDQDHN9rLpQxiznrHHD8butuEpmHURmbNtPMnYVBcWHuc7VmEjiLGt2uMmbhyaxGd8U3iRzDxEKnmTuDaYuWPTgMwEKXMQsPZL5HS+sYbHQNhta1tI7BQjdgaF1L59hG78Gda+kcW+gW3LkWzbGJ7sCta4EqbRw36E1mgUFmxDkI3Cyd424LJlEV22CYencXIFQpB0EnN64NMMg74hzFn6Xz2jj/URIHpJn71FC9/Gqm2FB9t455mo9iCls9nw12SgnZcKcc3u4s1ReP46ynuiimBz2GA0fTAVXh+EPdOag+aMg8Fj8WPxbfL46r/ixwvGFVsUn6o+CM1cAoOFVstzZiRz4674F3LoI3+CEBg3PjhQLw+Z3BB2/XeK6HjF99AzljBzBGMR4DcJm5b5Y/P7ezvr79Qr1MklNr68qYxRF3ifnmYsmJFmCiRZP7lh9m8QoVaQEmejTZ6GLJiR5gokeTjV6hIj3AxMg8E10sOTGyUYzMM9E1WEOLmXk6ugFraDEzT0fvwR1arDDt0C24Q4sVph26A7doscN0j9bAbaKLndLuxxq94klkJ7qijFlU2kl/xl0SUSz5pB//RZJmgSLN5FpPXj9KziM2uKnRK0EWB4otpd0rRT5KKOy/3+1wpwwvB8XB+6Hu/kcch4OY8L+HzF+EXS1f9alqSAAAAABJRU5ErkJggg==" width="53" height="42" alt="必须" loading="lazy"></td><td class="m">必须</td><td class="en">must</td></tr><tr id="w47" data-s="名字 name" data-st="已确认"><td class="no">47</td><td class="g"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFgAAABEBAMAAAD3r+/nAAAAGFBMVEX////Ly8u5ubm0tLSvr69sbGwcHBwAAAC2F6GTAAAACHRSTlP/////////AN6DvVkAAAHGSURBVHja7ZY/bsIwFIdfHlanDkmBPQ2slQg3QD0BUi/QU/RQrcQBikiHjv2DOoc0YixQfIDW6WDHsUlsg0q3Zollfdgf9u898G5g/wfh1/DmtXHUDKf3eTmaiQG7m5k0imx3JqMmjXN4yfUZtoAzA9wZfCd8RAv+Xs9bIwOMPVhpS7MJDEOTc+Tr1hn1IuM541izZgvohuZLqaylsRnWrLmx5bpV65R6kTUbijVLoBvag1RZr2lr5EidtC6NrRGN/GKmGlthHMM6V4zt4e8MikQxtsPYgxWANHaUVeQXOZPGDhjHQAtpDEBgs4zrNZiL2/Mp4Okt3wZjAuljHU4flMSJz2UkPqgVkMbZfjn9RMG7lF+PyCpTn3abvz+mrYv52/Vep8EmMFRzbYVT6kVlQlwwS6AbioQ4YZ4KnhAXLHKsVKMFzkQqKmszLHqFzLUVFr0CFGt0GGvViC5jtYegy1jtIeg0VnoIOo0Va3QbV9boNq6scQ9jad0Mv2vGwvrT5Kwbc2tjDZ6EtR5ytTTAZQ3uzB3hX8E//A//JUzA96awVWbKcaBxAQQYE4Cv58ZltrV1D/0d7JPtzpbN+wQIpLHejnEaP92mtICjW5R9AAAAAElFTkSuQmCC" width="53" height="41" alt="名字" loading="lazy"></td><td class="m">名字</td><td class="en">name</td></tr><tr id="w48" data-s="性质后缀 ness" data-st="已确认"><td class="no">48</td><td class="g"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFgAAAAwBAMAAABnHKAwAAAAGFBMVEX////Nzc3Hx8e2traurq5ISEhAQEAAAABRHgczAAAACHRSTlP/////////AN6DvVkAAAFUSURBVHjapdbRbYMwEMbxr5du4AUs0wFIR0DdqctFdIOQAQhCfa6lLhC3Dxiwz2fsqjz/hX6SzR1P76h/CH+K7VBX2gGE8TLXtO7SgwA31cTTDBAMrhWvdncYEFT7qFDb2+kMAjUYi692PV41CDC6rJ5mMgAB1BXV7o4XvRxKWW1vp7M/waJ6EfvjNtr1ZbGPqcPXXBSvF0m1P0NRvMaH6lW8XdEj9ejFW3ygdh9evF/+vNp+e/EeZ9W7OPiscupdHMQZdSAOP1hZHYjDWFSH4mgUSOpQHMWCOhLHQyZVR+I4TtSxmI0vro7FLGZqJuaDMVYzMY8jNRcnIzecIVycxMEMScTpMN9nSCJO402dioU1saqnRCzEXr3NiuMFtKi3WXEcU4NxlsTiajPaTZJYjKnDVRLLS1O1D0ksx9RAEmfWsdGSGHgWd/Tbp66OodT//wp+AVZpo1vGubAZAAAAAElFTkSuQmCC" width="53" height="29" alt="性质后缀" loading="lazy"></td><td class="m">性质后缀</td><td class="en">ness</td></tr><tr id="w49" data-s="性质后缀（变体） nesst" data-st="已确认"><td class="no">49</td><td class="g"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFgAAAAwBAMAAABnHKAwAAAAGFBMVEX////Nzc3Hx8e2traurq5ISEhAQEAAAABRHgczAAAACHRSTlP/////////AN6DvVkAAAFUSURBVHjapdbRbYMwEMbxr5du4AUs0wFIR0DdqctFdIOQAQhCfa6lLhC3Dxiwz2fsqjz/hX6SzR1P76h/CH+K7VBX2gGE8TLXtO7SgwA31cTTDBAMrhWvdncYEFT7qFDb2+kMAjUYi692PV41CDC6rJ5mMgAB1BXV7o4XvRxKWW1vp7M/waJ6EfvjNtr1ZbGPqcPXXBSvF0m1P0NRvMaH6lW8XdEj9ejFW3ygdh9evF/+vNp+e/EeZ9W7OPiscupdHMQZdSAOP1hZHYjDWFSH4mgUSOpQHMWCOhLHQyZVR+I4TtSxmI0vro7FLGZqJuaDMVYzMY8jNRcnIzecIVycxMEMScTpMN9nSCJO402dioU1saqnRCzEXr3NiuMFtKi3WXEcU4NxlsTiajPaTZJYjKnDVRLLS1O1D0ksx9RAEmfWsdGSGHgWd/Tbp66OodT//wp+AVZpo1vGubAZAAAAAElFTkSuQmCC" width="53" height="29" alt="性质后缀（变体）" loading="lazy"></td><td class="m">性质后缀（变体）</td><td class="en">nesst</td></tr><tr id="w50" data-s="从不 never" data-st="已确认"><td class="no">50</td><td class="g"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFgAAABZBAMAAABI5/6iAAAAGFBMVEX////Jycm4uLi0tLSvr693d3cPDw8AAACgBmBTAAAACHRSTlP/////////AN6DvVkAAAHTSURBVHja7dc/TsMwFAbwz09ZkWyprCginCA3AHqBHoFTcKzOSKhlYM7A3FTZG2HvSA5DmtZ/nkkigVjaqZa+Or+8Plu2eMb0D83IIvOHnYHSw0BIDeWHa6OhvV8MIzeooESZoX1LPVUHiHKmebEMZImnXL0jQzFx2pduXuku4Uv4L9agsxphojbnw7XZQwNC4laUI2H7avovn9hn5Yi5NtPNtgLE47B5jITbhm6aj6dJpbNrFCUOzaTwzoiykN1mSthucZ3TCm0zIdwaugcWebcdD9s1ihwgTk2cGAA4NXFiAODUxIoBVk2sGGDVxIt5NfFiXk0JMaumhJhVk9/H7roACtlVqbCtHPFRXTeJ8K5xxb3abhJh7YmPav0bm4zyhf1bqET4LrfbaDU+JMJRXYO6++awG3ZB3Smoq9sNXqfE1fC7we+UKOypQ3FUZ1cdiqOwo47E8T94VkfiOHxSx2KmNwZ1LGbCRzUj5rquVzNiLkwlDg0nZnf+QprqixEzM2vQCnXFiP2Za7NHZwAlTcOI/fBwKtUAJ06uQU7sz7xYnsP5WLiYs7ovZ6RL+D/OohqqOx0AlYaQ+Pk+yN0GAQUpkL4P6hjxR/dBJWbcB+eW7hvNCcH/S54UjQAAAABJRU5ErkJggg==" width="53" height="53" alt="从不" loading="lazy"></td><td class="m">从不</td><td class="en">never</td></tr><tr id="w51" data-s="下一个 next" data-st="已确认"><td class="no">51</td><td class="g"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFgAAAA2BAMAAACxRUMtAAAAGFBMVEX////6+vrHx8e0tLStra1sbGwiIiIAAAACnvVKAAAACHRSTlP/////////AN6DvVkAAADHSURBVHjaYyxnIB4wkaCWgYXh3wPsMkICqPx/jxRYGE4fwK7Y3QCVf/pIMRPDBxx23kfjf/jPwMLAwMDAIIgm8R6XmxmYg7Ao/r8Gu2IGJQxRQYa/FAfdqOJRxcNJMQtKbt+HlAf/rIZltvcqhlgUvzmLxLmHYD42pNQZIsaIfL5HRQHmpPcq2BQzucCZf/cwGY9G96jiUcXI2eoeFvH/OBT/XU0jNwvgkFFE4wswMrAwmIriaJyg8U3FGVgYmJSIdIMCaW4GAG3vJYT5TIv8AAAAAElFTkSuQmCC" width="53" height="32" alt="下一个" loading="lazy"></td><td class="m">下一个</td><td class="en">next</td></tr><tr id="w52" data-s="后词 nextword" data-st="已确认"><td class="no">52</td><td class="g"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFgAAAAeBAMAAABausR2AAAAGFBMVEX////Kysqzs7OWlpZtbW1NTU0dHR0AAAAuNaL/AAAACHRSTlP/////////AN6DvVkAAAFRSURBVHjapZO7TsMwFIa/xO6eVuoeBbo3stjpgFi5qC/AK3TgLXiRSvACoGQnETDTG2JkqPeQlKFNnZSQpsJT/uPPf87Ftm5pvuwDWCTZXOei7ZU3V/OlEW3blTyHJnDeL8HvDyXfkc2ioBdl52VJZX/mPFkA7Z3yJNjXG5XeG5en1g0cD4Gv0FqJqxwmLysp2OgWYHuQjlET/TFo1LoIoXxi3QROQ5SjnDRoAkcIH+Ez0fvhNEQ5oJws2A9HCB9ya7kOfq9nlYyBnhlj+opyAFSQBZc5PJ0BMAP4NHCshQ+AOA2n2pG1Gb/Qj4wYbOAjD2DmAfTMzDWxORrnsBwCyV3rouSsyxeW2jS8t6IS9XB3WFRWPbxzRw97gwc+WLbtyUo78Q5pdVwJ2WOVS/IrKkcHpJFh4xb09ttyq8qTnHQLU9jCZ7oStr2qf3Y6/23dD1ToWo4P+ey7AAAAAElFTkSuQmCC" width="53" height="18" alt="后词" loading="lazy"></td><td class="m">后词</td><td class="en">nextword</td></tr><tr id="w53" data-s="否 no" data-st="已确认"><td class="no">53</td><td class="g"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFgAAABZBAMAAABI5/6iAAAAGFBMVEX///+9vb23t7e0tLSwsLB1dXUFBQUAAADeUY+LAAAACHRSTlP/////////AN6DvVkAAACbSURBVHja7dfBCcJAEIXhf2QK2IAd2EFswZ6sTcjBg1dLsINAtgBhPWjERAw7Bw+Bt5dh2G+WZW7PjtSfTcDiz1LyMmtyApxbhivQvG+GUXz0e7DW6c9TwtcQQAfeBv+8PdTJ+wVnV/nsqcRWJywsLCwsLCwsLCwsvGrsAMWGZWXphed5cJ4GxzyYjN95cNp34PwpD2KBPBhd3QPDqR1Q3AV2MwAAAABJRU5ErkJggg==" width="53" height="53" alt="否" loading="lazy"></td><td class="m">否</td><td class="en">no</td></tr><tr id="w54" data-s="无 none" data-st="已确认"><td class="no">54</td><td class="g"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFgAAABQBAMAAABv6K9qAAAAGFBMVEX////Pz8+0tLSSkpJqampUVFQxMTEAAABpL4FHAAAACHRSTlP/////////AN6DvVkAAACtSURBVHjaYyxnIB4wkaCWgQWN/+88EkdYAb/i0weQJYvxO+MDMuc/ATcLkuJmUxGE8lWfCShmVKJW0I0qHlU8YhWjZ6s3F0hQfBZZMTM1nWH0EIkjQkCxaCgDAwOjAMN7bCUOumKYAsHRtDGqeEgqvr2OOJW31zGwMJx7RJzic49Gw3lU8ajiUcVk1d33SFD8bzWxjiDRzQLEKmVkYGFwFSFSsTADCwOTMW2CDgDNRxkcxW7sPQAAAABJRU5ErkJggg==" width="53" height="48" alt="无" loading="lazy"></td><td class="m">无</td><td class="en">none</td></tr><tr id="w55" data-s="无意义 nonsense" data-st="已确认"><td class="no">55</td><td class="g"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFgAAABZBAMAAABI5/6iAAAAGFBMVEX////MzMy6urq0tLSurq54eHgKCgoAAACEpt8AAAAACHRSTlP/////////AN6DvVkAAAF9SURBVHja7ZcxTsMwFIZ/W2FEakoOkLbiAlFPEHWHpRcpA5fhBkhRVyQkgsQaiZ2Cytw0DnMhZghBjf2cxkKdcKbE+fT517Ps5LFr9L+4BQuvuZGlGWKDBn4tBUTrXfPk74358FnkIU9NQqGEiCwzBzPRmtA0y+kTPEx6au+kXekc7OB/C3sHtrRybrSvKnvT4WlEw3lGmB8iOjO3yTyc/4T+TIFZM6jAxceoNo/r5+0Nu1g+LuhpX5LWsFwhOMdu3SujSFnML5H0geUGQQhN3cCl3B8tliwGNDVplisEIaCpSXibshjQ1RQss1qsqSm4eK7FmpqbE+tqTtf493VLzQ01BqXW4brGpJp3JVbVvCuxqvaIxFVrZ51gtw4N8BKbW3W2ZEHHyKnlrwyZg67DRY3B5jbw2J3Pxz3MMzM0HCnw132H8eoPMSbvzYdD+7mU5VSFzzqMTIGZ75bbwQ4+vAf7tINEP0h1g4CPAYO5HxR6iCP1gz6z6AdtS/cNi3J0zHc/EYIAAAAASUVORK5CYII=" width="53" height="53" alt="无意义" loading="lazy"></td><td class="m">无意义</td><td class="en">nonsense</td></tr><tr id="w56" data-s="非词 notaword" data-st="已确认"><td class="no">56</td><td class="g"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFgAAABYBAMAAACDuy0HAAAAGFBMVEX////Nzc27u7u0tLSurq5ISEhBQUEAAABqU3GFAAAACHRSTlP/////////AN6DvVkAAAGfSURBVHjaldfNbYNAEIbhj5GVMxKuAFKAW0FKLykukt1AFDdgRShXx5IbiMjBgNnd+fng/Ao9B9idqd7BP4JN8e3MlbczBJePgYovRwgwfm8xfw10fMffiSnvIwQQXAeaUdWsWgD0rFoA7A+cGgJAOlItANCSagEAIdWPD4lUP2JSPX2inHqKOfX88VPqOabUy2/FqJdYenwO9A+7P4wnOibUq6OgrccjHUuP34E+ZEL1Og7VyfEVqZM4UqcHY6BO40CdHbm+Oot9dX6Yu+o8dtXFNeGpi9hTlxeQoy5jR61cbbZaiW21dmmaai021ep1bKnV2FLrF72h1mNDbYwQutqIdbU1nKhqK1bV5tijqc1YU9sDlaK2Y0XtjGql2olLtTcEFmovLtTueJmr3ThX+4NrpvbjTB2MxOmNHsTpHBIN28kcEsWJOhzj1+owXqvjBWGljuOVmlg9nmoifqqZpWZRM/GiptalWU3Fs5pbxCY1F0uHK7/itfV4p2PpMQCCuuLUqOhNU7ota2lbAzu8vnCvfvvBDk3Dvbpptm3H/6xbp1PSZJJZAAAAAElFTkSuQmCC" width="53" height="53" alt="非词" loading="lazy"></td><td class="m">非词</td><td class="en">notaword</td></tr><tr id="w57" data-s="名词 noun" data-st="已确认"><td class="no">57</td><td class="g"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFgAAAAoBAMAAACImSDGAAAAGFBMVEX////g4ODIyMiXl5dkZGQmJiYcHBwAAAB5ml2sAAAACHRSTlP/////////AN6DvVkAAAFhSURBVHja3ZTdbYMwFEaPjQcgoQNQJoBa6gARO3WojpBIXaDQLBCHARpB+pyYPhACgQChj/WTffl0+HT/xBuPHzlDi8Jml2vQjufkPa6vSL4uj9ew+XBeFz2u5ytMjUhb4nLfN3Gc41mgQEYAJALAVM6lvigScMI6FwqIAU4JgP38CQFkDIBd83Qq5Op+6uw+bT/NVuiINHskz3aHF2r3bIbEogPGadByCgwNekxstkIDTkSSTYnLCgzatemUeFeBwYnYZeNiW4NBu9aMi00N5poQOem4Qp8NoID3UccV+iMNfBRYM+4YQH8Vxh+0Ydrg2nWrRTuOl9+bVmDhFsbvtOh1rLYcDp2fpasZk1KiBkZo0Y85Q2InvrdiBsS3S+RPG+nfixWwuSn0ZpC7UmCTupxAvyWaQs3tjeCIcMnhBZDP9RKvm6O8bnUPhfaqeB4AMhZD4FyikEEbtRx0sZiZul/gOnWofGp5tgAAAABJRU5ErkJggg==" width="53" height="24" alt="名词" loading="lazy"></td><td class="m">名词</td><td class="en">noun</td></tr><tr id="w58" data-s="现在 now" data-st="已确认"><td class="no">58</td><td class="g"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFgAAAArBAMAAAAODVJoAAAAGFBMVEX////X19e/v7+2tra0tLRfX18zMzMAAAA+snZ1AAAACHRSTlP/////////AN6DvVkAAAHQSURBVHjatZXdbdswFIUPaSPPcijk2Qg8gCRmARtdoDt0h4zlBdJqgIIQB2gcI6+SYS5gsQ+S+HNpogWK6kHApY4OPlHnXrJX/P3F8b/Ea7x/ANdgZQNRB6VVZnq6eWzWGBQ1WIXiy3e33PwJw6oIA+CHa+wcGmtALstrAOPn15zxqPB80t8Ktxsc7yYnHvTqS3Vr/dbx6tbliI+QG4lfxu+zhMpY92ZVQ2zHoxeLnPV4hCzADuiNE7MGP+9aD2ZVAygr2/rfXVb2mCEuALCFmmOqepMhBuCopz8o7lmPszEc9SRmzR3rwbiQzNTcVdTadouxo+auotYXHaRPbMfOhz+htsobA+wAZZw4ob5oHsa6rG6tbytKrbArgpJJnLw4s9eZhiXUPmvLJzwHYkItqrGLg70PR0FMzWSYLvsDsgjFhDrC6s+8joeMoNb92edvV8TihNq2PiZ7Or7Kynb3sCZiImZxNzqsiZgOxrgbF+qZmIpZQ61bT5yM3DKxNo44EafUHS7nJX90iibU6urzR8WE+nF7e9Mz8TRyCbXu9gAGPZudfMckYia12gNQ2qW4zh9AoiILvmPW2D0Q65cnAHgp3dvBMSEEtRb+/g/n4G8q5scoxiKwBgAAAABJRU5ErkJggg==" width="53" height="26" alt="现在" loading="lazy"></td><td class="m">现在</td><td class="en">now</td></tr><tr id="w59" data-s="在…上 on" data-st="已确认"><td class="no">59</td><td class="g"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFgAAABZBAMAAABI5/6iAAAAGFBMVEX////Kysq4uLi0tLSvr695eXkTExMAAACRW8tqAAAACHRSTlP/////////AN6DvVkAAAIcSURBVHjatZc7UsMwFEWvjWpIILTgIWwA2ABeAktgFeyFhgVQUNNgCuo0tIlRjyFZANgUkW3ZepIuw5DqRT6jOSPrfZzcgP+l+C9Y4UOXJl4DmAIATtIzGV4+2//XAIAymWa8RrOQdz5V7up3sdKZBB8cuKv1my6uWY30HO+adp5PJGsPnF5hpemXMsvqgoZFa+/rlqy9sGTtv0iCtR8WrANXdD5pnmg4vUKl6cs/y5qChh3rYFqNrYPw2LrPwbXJPzsHZ9ngXts5uO5WS3VmrPW7lTKRUjC0VoC6NHH1mpvo66Wzvqv6rRU2zYWJH9FFTX/WlnWsIg3OOlq+bOsobJ91vDBaNyQOW9ZEye2tCbi3Zop5Z83AnTXVJtoaQsFtDeEakKkhHGysyda2tSbhrbUCcG+Saq+5N892BWtdXCvgu2+abYQd11p//rYdYyd3crB6dZrdAvtQAIQcdDatdJqzGvUD5hkLrzbJOXvO9QKHGQtXOs3Zu7E1JuGtMQcbYw42xhTcGlPw0hgzcF0YYwauNmnO1rremIB74zhsGQMKk6TNvM/61vTCo0QwBhTwVVqTqJlFlWAc1bCNfbNou8fA2DeLisYRjaFxBB4ah+GRcRgeGQfhsXEQHhuHYMc4BDvGAdg1DsArx9gPd7WCgbtaQcCSsReWjH2waDycRdFNo8eS8fh7sJ1GS8nY6ywZ+3Mwk+FQDv7l6/gHI3LXysgmZnkAAAAASUVORK5CYII=" width="53" height="53" alt="在…上" loading="lazy"></td><td class="m">在…上</td><td class="en">on</td></tr><tr id="w60" data-s="或 or" data-st="已确认"><td class="no">60</td><td class="g"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFgAAAAkBAMAAAD/W+C9AAAAGFBMVEX////c3Ny8vLyrq6t/f39ISEgdHR0AAADO/RLoAAAACHRSTlP/////////AN6DvVkAAAFoSURBVHjapdRPToNAGIbxh0/imrTGNQ0eoB1uoPFMXsozIAdATgDpbNwV4sKt4IK/M3xNTNolefLrm8lkgjf+/xNuiM8AdHZbdtaPL+8WoMq2cZF5cV93JcC53bS/H40Xtzm11fcWiBv3FdFAb+GcZzducswVuiA8OHFf85DGXQnf/RY2kRO3eZCKTheEJ+ec+4r9kSTuMnVx5MRNHqQghotVF6/jvmZ/BJK4L3V4Fbd5kAKIodbhJR4WAyRxp8NL3IwwiMGq8BxPiwdah+e4nWEQw9qe4SleFo+rMwWe4mYFg7A66wUe4/Xi8a/KLTzGrQMDMt+QFTzE7mIAptVreIgbHwZDY30YURdDEnelDyPa4vGGWA9G1MUT7cKIuniiXRhRF0cBJHH3mWMiJ25VeLzX4ck9/Yq7o/pUJHHvLAbB8nLlzTTuYgg5/Wzhw9dAP0Ze/HS/RYdv8rrz32eJlQXDt90tL/8fnwqbsshWKEoAAAAASUVORK5CYII=" width="53" height="22" alt="或" loading="lazy"></td><td class="m">或</td><td class="en">or</td></tr><tr id="w61" data-s="其他 other" data-st="已确认"><td class="no">61</td><td class="g"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFgAAABYBAMAAACDuy0HAAAAGFBMVEX////s7OzS0tK0tLSCgoJhYWE4ODgAAACdV6KpAAAACHRSTlP/////////AN6DvVkAAACvSURBVHja7dfRCcIwEAbgP00WiHQBpQMIOoI7dShXKPS9EBCcwPfCuUDQVyF3cqn2pVwefz6S4zg44nroT1NhEZBvTOyPPB70uLKMHWKRkoTPXZlOdwG7uE7rDBs2bNjwBnAQ8sStOwHngcN/KOPwKDPaC7hrmdAJWNiNNhs/4HnUyXlEg5R0OCXrs2HDhhetNqrA+Qrg9fymIgDyyptpUc2X9vMxyH9DjwB/Wqd1b5BXHOlcC6ktAAAAAElFTkSuQmCC" width="53" height="53" alt="其他" loading="lazy"></td><td class="m">其他</td><td class="en">other</td></tr><tr id="w62" data-s="否则 otherwise" data-st="已确认"><td class="no">62</td><td class="g"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFgAAABZBAMAAABI5/6iAAAAGFBMVEX////T09O5ubm0tLSvr697e3sQEBAAAABbvcYZAAAACHRSTlP/////////AN6DvVkAAAH4SURBVHja7ZdBTtxAEEV/t5wlimvGWTNBZh+LC8QjrpAL5AjZcJncgEisEYiZRbYgDgAzVrZ4pvsAic0iQeB2VdkdwQIJ71p6Kj9XV1e5zRHGPzaCRdJdth7kHhYmdaAuvKkc3GBQAtkiwc1yrEQR6ZwngRn7OOz8RILpdFzY0zYudW+wDG+uIuD6vIrQaC/GwxnqajQ8+aSG7sLmQA0dOE8/a6ED2ORa6HBTVOsQVq17261Z92DNul9IinUfVqyZEpWtGVi25opftOZg0Zo9VpI1C0vW/IEVrHlYsBZaAW8twLy11GRYawlmrcX2xVmLMGctN0bGWoYZa6Xl9q2TcHQ/Tj7Kl3U1k+GbhQua6ldZY+t6g1WG095XKs4fvkTAk8lrmINd5+06LJCPMnx3HsDvvskaPnxxq2js/XIAqKlgdz0AShQ4OwQIm+/mvd8vWh9uSjAHiQjND2QlzipDROlQ6lbezPO0XY3Jc3OLbGZLXI3pG/W1mQN5+mcxDDcnyGaALXE33DdW3swBgLO2nDEAcNaWNf4bumcdwM36X2DAltjqfWO7fAgM5OnvtQa3l8hmaJ1zHrAlLr1Wz9dm5/jJYffrQoZrBPlaFM90rLJDNVldeOD//+03Xk6dAz2OFXIwKf7vPpgaxNwH8UL3QbIR98HY1N0D+U+xes42AzIAAAAASUVORK5CYII=" width="53" height="53" alt="否则" loading="lazy"></td><td class="m">否则</td><td class="en">otherwise</td></tr><tr id="w63" data-s="不属于/外 out" data-st="已确认"><td class="no">63</td><td class="g"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFgAAABZBAMAAABI5/6iAAAAGFBMVEX////Kysq4uLi0tLSurq5ZWVkNDQ0AAADGQoA2AAAACHRSTlP/////////AN6DvVkAAAH3SURBVHjatZexTsMwEIbPpgMTSlE3JLBIniAzSyuehJfgsZhZUgbmzgxJyQNUSjaCBAlDnMRxzvbfgS5J2k/WJ/f+u1g8E/6RZ7C0Gm66ur8KijxwUR/1fUVEayIiuhcpD5/ezOeKiIiO4lrhzt2BX3nzuPz2d1+UioNjZon2s8yeUA2Z0qmEneOIs3bAcktFCf+DiWozGGatnbXBWTthztpddYy1G2asPfUcR10Gw3JrL+1LSqKspX3wwtqbQdv64mHMYNM0TdN8N5fjj+Lq4+smQjOYqFldOzK4SrV1eTIiE+gbc2s+gz/v416/GEvzGXztpr02rEPta7bXwV5nWgdhs0LCXdSokDBsWAP9ebIG4Mka6fyjNQKP1tBMGXoIBA89BJtWuodgsLYG52BvDcK9NTphE9VmMCxTqs6b3SjcHmgNw3kpdyjc7ilWKFzUIkWd2wNtFArnpdyhu9Ebg3BvjMHaGIO1MQQPxhCc18O7mEQW3igUzmttDMCTMQBPxuO7aEfDq2jkNDbn4DQFiW4FY2zPwUpfjyvGOOhsGrvmIAnG2DUHWeOAxtw4AM+N/bBl7IctYy9sG3th29gHL4x98MLYAy+NPXBRL09BMtQrEHjsFQDMGTthztiVQdbYlcE7ztiZQc7Y6ew6afIZVDwc/9NR+g8HwNTbfxpxiQAAAABJRU5ErkJggg==" width="53" height="53" alt="不属于/外" loading="lazy"></td><td class="m">不属于/外</td><td class="en">out</td></tr><tr id="w64" data-s="由…变来 outof" data-st="已确认"><td class="no">64</td><td class="g"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACoAAABZBAMAAAC6W6sHAAAAGFBMVEX////U1NS7u7u2travr69XV1clJSUAAADeXo/0AAAACHRSTlP/////////AN6DvVkAAAHPSURBVHjavZXRcdswEEQXR+RfkRugABdAc1SBlJ5SVTrIWCkgllkAxbAAeYIUIDAfIIADTp6Jf6LPNzs75N4upb7izo/w71Tj4vysNsDiALVZHLWq17j+qISj7t9z2IIOJVPQsN3w5yCegSzOs3wy090mScni5yzfwnTLJKkUE4L4WVKyuM4ynVocaC1ec6jEK63EMbNSHGkpTvkW4kQLcb4FF2fKxexuTMwoE/MbZzGnWVz0IR2loOkoZXeiuKSxG1XP1m5UlCxenGy16fxZ0uAs+mu62yQpWbzeWYvpAC1XZT/doXh8/NAK/y/VGGehPGi8vQjl4T2HBzQdJ7fhCRqmG/inYPzWGLF5f0HfggDbss1PA/UAAeqYxf6C/Sa8xTZ/IKah2YnNB9f1jW27FnccqE85qGMorj9hv8npbEPLR9fsxOb9KbimJG27PGN0wTVRdcR1iq459W23fI+uxeZ/R9di82iMvNsML685OsjN+xOM3Pzo6Etbb96fsP98rDc/umYX00g0JFBvfk3Atnzz/ldIIF2Q2LXyBYldq9z8NMRcYzcodSDmfJ4BYq7ZmZgr3zxzTc6Et+y6Or+CAOYanAGNB+YaN68+8M/7FwgpxmmEdaY4AAAAAElFTkSuQmCC" width="25" height="53" alt="由…变来" loading="lazy"></td><td class="m">由…变来</td><td class="en">outof</td></tr><tr id="w65" data-s="人物占位符 p1 p1" data-st="已确认"><td class="no">65</td><td class="g"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFgAAABMBAMAAAAb/G2KAAAAGFBMVEX////a2tq3t7e0tLSjo6M/Pz8GBgYAAAB7fVs1AAAACHRSTlP/////////AN6DvVkAAAH9SURBVHjandUxbttAEAXQry/VBlU6lQCyCVwpdRpeIZfJoQLEPkACXsCRXRtSoCCtAW1rIKZTSCR3ZmdGtllI2NXHIwEt/8y+4vUX8abwbqO2dr/1xh4AdhsQjz/38rfbG7nuf3wHgMcOxL6XdJ9eZHibAADpBcT6dBvv6jusxmduqn4ThbeJn8Yw25DuO9STfIbOYBAxncMgYjqHQYS0gI9/t08L+Bh2aQmfDpJHS/gUdmgFD0fUphU8hE1aw+Pht2gNj2GDLuDptSrpAp7CBV3C2Qur6RLOwoo24LwKJG3AeVjQFixKJqctWIQz2oRlfU20CcvwSNuwKsaBtmEVPtEOrCu3qfrkwjrMFh3gwEWZN9U/PDswFsevw7BettcJqFfjxgxVFt7usyyAKoHP36b1EodmPYR39+VbrQbF3/U7BtAC9VyNm4R5Kx7s0IzhphHZh1+8SH++vGoO9h1qt1RpdIVbqjS6wi1VWl3h0bRKyKNplpBD0ywhh6ZdQjZNu91smk67mTS9YWrR9NrNounOPIOmW5sGTX80lTT92ixpBhOkoBn0cUEzKnpNM+pjTRNRHyuaAVzQDOCCZgRrmhGsaYawohnCimYMS5oxLGmegQVN3IUwwBaTvIphoDlOoGqG+eenDx/j8Gx5VQF4urxcoD47Surh800D6D+ZViRxNlxGBAAAAABJRU5ErkJggg==" width="53" height="46" alt="人物占位符 p1" loading="lazy"></td><td class="m">人物占位符 p1</td><td class="en">p1</td></tr><tr id="w66" data-s="人物占位符 p2 p2" data-st="已确认"><td class="no">66</td><td class="g"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFgAAAA8BAMAAAAQ3mBLAAAAGFBMVEX////CwsK0tLSurq6SkpJ5eXksLCwAAACdwEVLAAAACHRSTlP/////////AN6DvVkAAAHhSURBVHjapZVBatxAEEWfSpr9GHwAETJ7Qez9QJK9mMv4LgGfIXtDiLaxNUQHCEEHCMheRxplMRp1S13V2ESLhpI+j6JV9X9yx+sf4U3i8dkru0XhnTA+Izzeu8/jw1dXnL408wk83iO0feMErUd+ogUG2unTCaHgm9rgUFEEPb/HR7unJssDcbpX0UPFR+XqblV0TVYoYtHQGhgBbhS0BkZA61oFn3932LUKPouDrnXwNEjrrnXwJF51bYAvI7rsumZTRMSLroeKQ3T4fXTNJo+KpZzRJtit1W5Gm2AnntE22FvYC9oGe+IJHQH7VrCj/8kYAftiKfnOGAEvTGZHTx8BL8RSAhEwGX8afl+5F8kD56p7133ersXHxlkUMHaX6khV/ocxZnxIXXWE1A1ntw/E15/m4gebv8N18arbGCoOpeF8gbhmk+8M51uLh4qDP9dR8XkqYmhZb14MLaw3L4KWYKUjaAlX2kZLuNI2WhSvMNGieIWJFi2aLLRotmmhRfVjIxtF9WMjG0U3ej0bRTd6NRsRI0G0bETgpCWI2rXAkxpNWtdiZp6CFn7pmccNfRuIGz3zSPc0gTjPDKO4JQdSpqHJheRufNkai9FduRPGl62QWNrJTS8Om2zfZoz/AIWCvf99shgqAAAAAElFTkSuQmCC" width="53" height="36" alt="人物占位符 p2" loading="lazy"></td><td class="m">人物占位符 p2</td><td class="en">p2</td></tr><tr id="w67" data-s="人物占位符 p3 p3" data-st="已确认"><td class="no">67</td><td class="g"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFgAAAAyBAMAAAAq1AE7AAAAGFBMVEX////S0tK0tLSamppvb29PT08fHx8AAAA4zR5EAAAACHRSTlP/////////AN6DvVkAAAGdSURBVHjatdY7TsNAFIXh3xdXVFFCQ2gcIL0FLZ3ZEQWrYQWBJUSihyD3gDKiJTwWkNgU48ljxnMThEhhjUdHnyx7zlWSa3b/Cb8KV8at6+lye7p2bbYrg/A4don32+9mNRsZYD4yAC92++EOYTorHVe58KQ2wGdtAD7ttqkQMsb+s81KOu3PfMK83NyrJ6R5e/gg9+mPkiL26gqPjsIIpB4dhRF8Og4j+HQctp97nVZgG16nFbg5SCtag5vwitZgd0QdrcIu7GgVXh5+S+vwMmzphQqvalUwh1cVXoXTnHvKpNitsAVAT4NJeXZfOjOwGNl1ctlpDT+Ztduvr2Zxmv91bqScuXxl4LhZJ1l7eDhsKn1DXr5d7fQ26glpERQ9Ev4oKdI8nCFtYXsqttCyUZAttGwWRKdlsyA6LV7zVFq85qm0+M3TaPGbp9ESVFqhJai0QktY6TgtYaXjtMDYr3SUFmbBrIjS0jYrYrRgwiGU5ny3hwcHYZHPkwzo2iZ2pQOQCXsXh71wROz3B4D0BwDd/iFA/6iT/Nv/jR/WOq2iIDjSxwAAAABJRU5ErkJggg==" width="53" height="30" alt="人物占位符 p3" loading="lazy"></td><td class="m">人物占位符 p3</td><td class="en">p3</td></tr><tr id="w68" data-s="人物占位符 p4 p4" data-st="已确认"><td class="no">68</td><td class="g"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFgAAAAqBAMAAADFUYHNAAAAGFBMVEX////Kysq4uLi2traxsbFpaWkgICAAAACpdWTnAAAACHRSTlP/////////AN6DvVkAAAGlSURBVHjatZW9UoNAFEbPLjQ2TmZCClMxkMaOkNbKl/JhfBWH2DuJ1koQa00kvQGLXciCuquF23CX/Thc7h/iit8vyZ/Em7Wy6lWljPaGWs2qNMR5pnb1jb7mmSlub2s3DoW2Fbl46L266bkRsy7Nww3pzz5HSYcGeHrwop/Fcm6i62fS0BK6iYkuLGAkCMPremMBI8H0OreBkYBMFXpEvbSBVbqD5KASkVc2sBKLmLcSXGBdSFHSZG6wFsuUtxcnuC3RIGxu+XCAW7FI2XLvAHfFH4cNlW8H47MtCwABnN7dAdH+Esj3baIeX1UQ5Nwnv+2e3O0ACu8S2HRl/f6uqsaf/6kHfWY+AIclBAkAe4A40KWVzcL283zGY4D6msVqOz5GY6avH9l4MYxGXnk6je7Q1UvSSFeIU5xXXoQTLTtwiEwdaCUuVFUEDrQ0O0/E7EqXuOu8wQz5TnycFW03WsTGrAisaKmmW5s5EdvQEl7NWWH1WlL3GqQ/+b6IB9NtYkFLBtNNxKwtPg9aOkp6W2HY3oWYnvdPxfTM3J5MR539b//BT1KApLkdBv5bAAAAAElFTkSuQmCC" width="53" height="25" alt="人物占位符 p4" loading="lazy"></td><td class="m">人物占位符 p4</td><td class="en">p4</td></tr><tr id="w69" data-s="人物占位符 p5 p5" data-st="已确认"><td class="no">69</td><td class="g"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFgAAAAqBAMAAADFUYHNAAAAGFBMVEX////m5ua+vr62trahoaFTU1MvLy8AAADxzEdgAAAACHRSTlP/////////AN6DvVkAAAG4SURBVHjatZU9kpswGIYfCYpNk1lmaLKVB9GkY3CbIuND5Co5TI6QK2S9F1gIBxBEdYYsrjNjOYX4kZldsVvEDejj9cNr6f0+i6+8/iN5k7it3Z2tjLuZCsDl0QD2/jSJ9dGJ7A9Xsvq4iO9/Av3jLObcjY9cqWv8Nw/XNhS18QqXlvJlz1kxowF0E2Uvi2Xpo21HuQtsXeqjuwAYCcJzbdsAGAm+6zYERoLn2h5DYHfcaXF2B6FPIbATC0VvAPsQBI9ByorLEWjD4FEsS3qDrcPgKaJpcWk4mzB4EgvFL542wHP4s8KyBSZGm4HEfWunNQyJPADaDAnw5zu8R+uBRB5i2iW/rbtEB5jKtgOoXPlNPRijIhf6GtTt8jtcuYo/Q9/sXTkmzwHsN/ZV92XZjTwHbJXs4XeT7652Q5+i8Ri3t84+UGZjQjbF7SnK2ERLL8cuIZvizsUt3UBLv/OE4slsiefOW82Q58TLrLieIc+KvVmRBtHSTbfp5IQKoSX0/qwIuparzgu6luvpFnItWU03oagDnledlxX+KvEX0Sdx9/FKLMTdh3lxo27h3d/sxj36b/+D/wCo5q7DkIlTSgAAAABJRU5ErkJggg==" width="53" height="25" alt="人物占位符 p5" loading="lazy"></td><td class="m">人物占位符 p5</td><td class="en">p5</td></tr><tr id="w70" data-s="人物占位符 p6 p6" data-st="已确认"><td class="no">70</td><td class="g"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFgAAAAqBAMAAADFUYHNAAAAGFBMVEX////l5eW5ubmwsLB4eHhISEgtLS0AAAAhKr7mAAAACHRSTlP/////////AN6DvVkAAAHCSURBVHjatZWxbtswFEUPnzwEyOIgWroporNkapm1k5Av6NBfycf0Vxp7LhAJ3iupyu42RtClRU11oGRRQkI1Q72YoK8Prx7ffVK3/PtHeJW4XLuV/dy4Rb/B/ea4fbhz4jx3okP3bfPcadu8AGy+Be7zvbNhi9FZVXcArb/bOrEZfgZoC/TLnnUyQpeNmJfFkvloW6CTQOliH10FwAgoz3UQjIDvOghGwHNt1yGwu+44se7Wyn0I7MTKsGsAuwmCu0bSSbsGqjC4E0vG7mGmFEOLxkm75dCEwb1YGb7xYwZ8bH6dWJooDEbdls0jADWkAJw9fQC+PjzWkgB1CtgmPZNsQbU9/rP2TisasPWwWxNlr8rgAh31TY9eAvAEYM7Jo7fQFnoJh+01woLVCsB+Iq3rj0M1Li9t9fMG/hSLG/jCKhmqUe7l2l3jfOnsBp12HTIrrvZi+g6ZE7s+lmwGLQMY4hm0+MlThu/NnPiYvMkMeU489PF4hjwr9iIdB9Hiplt/c8qE0AI7PyBB1zKZFUHXMh1CIdfCJNLKUAU8TyI9POwofksgen9y+m6cypPTi058fgH8ulrCm99XgPpv78G/gP25EwXhFU4AAAAASUVORK5CYII=" width="53" height="25" alt="人物占位符 p6" loading="lazy"></td><td class="m">人物占位符 p6</td><td class="en">p6</td></tr><tr id="w71" data-s="人物占位符 p7 p7" data-st="已确认"><td class="no">71</td><td class="g"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFgAAAArBAMAAAAODVJoAAAAGFBMVEX////Q0NC6urq2tra0tLRtbW0sLCwAAAB2u3JzAAAACHRSTlP/////////AN6DvVkAAAGnSURBVHjatZU9TsNAEIW/tV1AF2fdUEEIFZXtbSmIxJ24C5cIB0CEA8QkEiUhRLSWhaGFZCns+A+ySwGuvKOnz0+zM8/ikt8/Dv8l9sheIgD0/bAHUBay247S78ce04dBD2B944YAevoQAdNll+vGDqxnrVo2N9hQ8yTq1QWdoACUWxYStSXjIcP5bFSLH+duBBBcFOfPxDuvuyFikrwGP6N6zU+LduuCsOE6K8G7+ixUjd4kHfC3S5E1emEC40DDtZ6YwMV1B+F6DECam8CFWCjSHNiMjeBykGSox8DCDC7FIiZ9szmuRjQ40td8WMBbsYjJmFnA1fAPjzS5F1mHf7UE/P4KDqe8wvH7aKd4cVcdngBYuqO/2cETD4D1BIIQgPfdYikB9BUqyYa/60aau6q4Rrt4M0b55YRYxYvcjbYTYhMXUyFiC7oQZ8VUBBa009w8ochym7jaPBl24um7uM6Kdob8KG5kRWBEO0W6bW+umSE/itNmVhhdO+jWghhdO910M7l26KSbUCQGz52VluFOz+6ZLwetivDlQfO4f7pXvf/bT/MLzAWWiFAdhxAAAAAASUVORK5CYII=" width="53" height="26" alt="人物占位符 p7" loading="lazy"></td><td class="m">人物占位符 p7</td><td class="en">p7</td></tr><tr id="w72" data-s="一对 pair" data-st="已确认"><td class="no">72</td><td class="g"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFgAAABZBAMAAABI5/6iAAAAGFBMVEX////r6+u7u7uysrKFhYU9PT0JCQkAAAAaoyMgAAAACHRSTlP/////////AN6DvVkAAADRSURBVHja7ddBCsIwEAXQPzUHUOgBAnoAoScoeAMP46G8g+DeHiFFxKWQLLo1caHQmE7Eim5kssv0NRlK4TO0wfurGGGhcg+Ci3c0vePLft0X/W6hARysS1+mUNYKxhx1f16jNOAbx9x1qgsgxJd/0vNkOSg1gAKIwbRKK9504z6dYMGCBQv+AzwyB3m6HaRMHl9brolv9MzkoOlymMtB+TcECxYsWHKwX/ZpN3tgblLzgxyEU7mTfZvpmZIcfdXz/KwjXGkARcVMmrYE/WyUvgGKVS4h4bOjZAAAAABJRU5ErkJggg==" width="53" height="53" alt="一对" loading="lazy"></td><td class="m">一对</td><td class="en">pair</td></tr><tr id="w73" data-s="复数 plural" data-st="已确认"><td class="no">73</td><td class="g"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFgAAAA7BAMAAAAN21DzAAAAGFBMVEX///+6urqzs7OkpKRaWlpJSUkHBwcAAACJ15CcAAAACHRSTlP/////////AN6DvVkAAADPSURBVHja7ZYxDoIwGIVfSXfswG6q7Cw6cysPoVfwDO6SeADOoCweoBxAxIE2/BSb1Jg6mLI93sfrnwZeYTv4XwlCwRyPkyJ6WxDRHYkQWclxa+jDFwpfaYy6lx+OAchRNpY9tTiAzdLceO4teGolaNH6jNCjD7jPEY7wP8F8+My1Sme+cYSB69qZdZ4lK/fC6ruZJQAxhLwpGaEX0CWTFx4l0x3iuxHhCAcpmQVSNR7Q9olNLAYOoHJnVT8rmZWkOqdiLXUpKgDIwIL9BL4ACk8ul25L3sYAAAAASUVORK5CYII=" width="53" height="35" alt="复数" loading="lazy"></td><td class="m">复数</td><td class="en">plural</td></tr><tr id="w74" data-s="前一个 prev" data-st="已确认"><td class="no">74</td><td class="g"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFgAAAA2BAMAAACxRUMtAAAAGFBMVEX////7+/vS0tKzs7OUlJRtbW03NzcAAAC2nSYuAAAACHRSTlP/////////AN6DvVkAAADKSURBVHja7dY9CsIwHIfht7YHiB/gWkV3obo7eAJBL+LgnfQGzm5FyAksiIug1AvYuLUNTautmyTbnzwkPxLy4Wz5vrVqWLx8oSIz6gggufgafuzNeLwEwuNGi/EqmT4CeCo9BtAuyLgkM6yFYeDD1Yyd4sioZktnscX/hD3uMj1tCWGYnsKpMOCTzJXnXM/81xiBm90bMsh6JibcW6TFTY58u90WW/zpoQcV18C7StQ8s1uCBgDC0WN0VyWfE4BZX8fOsCqDXy/zG937IdjNUkbcAAAAAElFTkSuQmCC" width="53" height="32" alt="前一个" loading="lazy"></td><td class="m">前一个</td><td class="en">prev</td></tr><tr id="w75" data-s="前词 prevword" data-st="已确认"><td class="no">75</td><td class="g"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFgAAAAeBAMAAABausR2AAAAGFBMVEX///+6urpubm5dXV1YWFhISEgjIyMAAAARMrVXAAAACHRSTlP/////////AN6DvVkAAAFiSURBVHjarZOxTgJBFEXPDEu/u4nUK0FqlR9wC+0x8gH4D8S/8EdIgFqjYE2MtoogPcaZHmUsdhd2J4tAdJr33p2bm5s788QV2x+5AxcnKub9MUFqvpu0KRRqMojJs/YSnJSaSTvqpmQnshXbUCl01T9lTJg8zwZgNAWOMrhIPEMjrt8dgMV98RIqDWA4FUZcAHJFlkFU5wAsdBGQZZi32f/UD82tousgTj1mOpcs0s5hPuXAPXdNdxvlDjLEiaU3kL+mVFyoR9IbyHfIEChG0g6vA8BwA3AWZLnzSBjq16bbRNJXSimNUkqpgSXc1TIEoHjIh17lnOtYEdwmw6JfdwgHgNEewEmWPNZMVtMbDtUq8NKz7QI8W3/mVxthb81Hyjulxg5kvA07aP55YWE4tG7a1lw4Dpbkif0gNsC4lWNDrDGxXFjPiqDg5onENvZSifqAaOicLGKyKFs3vv/X6H4Amv1oMeLPkIQAAAAASUVORK5CYII=" width="53" height="18" alt="前词" loading="lazy"></td><td class="m">前词</td><td class="en">prevword</td></tr><tr id="w76" data-s="字根（部首） radicial" data-st="已确认"><td class="no">76</td><td class="g"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEQAAABZBAMAAAB1dZ/EAAAAGFBMVEX////Nzc22traSkpJtbW1KSkogICAAAACd28uKAAAACHRSTlP/////////AN6DvVkAAAFOSURBVHja7ZZBSsNAFIb/POcAE6V7bXIBqwdIwAu46Fl6GM8gvUAhBwhNcJ80Yt1Zmlm47cRFxL5nJylCBZEEBrL45nv/zLyE8WY49hBOgaj969vcdwCjiCFZXTuQdfSzQpMX3b40FTD+KgRvZp+u5Sz7YK4qml7uV1QsjEQKQ3faZmzRtZXILkF4HqN87t6XpaEYIdMcIDZHqEFMc4AUhmKAa74juwShBriGXEkgNORKAqEhZxKhIWcSoSF3Eq4hdxKuoY4kTEMdSZiGupJ8anLRUjZHsN0KJp4XRiuexNssGtYZPgCb3DOkQiP7uwaAFc+inc3t8yy3yoVccOTs5je/6f+HKABp2gO0f6lVn2MdUcfpiULBuBcYQUFNhzM6hmweASBNepCyNECTZX2FGtOOYXcHZEAG5G8inm5Hx30XQPCqAW/yLqed5JL/AdPseSeAJ1oyAAAAAElFTkSuQmCC" width="41" height="53" alt="字根（部首）" loading="lazy"></td><td class="m">字根（部首）</td><td class="en">radicial</td></tr><tr id="w77" data-s="反向 reverse" data-st="已确认"><td class="no">77</td><td class="g"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAABZBAMAAACK17omAAAAGFBMVEX///+8vLy3t7e0tLSvr6+srKwLCwsAAACcYVsPAAAACHRSTlP/////////AN6DvVkAAACTSURBVHjaYyxnwA6YcIgzsECo90hCjAIQibcPzjIIwmUFGRgY3jMYMxmyMNw5gKwBwtrDYojPDhYHqBEIXX+OMLAwfPhvjKF853/czh2VGJUYlaCuhAAjlYxiYVBhwyEhLDwa7KMSoxI0l4DU5/8/IAkJMqDW5+/hYu8Z9BkZUOtzGH2ABW8+Z0GvzRkYGJjIyOcA8iIfQ8hy8t4AAAAASUVORK5CYII=" width="29" height="53" alt="反向" loading="lazy"></td><td class="m">反向</td><td class="en">reverse</td></tr><tr id="w78" data-s="相同 same" data-st="已确认"><td class="no">78</td><td class="g"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFgAAAAxBAMAAACsQHOVAAAAGFBMVEX///+8vLy3t7e0tLSvr694eHgFBQUAAABttLyoAAAACHRSTlP/////////AN6DvVkAAABySURBVHjaYyxnIB4wkaCWgQWXxHtULqMATsV3P5xlEITqEITqNWY0wq74zQGE0TB6D4sRNdzM4oApxohD8Yf/xhQH3ajiUcWjikcVjyoeBopZcNV52BVjq/P0GXEoxlbnHWChhptFXBiw1XnYFSvTKOgAibcYZCp6K64AAAAASUVORK5CYII=" width="53" height="29" alt="相同" loading="lazy"></td><td class="m">相同</td><td class="en">same</td></tr><tr id="w79" data-s="自己 self" data-st="已确认"><td class="no">79</td><td class="g"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFgAAAAgBAMAAABkyqKrAAAAGFBMVEX////w8PDV1dWbm5tzc3NLS0snJycAAACqMDtJAAAACHRSTlP/////////AN6DvVkAAAFqSURBVHjapZTBccIwEEWfkYezgAYwFWBrJueYoYO0QA80kVZSAUngHhS7gYBDAcHcEc5BGLDJIDPZ00p6s9rZ/2e9Kc2jdQeLXzmtLvIBwE8XYB0AxU5W4P0sP+XewyMcPtox7F8mEpabp0obqzNLsQKKVOfwZTIw7+sbPXcAD5Mcj/qqZ8bntAe04rkOpQeYOaoOi2H1rNZZEgMsEaFrdGKAzgGzQEnnnKO+SQCNCN2iiAANJkHJBgqqvskwuQibyC0GpNjCDbwR9Qts4froalG8bcEDhjM6rdFt+KAv9BOjf1j0yu0KOCSggJYD9sZgnok+00mzaSwRRxndsFmgekeHOGGNCEuHuGAzR0lEgM7d8BIRWockTtj6uPS1j0nLl+3h744BolWWxD6v6Q2557YwiCDT8e02irKw1dCna3cPAN+ypuCwXd6I0QZvWqw7p8c8qJW268v+spM+3qC6WCrRvfhF3rdFfwFLcHOrf8CJWgAAAABJRU5ErkJggg==" width="53" height="19" alt="自己" loading="lazy"></td><td class="m">自己</td><td class="en">self</td></tr><tr id="w80" data-s="句子 sentence" data-st="已确认"><td class="no">80</td><td class="g"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFgAAAAeBAMAAABausR2AAAAGFBMVEX////k5OTNzc29vb2ysrKNjY0uLi4AAADFPHMmAAAACHRSTlP/////////AN6DvVkAAAGWSURBVHjatZM/btswHIU/ytRsUoZ3yXXXIIF9AMPNAQzfoEN6AHfIoQrEPkAKdcgaILucRMhYxzGBolMdsYP+RJQSoEYRDiLw4eHx8elHcc6/L+8ALTLf7H0diijfs9SlhTj75hx3pgB4dKj8WsSwznG2ALYVY/twAt4A4MnghUBHcduJoD8AuIMBsBsiWV+dgHcKbJZyn40VCOz334uC/ryT+/szQFdtaK27MdMZS621AlPRFfOJXWmtnerWRkYf+ZO6ORP8aMjGuD1nMVPlzbhwtNmKOcGxjV3x2sgImtYJfogYk5i6OIuZKmhYZyvmQDCxy7o4N25aJ/ghIPLUnmvcsC6MIZjYuJoNHo0f7iitwxfjbk6HPxKjykGKObomS70Qjm8uFpVxjS4/F+LnlGsAtgB70wVgQ50+HTLPoszcOUUXbAeeyuet79CgFIvRq89o9B/P6v3EkrKe2tIDsC0aRBL2l62SvnRfof7irRiqjSyS4a/2RRSf0hbtIemNhGtjjYAPvRbVSKqfVCXW5adJD6ruLwhHhxCG7JGzAAAAAElFTkSuQmCC" width="53" height="18" alt="句子" loading="lazy"></td><td class="m">句子</td><td class="en">sentence</td></tr><tr id="w81" data-s="自从 since" data-st="已确认"><td class="no">81</td><td class="g"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFgAAAArBAMAAAAODVJoAAAAGFBMVEX////V1dXAwMC2trZ0dHRISEhBQUEAAAA5eyapAAAACHRSTlP/////////AN6DvVkAAAGnSURBVHjatdXBcaMwGIbh1z+792TcACO2AII7UA9bS6pbXEEIBYCiAtYTN2A5B0ASQiS7h/iERx/fPBISHJ7595/wXeEf/sq17wA8IhoYLPDuRx9BdAiPL8tVoYGxT3sL7Rmu+w+GsVA9hHlUvTyl01vCbkSZt9+lH1KlFb2zGpe+ONWujQZOdDYfdi2NqvgbDav6ZvLhwYpC1fe4utpUT2F35leJbKq7XPhyLZ6AKq0e7DbsWpoSOKTV8b1LeLCiMsMJawpP4sywqu9dGp7FTGqzr5YgZlJ3+2oBs4i3jyJhCW5cxJlHsVYLl76It1dV3nbVQhfEAAdNvAIr9VdncKUWmvV+cS0N5NXCsb69RoPGFk1S7dWSzMH9oXmAvFpAldEJGa6F2lULiA5zcOf12qzVAhzr+2sobjILMjtl9c+dU/FcbcI6e/VWvNoCAkGdE8encXqCszonnquN9eFJ7d5y4mjjyvKycgbT58SL+urDounMmBfP1eew64717aXPi+fq0fqwVJg9sVdLeMWyJ17UISx6XzxVxx+g46n5/Mj85PBtH80PE9LB9GTg6ZkAAAAASUVORK5CYII=" width="53" height="26" alt="自从" loading="lazy"></td><td class="m">自从</td><td class="en">since</td></tr><tr id="w82" data-s="单个 single" data-st="已确认"><td class="no">82</td><td class="g"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEoAAABZBAMAAABrvK93AAAAGFBMVEX///+/v7+4uLi2tra0tLSurq4TExMAAACCxE8KAAAACHRSTlP/////////AN6DvVkAAACxSURBVHja7dcxCsIwFIDhPyXdQ10dqlfoCbyBZ3HxUA6eQXAtCm5SPEGU7AXroljylIoEBHnZEj7yIMMPMUs+WBnplMUfZs+t3wWALgAYB5CVxcRyrnuq3vevuADQ5IuMMDivw0Yn+VwYvxWqm4qrmrQvoUqVKlX/reKuXlei9+MX6iR7b7+cqL1XpUqVql/03hw37lH8971v1/fKR713g/MMllHVO6jyUvQ+FJiEP50bL2gs0EzNCbwAAAAASUVORK5CYII=" width="44" height="53" alt="单个" loading="lazy"></td><td class="m">单个</td><td class="en">single</td></tr><tr id="w83" data-s="所以 so" data-st="已确认"><td class="no">83</td><td class="g"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACoAAABYBAMAAABxB3iiAAAAGFBMVEX////V1dXDw8O2traLi4tISEg4ODgAAACqEhDHAAAACHRSTlP/////////AN6DvVkAAAHNSURBVHjaxZTbbeMwEEWvRyogSAXMUAUIYQfuIbVsd0oDkVYFSLQK2ABqQPR+cPgStUD+1l/GAXFgz9y5t1+4+BCu6TJc0XXargzH44JqfO015d5NNSWNykwA94etKWmMW/0vuHe2prWZAID7Y6gpaXxv9XS4d0NNSePPVk+S++dQ05M5TL00B1qa44YKc6SFOW0zNyeam7PNZ+aMZuY8Jcmc02QuEhXNBY3mMn1hgyUNGzwlVbJxoqQx7nWqferO1JtbLKc09bNVLdb5nNPpfn0tLXRTZ7pF1/383v4/beO3LDn3RO0YvjVpDm69MtgZ0C9xDvEp28eHKn/DMpNRsRKEuk8YNnEvQpe94SyqFJ6+qyp9y95wlT73CaMAkJHHJE/fAACv8piiNc81JavkWtLnHt4Kb542gAA7i9WbDwsQ3BqsKX0EO0drzDVhBat8ZYzpn9tk2DzBzoJB0KooTzvTOwhkMKZafo4wyjdtVkTL1rBvWk634Qaw8nPoVKyLZae7TOdm8O3Nz98wL6lpxeytoWnFLNawNzGLNVBvDtasad0QralpGdbaOL0ws04ddhYr5Oaf++11G4MVyG8+7aToPnV18112AT+/+b+T1Mw6pVnVNgAAAABJRU5ErkJggg==" width="25" height="53" alt="所以" loading="lazy"></td><td class="m">所以</td><td class="en">so</td></tr><tr id="w84" data-s="一些 some" data-st="已确认"><td class="no">84</td><td class="g"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFgAAABWBAMAAAC5sUx3AAAAGFBMVEX////a2tq1tbW0tLSlpaWKiookJCQAAAAyVRgMAAAACHRSTlP/////////AN6DvVkAAACdSURBVHjaYyxnIB4wMVCs+P8HEhS/2Y9VmAWr6L5HJJgswEgrD44qHlU8qnhU8ahiShTTvXzGXqeoipGgWEhoNAaHqWIcrRZsrRsmhlvziFN8ax4DE8OFv8QpvvCXph7Ekd+w5cvRtDGqeFTxEFLMwsDAcI8ExX9XE6eUmYGJ4QOx5v5nYGFwWk+kYlEGFgaRUCIVMzKwMDAK0iboACzIF3JrdwD6AAAAAElFTkSuQmCC" width="53" height="52" alt="一些" loading="lazy"></td><td class="m">一些</td><td class="en">some</td></tr><tr id="w85" data-s="某时 sometime" data-st="已确认"><td class="no">85</td><td class="g"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFgAAAAqBAMAAADFUYHNAAAAGFBMVEX////8/PzIyMiEhIRaWlpISEgwMDAAAABmwyb5AAAACHRSTlP/////////AN6DvVkAAAFtSURBVHjapdXdTcMwFAXgk5uI50A7QBQzQElZANQF+NmFoUCMQBcAq+80lSdo+97W8BD/XIrJTUWe7Ojo03ESx9kThl90QhZFHLajMpVYGjcYT2LYvp/dJbKHDx/OJ7HGl9mkYG1CQOx8WIVhzTsjDZOlB/csChFWO7O4H/TotKHbBq0ZEj6scFmqyuohYW3oBhRoEuDrEgg0CfAVEGmSGgORJqkxGE1iY0aT2JjRJDeONMmNI02DYEfHMNU1D6853NHsq8sesxM27M/sRWXnbGo11N+d8xrLLdvNhhoQPl+Pl/ayBYApp62GqkDQ7VF43S7ckiLdGmp636CKdAf3hRndwb1fXaAd3BsOtIP7d4qjPdwfdrSHhd2tKjuPsBCmBsttgKXfl6rM287DKAD4H+UG5wCw72bd3dq01sMoAPucMvf+rg3w3503vHgIJw6SEugaud7xAJqNf4UnAPKZn43YaZVPkzWy6T/PwW+PhZWnI/AbogAAAABJRU5ErkJggg==" width="53" height="25" alt="某时" loading="lazy"></td><td class="m">某时</td><td class="en">sometime</td></tr><tr id="w86" data-s="符号 symbol" data-st="已确认"><td class="no">86</td><td class="g"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFgAAAAwBAMAAABnHKAwAAAAGFBMVEX///+9vb23t7e0tLSvr69zc3MFBQUAAACd01JZAAAACHRSTlP/////////AN6DvVkAAAB7SURBVHja7dDLCYBADEXRG5kCHLAC7WBqsCebE6xAO9AKhLEAQRd+UEFxFoKLvG1OyCNS8D4RQbhtAnBffVUjCA/TL2ooVqxYseI/YgMwiX9WEq84lpIOsOtg27M79UCKFWdgrE+Iy9KSGowL7Jzk/nDyLh4rGLKPXjcDw/0TXTqxWXcAAAAASUVORK5CYII=" width="53" height="29" alt="符号" loading="lazy"></td><td class="m">符号</td><td class="en">symbol</td></tr><tr id="w87" data-s="下方符号 symboldown" data-st="已确认"><td class="no">87</td><td class="g"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFgAAAAwBAMAAABnHKAwAAAAGFBMVEX///+9vb23t7e0tLSvr69zc3MFBQUAAACd01JZAAAACHRSTlP/////////AN6DvVkAAAB7SURBVHja7dDLCYBADEXRG5kCHLAC7WBqsCebE6xAO9AKhLEAQRd+UEFxFoKLvG1OyCNS8D4RQbhtAnBffVUjCA/TL2ooVqxYseI/YgMwiX9WEq84lpIOsOtg27M79UCKFWdgrE+Iy9KSGowL7Jzk/nDyLh4rGLKPXjcDw/0TXTqxWXcAAAAASUVORK5CYII=" width="53" height="29" alt="下方符号" loading="lazy"></td><td class="m">下方符号</td><td class="en">symboldown</td></tr><tr id="w88" data-s="第 n 个（序数） th" data-st="已确认"><td class="no">88</td><td class="g"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFgAAAAmBAMAAACyk0G2AAAAGFBMVEX////Ly8uWlpaIiIhtbW1PT08jIyMAAACMva5zAAAACHRSTlP/////////AN6DvVkAAAFgSURBVHjapZVNTsMwEIVf4h4gBg4QaLuPkA9ghNjz05uw4E5QCQ5Qqd5XgkosWwqCZRdNF+xIwiJxYsepOwgvonHy5WU08zwJ7kBf4R9Y9JDN7Tv9yNwVL6dVlL0mPYw/bPjr0tytJwdxGY0/kxBp61sbe1fo52mBEEkLPvblLBSG5gsnPphJ9XZNLp1A/kiGmcTSQ0R2U8jSIUrplNZBAELl0yurb5NhrOPZzIaZVMvU7PLP83cNr3QQVEYSyKe+PprKrrSxuE5tW8Fu1s26iDiADe5rP3sKsuUAwLlhfjdrz0kh1bo+VhTpGqZINweWIN3ABGljFHRKB7VFo8CEO309GGiTnAtryAjkT86Xb3R0dGbBTGKRksfXvoJY8J7T2BqMXVk7fm6k1aL0dbFydWMbhlD5XALA+sHVvW3NZybxviuJzBnmAnzXiA9aOQNsdAiAjTrqzRwYfeP6r3/KLzr2Y96teuTxAAAAAElFTkSuQmCC" width="53" height="23" alt="第 n 个（序数）" loading="lazy"></td><td class="m">第 n 个（序数）</td><td class="en">th</td></tr><tr id="w89" data-s="那么 then" data-st="已确认"><td class="no">89</td><td class="g"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADYAAABYBAMAAABMlRnEAAAAGFBMVEX////t7e3KysqVlZVtbW05OTkREREAAADELDlRAAAACHRSTlP/////////AN6DvVkAAAGPSURBVHjazdRBTsJQEMbxr8NzD5QDIHiAxp4Aj2DiRdx4KOMN1BsUugeMuoa0ca3UBe3rvDczxLCy239+Tfo6b5IHmA/hVNs92W27KU+888Vsc3yXVkszCxKS3IIEGxJsSLAhwYYEGxJseDxrHR6bDtt/pMK2qbD7txrsmgb9TCjQNwX2syRh3yRkMyggawLy2Y0hbzEMZj6CQYtgeFdCGLYQRncsgFELYHw3OYwbh+JOMygag3IX9FC2Hio7xEOleajtng5qrYPqzmqh2lqo77o0QwE4HFYAgMqHEYAUuzJzWD/rW+k1I9TGpmvgMB7pbQKHq4HexnBIZuft6//TjPMEkE7t87y4//N5Vv6F4jzXFfB1q57nrqSbzfvHQvmGpsA4v0RRK21fUo58+rOSrSkwyzCYMUiMzQFcM0gBQwApZAGkkAWQIsYhRYxDihmDFDMGSbAekmA9JMk8JMk8JIV1kHrWVFVV1Qw67Mvk8CgmaVivFg5bNG/anC0Xp+d6/olkKIazxgQOk7tz7soviZe13fLXxnEAAAAASUVORK5CYII=" width="32" height="53" alt="那么" loading="lazy"></td><td class="m">那么</td><td class="en">then</td></tr><tr id="w90" data-s="那么全部 thenall" data-st="已确认"><td class="no">90</td><td class="g"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACYAAABYBAMAAABrO5gsAAAAGFBMVEX////Y2Ni3t7enp6eRkZFfX18lJSUAAAAxMEuFAAAACHRSTlP/////////AN6DvVkAAAFqSURBVHjazZVNTsJAGEDfTOYAhcAeG9kTjXvDGcQDeAlv4wEk0QNguIEnoNZGt0ghcYcwLjoznc7YhMT400WTefn6+v01FddEl+Qr9nYXsywr4mf1PGIpyyJkvVEYKBEnYaCE3iAIlCDGQaCEyCghMkqIjBIiY9WDprFiTaPpVcNoWMNoe+obLfONrvee0THPWM+oNtasNnqzdEaPOaM/c2v0mTU2dsMYG8wYmztUBSr0swdPi2UxUCzuG6F6fiUpgw0qkSQBEyiGk3CDFDI9bJ9/npl6xRHAag10E1OvuBzAfroG+rZevbY3yhYf4oKd+Q6HI2bvKKCbbG0Wqf52zrBa7cxpnxumpy5isQDV6hP1mDq/mfPMnbZTm3PuWE5bzor0BSABRFoRRZkD4szNrc9/m9ETe3PaPdp6H1xElrXXi0iwH1gHdJXfhI+bivXPua3eIVzOovO3Mzp+TWCTAGK8Ad1DHPjf+gTMPJlA2H54KAAAAABJRU5ErkJggg==" width="23" height="53" alt="那么全部" loading="lazy"></td><td class="m">那么全部</td><td class="en">thenall</td></tr><tr id="w91" data-s="他们 they" data-st="已确认"><td class="no">91</td><td class="g"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFgAAAArBAMAAAAODVJoAAAAGFBMVEX////U1NS7u7u2tra0tLRqamowMDAAAABlk3ZaAAAACHRSTlP/////////AN6DvVkAAAHsSURBVHjatZVLjtNAAESf2xZbOoo1axhzAH/mADPiBtyAU3AX7oDMAVDmAIyJxWwnIbB1zLTEEkGzaH/6Y0tsJqukVKoud6rK0Tv+/yN4KnLC4dujg2zYFkD/owBAf8kkGCDh3PgCcQHc3b+UAH8//boG0Hf3xbqNP3vnZ99CAkSvXSMxQNU2hZwx3VCRAPrr21B4m7e7N7ZwXCBA0KuQHFUclS2cSQSI3LM3Sltw38Y35p4rmmXp5mQ5loa8XZXe2Y4NOSr5vCz908D6A5kc/+401/WytIE7Fd9M2YgqumXp7gTomkrOQdquSeudES6s1EXlmvRZ8XzPkKUhG6uu9Ud+t8bxRF533bOnlG7411xfa1R8OYV/0CjbTlkp4/z9CBs08OLhgUcuRTGSSfO2tsPXtNPXAwDHZA7/imuvg1aAbekqNX25hTQfHm8me67TFEC/p2r6TAZTsHTXnYqrGRZuFDzXuqbaDAnxRia8607FxZgQjxwkRNdkckhIMF9prp3K9CbH04nCr51yt0IOCTmFw+i2cWje3EaXHJWWtNkKu43e1qWWdD/leDxRhGOhXMcWLFZ3aHI8wLcheXI9Ox6kDyp8TYyuLcfTiWJp4gAsxxMsFhptvSxcOOHVM0/66gLg6kIGcPRkL81/79XWEe+3Z6wAAAAASUVORK5CYII=" width="53" height="26" alt="他们" loading="lazy"></td><td class="m">他们</td><td class="en">they</td></tr><tr id="w92" data-s="这个 this" data-st="已确认"><td class="no">92</td><td class="g"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFgAAABZBAMAAABI5/6iAAAAGFBMVEX////MzMy5ubm0tLSvr69iYmIcHBwAAAD5/bjuAAAACHRSTlP/////////AN6DvVkAAAGySURBVHjatdfLTcNAFIXh45ELsKVUYKeAKB1ESgNUQ3eBAhAdgCy2RHIoAJmFH5nHfZwsYEf0a/TJcWbuVM/g/wL+K67xcRsxJp+t/7XRZy3a6ljj+qotNGbrHh9kANWxdbsRbYUaN0xfZ/ppBFwHOq6a6ZN/zie8D3S8P/xe6Dj0pDoAQEeqAwAEUj1/g6R6jkn18m5w6iXm1OtbR6nXmFJv7zOj3uJwwttA/2D3h+mFjkOP74HeCrpmutBxePIeSPzr3nnqOHbVyb7hqZPYU6c7kqNOY0ed7XW2Oottdb6Lmuo8NtXF/mypi9hSlzu/oS5jQy2cKbpaiHW1dFqpailW1eI5qKnFWFPLJ6yilmNFrZzdslqJZbU2FYhqLRbV6rwhqdVYUuuTjKDWY0FtzEil2ohLtTV9FWorLtTmXJerzThX2xPj7pAsbcfZie7MoumJ7sTpHOJNuckc4sWJ2p2fY7Ubx2p/Mo/UfhypiZn/ribiu5q5TWxqJt7U1D1lVVPxquZuQIuaixc1ebea1WQ8qwOailazV7zQY+SvpV0D1NiduKXPP6jRk0v3D96O/wAKQahDZKOb3AAAAABJRU5ErkJggg==" width="53" height="53" alt="这个" loading="lazy"></td><td class="m">这个</td><td class="en">this</td></tr><tr id="w93" data-s="穿过 through" data-st="已确认"><td class="no">93</td><td class="g"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFgAAAA4BAMAAACLTyJdAAAAGFBMVEX////k5OTKysq1tbWWlpZSUlIlJSUAAAC3cJz/AAAACHRSTlP/////////AN6DvVkAAAGrSURBVHjatZZLTsMwEEBfHK9RUziAlXAAZPUInACJk7DgUIgb8N1XIWxRE9J1qdoLNGGROnaEQoYF2cV+Hj/ZM7ajW+Sf+gOLZvuWuJ/IAoci6I7sEF76TpXOYPkSTjw3Yxrtj4mbahgZ5QY3a4Dz98R3V3lqBnB02fXuPtYAp9cku2NLe1LkZqhxjOQCJknfMs8oa/HSpSa0noCVZVmLNyW7aHMxrELrye1OTfMkhpXlqxYnUmA9DQfWghT11gLYW0uSv7eWwL21qKyctQh21hqoBNZFbkDD4a4vz3HroqyN9Cjo8loRVFw8+8U6r9EsziT5ml0UudGoVLQgWVH99fhqghozo1xTkqJZPvuRN6NwWcQWxc63HPajgXOseJ2rWqWgIb46tmxeRwM/knXbjVu7zbjxPrbSrOuMhfCq7nZOAjfPZEYKH41FsDMWwc5YAvfGErg3FsDeWAB742m4+eyNp+GyiK30TgmNJ+GqDutZQ1grDH/bMjAGDe2DmxOA7X140cd2+CrwF24EsNqFM9nR98bPg3F4AmkWsX/2zICFDocPTpLo315f3yzJiEUPdeUeAAAAAElFTkSuQmCC" width="53" height="34" alt="穿过" loading="lazy"></td><td class="m">穿过</td><td class="en">through</td></tr><tr id="w94" data-s="到 to" data-st="已确认"><td class="no">94</td><td class="g"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFgAAABYBAMAAACDuy0HAAAAGFBMVEX////Nzc3AwMC2traurq5ISEgeHh4AAAD3LunVAAAACHRSTlP/////////AN6DvVkAAAGWSURBVHjatdfLbcJAFIXhw8gFGCkVGAqgBUupJE2kuchKBXSA5QIsoIGILPyax30cL2CDhH5Z38LM3Hv4Bv8J2BXfrjvi8WfYwXj1fHzEdaDj8+Wvo+NwwjjQ5qZm1QEILasOAK8OAK8OAK8OAK+eXiRSPcWken5FOfUcc+rl5afUS0yp178Vo15jRr39YQn1FhPq6Cho6ldHx6H1Hh0fMueL8+g4dtXJ8eWpk9hTpwejo05jR50dubY6i211fpib6jw21cU1YamL2FKXF5ChLmNDLVxtulqIdbV0aapqKVbV4nWsqcVYU8sXvaKWY0WtjBCyWolltTaciGotFtXq2COp1VhS6wOVoNZjQW2MaqXaiEu1NQQWaisu1OZ4mavNOFfbg2umtuNM7YzEqdqJQ4v7QA/byY3uxYnaHePjOcSN4znEXxAitR9HamL12NREvKmZpWZVM/GqptalRU3Fi5pbxGY1F89qcsWb1GQ8qSvcnkCP4/r7Y/5Of2nqZ/dVYfxlHt0Dj31raYWPTzI9oMLpTdvxP8+Kq+CwjEXPAAAAAElFTkSuQmCC" width="53" height="53" alt="到" loading="lazy"></td><td class="m">到</td><td class="en">to</td></tr><tr id="w95" data-s="类型 type" data-st="已确认"><td class="no">95</td><td class="g"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFgAAABYBAMAAACDuy0HAAAAGFBMVEX////l5eXT09O0tLSMjIxlZWUuLi4AAAAAJozyAAAACHRSTlP/////////AN6DvVkAAAFdSURBVHja7dbNbcJAGITh8cTcbTkFWMJwDxIFhAoQzaSo9AA0YKUBSzQA2AUQOacI/8zufijJKfb51ejRXj5Hb7B/xI/jy4c9bqt9Y46vx9vJGrcVIKcphwE5TTk828ppquFot0jUNNXwc85XNU0xzA1Q5GKaYnieA1yJaQrxCgDmQk0lBgClphQDUk0pBqSaWqzV1GKtpkMs1XSIpZousVLTJVZqOsVCTadYqOkWj9V0i8dqesQjNT3ikZo+8VBNn3ioplc8UNMrHqjpF/fV9Iv7agbEPTUD4p6aIXFXzZC4q2ZQ3FEzKO6oGRbf1QyL72riesQmfC8L3E4gKszycMwt9iCaaGc5xYukBZFmuSXmS4oY66Xtyq+XIKLEFkfJb/xC/N/4fLCV5wOIsrTFZTm98xRP8RQ/HMcA6gfiz3cAbeOrUgD1k3G5/jYnVkSEGEWcmtqaiJFlf/N0X4yxtiuJTKM6AAAAAElFTkSuQmCC" width="53" height="53" alt="类型" loading="lazy"></td><td class="m">类型</td><td class="en">type</td></tr><tr id="w96" data-s="不确定 uncertain" data-st="已确认"><td class="no">96</td><td class="g"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFgAAABZBAMAAABI5/6iAAAAGFBMVEX////S0tK5ubm0tLSurq5dXV0PDw8AAAC53m2CAAAACHRSTlP/////////AN6DvVkAAAGCSURBVHja7VexTsMwEH0O6YgUi35AlNIdBbFXVdkRFX/AP/BRBcSKQFUGRlRYEUmUDyi1BzZozJDGtE0knwWIQuvpHD29vLuzfXfsDPTlWGDhLm6VBBflhnkCfBGcSAFhJOXgLHQxjqgiQkvNzd6SstolsH0HFy0i7bWyC92/B7v1QQXzKOD4QZs7XQM4v/i008D/Vs1uZ2a8R2Yw258ZT5t0O339pX3gm0K3CwDJCODVv9YeJMQpAOBL6a4Ht8B6HTR8EjjYU48Rjo3MSQbACTGuElfA+e0QAJo+qsRVZikBAD4YOYOTCGpIBcdw8JLRwNMIfT8f0jJ4DwyAifQozIWTU0mSUUR4yyPJaJ8U1coMTvU9Nzv4NiixzqlHPqLK6OC8TqNmdji3MToY/MEXKdEHMx8Zr9X5ZWk+32Tr9j6vbleQWoD1tfpdzY2jUs8VwcFgfbuClW1OXnXnQWxOipLS3cSZHmcBrnQ942K5XtHnQY/BZh7ED82DnFnMg7ah+wD0gF1C+kjbLAAAAABJRU5ErkJggg==" width="53" height="53" alt="不确定" loading="lazy"></td><td class="m">不确定</td><td class="en">uncertain</td></tr><tr id="w97" data-s="不太可能 unlikely" data-st="已确认"><td class="no">97</td><td class="g"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFgAAABZBAMAAABI5/6iAAAAGFBMVEX///+/v7+2tra0tLSxsbGVlZULCwsAAAAoOUCWAAAACHRSTlP/////////AN6DvVkAAAHpSURBVHja7ZdBbptAFIb/IZM9ELPHEt5GtrhASNoDuFIOkCt0k9s0B0iOQKDrKlasboti6i1uGHmdMl0YYyBvNJAmUtXYq/H489Ovx//Q/9glun+MHiz47pirGGsH/0qBWf2q+lf9xgeMCUfyVVW4fhMCfNJXMz/p2gsOIf03ad1/D/PWdylIVzyDsyVm5c95Ba7HyykFP4YNP5Sn8JDUPKeF/qY1szOCvVsrYMokyXrvjT3cCx4fUED9tgaPphTsfCItagwp2Lb/+fdGOeiL7XRbsIcaOAt358PPGhnzPjKCK3b2sBEkhjrYcdPvFwCQfWGBrhtsgpUAICOMTG3rRm4RA1ilRqDvMztFIlBE8MwOD2XgFjGSZmElzAIkedwsrH7cjltci2bhOvy4aKnOW4XrcHbTUg0WKF03/wuLrlLIuCNcRLCQiG5wkhrnZhF3guU9PGvaKm0oFRsBHLdZWgHLCJ5ZOkQLZxtXDJqlaVjGGJjIc3aKH0I3KauUHV8DAEwRTzVwBFnN9+JVXzIfb60ybzzA08H2+fbkv+tc18jnzFTD8tvPVqrL4YPOdY2Ry6usT+e6cR/N9geSWJKw45Cwv08yuj7r10FwmGxWZX3VNojtPoinULsNvmwf9HjnXnAcHb1N6/4A1+mN1lm4RqoAAAAASUVORK5CYII=" width="53" height="53" alt="不太可能" loading="lazy"></td><td class="m">不太可能</td><td class="en">unlikely</td></tr><tr id="w98" data-s="直到 until" data-st="已确认"><td class="no">98</td><td class="g"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFgAAAArBAMAAAAODVJoAAAAGFBMVEX////S0tK9vb22trawsLBPT080NDQAAADPuqHQAAAACHRSTlP/////////AN6DvVkAAAG/SURBVHjatZXNcYMwEIUfCwXg2L4zkgsgZFKAPWkg1aSsNJBABcEUADL3kDENIHIQP0JIiXMIJzT75tPT2xV4L7j9IfyXOJje5HkbaYXqgutCublLZnH59qiLy8Lk+slkQ2bI61ttiBad0NC8oHvzeKNYVthcczarWVTTyZFGU/hPcZdqhYe1rUEsX5EwjkYrs7gTdnHZegws7nU0X6FpjGIfgVbo1Cb+av0jAG6im3otlimSCIBnovt0LS5rYpbyCk3K8SGylU00AWhaf2wWj3vhRpPKeOyct8zLQBMgWo85WmGgCbLCPnK1wjgxysI/alvx0I0mXGfHAOAdkcOB/u0OLtCEzXJeZIYEDjThEHeZVhStz1xoAnF8zmj5vjzCAk0AC7UzlAZ4gSaAnueNZGaCdTQB2MX9eQYn7kBIrcp6Aoer+Ng4XaSuvUwdjhcjQABAJ7WRzfEwXfncwW3cZw7HA1rUk1hlLS82x9rgDrPBwl5AFDbHo+t2EtMzclHZHQ/obJ66Xdx9FHbHA7qqEYwR+xAuxwpdiChANX3iXY4VushP+vA7HSs0EOCwG9fbH6/MYY8A/Mb/Gv/jf/AbEabHonLSBDMAAAAASUVORK5CYII=" width="53" height="26" alt="直到" loading="lazy"></td><td class="m">直到</td><td class="en">until</td></tr><tr id="w99" data-s="动词 verb" data-st="已确认"><td class="no">99</td><td class="g"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFgAAAAoBAMAAACImSDGAAAAGFBMVEX////g4OC8vLyTk5NfX18mJiYcHBwAAAAKO6+zAAAACHRSTlP/////////AN6DvVkAAAFaSURBVHja3ZTRbYMwFEWPjQcgoQOkqANAkToAyk4dLhmhUBaIwwCNIP0uph+E4AQckn6WL/x8dHz1/GTxzv2ffIBFYcrTb2jXK6qRd6XIPk+Lt2jYaDb1yBusFLpX5BZs9uMQRzvz0toQE4kFCmTcLV4AdJdcJiciAy/qe6GAtXX8x3cEILua2fD0U8t0unVmn9tLXYgkJi/v6bPZEUSJ32gXLK7EeINazolhUN+CdSESwIvJyjm47cSQ+Cafg3edGLyYXXkbNr0YEt/o27DuxZwbImcTd+pG27DZFNOJLfUA59qReFBbMWpH4kGtnImXX1u74td6paanoik4HK4EeeroRjtZc8SQi3HNc8HeeuqJccCXj8ifXqR/DyvgYgaardObKjCZfcWjkRguKn0gRosiPCJ8KngF5HM/1f1wtOcxD1AkQVevQkCuhUtcSRQytFVLZ4rFg637BeJCc89wqoaCAAAAAElFTkSuQmCC" width="53" height="24" alt="动词" loading="lazy"></td><td class="m">动词</td><td class="en">verb</td></tr><tr id="w100" data-s="占位符 w w" data-st="已确认"><td class="no">100</td><td class="g"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFgAAAAmBAMAAACyk0G2AAAAGFBMVEX////CwsKxsbGXl5dtbW1PT08XFxcAAABPTbjzAAAACHRSTlP/////////AN6DvVkAAADuSURBVHjaYyxnIB4wMZCp+O4HKOP/OQZswsiK/+3ZD2X93X0BmzADC0L0/4evUNY7hg/YhMl386hiFoY3lx0R4Q+lcSo+i1D89ywhZ3z4T4IzkACjAJTxngjFLKEQ+vd8IhQzCEKoVxBvroWK/pklyMDAwMAcxILbhW/uwdLd+/cQ75EYzjiBiBKEvsekwMDAwMDAjE8xE8S7f3uYQ+mZkBjRQxCfB5mcRaAsZhMDgqFhgtA2nLIVA8M9TGElXIr/rcYQZXQzIN4Z/z/gMFkAm7AAcl4TQyh2EcFUy4jkCiYXYYRiZmMCYaBMXtABACzON0czyOoUAAAAAElFTkSuQmCC" width="53" height="23" alt="占位符 w" loading="lazy"></td><td class="m">占位符 w</td><td class="en">w</td></tr><tr id="w101" data-s="我们 we" data-st="已确认"><td class="no">101</td><td class="g"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFgAAAA4BAMAAACLTyJdAAAAGFBMVEX////d3d3Kysq3t7eioqJXV1cfHx8AAAB+7shPAAAACHRSTlP/////////AN6DvVkAAAKDSURBVHjarZZPbptAHIW/GaOuIfYBJjVdN3F8AJvmJL5CFz1VeoIUWWq2bui6xKHZJv4jdRkbssDDzMC4aaSywBieHp+H935GfOHfN/kGLQGrovkiRkCZjZoTq9/W8cN5QD43t3kfwq/rE6VP5N8bcZXfnDsYVb1PrVPbxngOARFSO8kQ6PNUqA5utSAiIA638TkbAAHQP8vSmdaU+mCdiQSJnJIWRFEURSGAuOCp6BjnDBQSYrVb2hf6E4f6QCwSkCBH/LCtRNyxrhbEqn4ow3C/sS+dnLWt15kYHZ5gTW1Zt6nLnIHSj/s16uVcJk02XqEu7xgqE6RhuL89Tr2pibVYTsmPUmviJqKxKo9Sa+JG/BfqhtiE//harzSxEcsp6dZHXaaa2KpVrHa3PuploYktsRyx2HapLWK7sMNwf9+lrgyxLfZRQ26InVEQh3ta1BlzQ+yIZdILcam3lUUMwppIVXEKrMyi7DOkioxZYFudAuQLJ8omBb3kjeOrfHCnRPyn/ozgKUN8go3+eQH5zcxdhEt99HgtPmY/Z/Zq3D8W/puWKQO3jRLFV794WcjEbaMk5tlrXd4xVG4bJb2J37puntNGCWOv9aF5ThslR6x182xqCYx5zrzE7Rkigd6E1E/cmiESr7WZFTa1pLb+1hqbVo4NdR2kMbusNY9Njg11LW5Tr+3mGepDRF3qymmeoT6IXeuV0zxDrcNvP0aH2KbW4t6EKz+xRd3Uasyu8BJb1I3YJKT+z4MutaTa1JvOdbXoGGvqgFyvmSquPtfzOOmG8OQsS2cBazMZ9tsQVh5jEBfZxn3tEfU+8RWnP4GA2AwlEQIfLpVPLOJ3zqz7v29fL0kEJkfteZWCAAAAAElFTkSuQmCC" width="53" height="34" alt="我们" loading="lazy"></td><td class="m">我们</td><td class="en">we</td></tr><tr id="w102" data-s="什么 what" data-st="已确认"><td class="no">102</td><td class="g"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFgAAAA2BAMAAACxRUMtAAAAGFBMVEX////z8/PBwcGurq52dnZTU1M6OjoAAAACd5u/AAAACHRSTlP/////////AN6DvVkAAAEoSURBVHja7ZaxbsIwEIZ/O2ZFcfoCkXgChNodiQfo0DxJBx4qeQHEwtyVFdq8ADgVI03SpSR3ljEEFSpVeEjsu+/su9P5EjHF+UN2YKGwyS3zIVmsC6pQWC04HBC4yui+Q4nCOqsmgpopoAAR8p3ZUrfsDgqQCYMFW/WeD7O3JRSzdgx9aeru8G1g5axGQCMKj8NlZmmexsfdqG1N7vFZhB18DhLmc515A4wiKi//Ks/u8ZVqGGgY9E/D2217k3/XjYe4yc/yJBxMDrPZtVP3zs1jD1yUKZe8dnCjKjywfaqnVhUeFW+Mn74A5ejekf5HFzXkqdHcU2Paz2EDV3NWbebnvU9J52zhD+fJBq5WIGwstIWCdNGJBQ8AyBf6c0ICdFbq4PLUfQMBZjx6qIdtCAAAAABJRU5ErkJggg==" width="53" height="32" alt="什么" loading="lazy"></td><td class="m">什么</td><td class="en">what</td></tr><tr id="w103" data-s="什么样的 whatadj" data-st="已确认"><td class="no">103</td><td class="g"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADYAAABYBAMAAABMlRnEAAAAGFBMVEX////o6Oi5ubl6enpISEhFRUUgICAAAAA1/iMxAAAACHRSTlP/////////AN6DvVkAAAF9SURBVHja5ZVBTsMwEEW/JzlAKpV9cBdso4YDIFEOwKJn4VA9AhInwFEPQB2fIEQV28Qs0sbjJJZKQUIU76wXz7NnPLF4QnAQTmTtxvBpzCdKUxpY12jobYAVBu1umrUaEtpMMmVIpq2aYo2GzCV22wmmDOXIU6vGrC0hU5BEZUZMGVoAWDLjkTUFZAYgYsYjUzXlAMCNxG0AuJE8GzwjeTZ4RvJtnpF8m2ekgY0b6ZDJjLFIdnUkAIVhts7Y7jrWam47GLUBaGRzRhrZnJHGtt5IqIa2g7EEIRnZOqNAjNuPbIJFixuIn+iVX2YxbAnA1gAgEgDi2rG3l5p/LGbrpI+pPQRbbcM+kfB/gV8ikXE2z4JncEH+aK7Pr1GfZD/nmDlmNwN29dizphxE3DvfRFZjd8l9oPheVh5q1HnnE8nF1Mja9/Cdf3WlE4mlVcKYZqsqYH4X9rGY9/teYutBH8Vr/NNe+X6PPddB1hTDV+C0mNFyEHPOfA9f2ucnuVGKYuNtHxQAAAAASUVORK5CYII=" width="32" height="53" alt="什么样的" loading="lazy"></td><td class="m">什么样的</td><td class="en">whatadj</td></tr><tr id="w104" data-s="何时 when" data-st="已确认"><td class="no">104</td><td class="g"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFgAAAArBAMAAAAODVJoAAAAGFBMVEX////b29u/v7+2tra0tLRkZGQjIyMAAADXznQ+AAAACHRSTlP/////////AN6DvVkAAAHQSURBVHjatZVNUuMwEIWfbB2AmJm9Ioc1HlFzAYojpGr2XIEFt+ECnAHnAiSoiiWx4gOYwgcgMou0fuJA7KkZtGpZr1Rfv+6W2S3GrwTfJeaoNm8UT5DJk77Artrd+SRTHM0yOvpzIDYPLkrVEIat9jDAz/2OHV6sgQuXHgdwdfRiafRcjHJjrdOLYvs0yjq7gJI51vUY8bpNJaSw5QixXUAJJJdo6mHxuk0VgNOiexoU2wXUCYDEUXPnJ9C15DSbRsQAIEVdXgexvY8LdRMRA0ByedfU4nOMbo8YgZrErMCElqu43eyIEagJg/0+o77o2pdn6goiJmojfIJZ5r5nL64riJioV1J8aZ3RiYq2p8V29bXPFWZxvyY5Nv9pYEOvuRSmR8SFNdH2VacKfFdqN1bTEOb6UXo7bAklwIH3UOp0HtyShS6vff/Viewzb/fzb+rQfzNxtEXzoisdcZv+AsBx9jMSiChmuW5qEYgBHhW6vzz1jvj4pDhqIh6YQaIm4gExy9HUnnjo3ZBFZ2CIeEic5FiZiogH3zoptktNxH6sumXbf2DcI2TCxDjxQ6RLAaDSnkX+xQ9oJrB/M5tHGAwAZj/8+KEvzg8n5R//gx/sqp6vzq6qJwAAAABJRU5ErkJggg==" width="53" height="26" alt="何时" loading="lazy"></td><td class="m">何时</td><td class="en">when</td></tr><tr id="w105" data-s="哪里 where" data-st="已确认"><td class="no">105</td><td class="g"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFgAAAArBAMAAAAODVJoAAAAGFBMVEX////Jycm4uLi2tra0tLSVlZUlJSUAAAAFYrKmAAAACHRSTlP/////////AN6DvVkAAADmSURBVHjaYyxnIB4wMdBKMQvDu3Pv4TxlJQEY8+0+NJWCyoosDLfPIgTuhcMVn7mHbu7FYhKdwcCij/CBAEKG2QBVJe8RBhYGBgYX7OagCZ+kZdANRcUsUPrdB4QYoyJ+xf9nI4mxFuF3xn9ksX8EnMFocEEQKvL/AyE3M5qZwYVOXSbkQcHR6IaGxnukLExI8Z9ZiHyXIkC8M/5+IOBmFLMECDhDNBQpcRJSLCQ0mrvxKCaYrf7fffAeXWoPqogcQvFaJGFmSNSfRdV7j4WsEokx5AOaP0xE0JUKwRUro0sJC1MYdACjWyvxURaR+QAAAABJRU5ErkJggg==" width="53" height="26" alt="哪里" loading="lazy"></td><td class="m">哪里</td><td class="en">where</td></tr><tr id="w106" data-s="是否 whether" data-st="已确认"><td class="no">106</td><td class="g"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFgAAABZBAMAAABI5/6iAAAAGFBMVEX////o6Oi5ubm0tLSvr69vb28eHh4AAABxrfCPAAAACHRSTlP/////////AN6DvVkAAADWSURBVHjaYyxnIB4wMdBKMQvD2wcM97DLCTKoKKApvnMAt1GPEylxBgOLAw659wwq6Io//Dce+KAbVTyqeFQxDUok9OyPSjMwCMIYjAJoiv+uRlKGVpiJBKEpfvsepxvef0J3MyMpbhYJxany9mV0xYxKuBWPpo1RxaOKh1zxdQ+twGJgFIAyhATQFf9djdMotUASnPEB3RlKD3ErNkRXrCKCW7EgumJGwdHoHlU8qngEtL7+7cPVoGKSYURX/OYsTmPvsFDkDBFjBkHc3kNTzORCtdAAAHVFIyjd9BpCAAAAAElFTkSuQmCC" width="53" height="53" alt="是否" loading="lazy"></td><td class="m">是否</td><td class="en">whether</td></tr><tr id="w107" data-s="哪个 which" data-st="已确认"><td class="no">107</td><td class="g"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFgAAABMBAMAAAAb/G2KAAAAGFBMVEX////h4eHY2Ni0tLSRkZFra2soKCgAAABzXLYhAAAACHRSTlP/////////AN6DvVkAAADiSURBVHja7ZZNCsIwEIVfQnDd0h6g1B5A8QIWCh7JU3mDLly49QZFRLeWFN36t3IRfC0JCHYx2U3yZXhMMnlRa/gPHcDCoD3ylWnkxu1pbtBsOXxbunGzm2t0nhq6FwygM7qYMc1QFYVjCrPpH5ROYIFHDhsnshhsGgduN5xNSwLfeWZ7LolmHaI5qb7a1wKoKawXLN+zHsWhKLmiAv/5KdjTi5lHDH7UNM1qFiCjYzLyq/U3+iKFv9GrWI5bYDH6PqOncE+fc/hyCNCshpwwUm7mlH/okQBAMfEx+s+OJKx0b750JHXW0sJiAAAAAElFTkSuQmCC" width="53" height="46" alt="哪个" loading="lazy"></td><td class="m">哪个</td><td class="en">which</td></tr><tr id="w108" data-s="当…时 while" data-st="已确认"><td class="no">108</td><td class="g"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFgAAABZBAMAAABI5/6iAAAAGFBMVEX////Jycm5ubm0tLStra04ODgFBQUAAAARe7mnAAAACHRSTlP/////////AN6DvVkAAAG8SURBVHja7ddBboJAFAbgf54cgEk8gIFumzTcwNaT9BK9XKM9gaF7IB7AdOYALXQBKjPzI9hoV7IxhD+Pj+cbwqg3TD/kgiyi9qex52PaxgAilNbAOFcOZ7qfhlZZhP3HUDnjIbILzfOV8W7J76IVIqQ3at09fA9fcw36x3FN6vFwaSsYQMVIVDYSrt+7wl+oomzEXNnp5roE1Et3okbCRT57zD9fJ7Wu3iBLsd9NChdWJUncrKeE6w3mC1my0kIKz56BhydSWph4AQhTCxMDAFMLEwMAUwsVA1QtVAxQtXAxVwsXc7UMiKlaBsRULe4cn8SduhoK12VP3Km3u4FwkffFrfpnPRA2jrhTm2u8ZLQrbJ9CD4Q9YfgUgjN99frumv1pKLy+i9fXfmlnUsJuuNPgTkoQdtS+OOhzX+2Lg3BPHYjDf/CkDsRh+KgOxWQ2DupQTMKdmojZ1LVqImZhSbHfMTF98yexrb6J2K9sjDGQJbYlEbuVS1uhsYCObU7EbvjwVWoAJh5cg0zsVp6vTuHFWDi9ZHXfv5Hu4X/8Fm2UOZ9ScRf294NsNzi6Hwxu9qf94PhuELfdD/4CxwC/m/ddHNUAAAAASUVORK5CYII=" width="53" height="53" alt="当…时" loading="lazy"></td><td class="m">当…时</td><td class="en">while</td></tr><tr id="w109" data-s="谁 who" data-st="已确认"><td class="no">109</td><td class="g"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFgAAAArBAMAAAAODVJoAAAAGFBMVEX////X19e6urq2traysrJlZWUhISEAAABTBj5vAAAACHRSTlP/////////AN6DvVkAAAH6SURBVHjatZRPbptAGMV//FlXthMvK+EZZ11EVXVbVz1BlX2lXqGLHiZH6BUaO/vK9kheBlMO4DRkHyCLGWCIASeLsoLh+fH83vc+5ycvv1z+F9hn//e+fjqLRtXt/iECoNieBdWBz2Hd/DQRNTjeTQKA8vfHAKCId1G/jDxpPSYKfPDf1SdOTYxUm0YTFHsifOBLF7EI1fKrTeyJfjdcSZLaxDIYsE6ElupEeYshn13JJrUUjwZDEWG+sRUPghvVxTUyOBG3CPOlDijzFjpu8yEoM+O0M6uo1SF9C8UKbbkBF7/seflhef0N4swTvVNXWqoPKW+2WnHN7IRqXEGzVow3PKbughb4w4WZizK73VmGqDu2yFELzGRSASa3tiGfbsjciDb46IofEhhTArP4DyCcqBe8V82tNtePXtnBnkue676s4DzUJvSD5zqsK96v70xl8XXUVa1mz/9m5olcLb/X4Mcmau8yaGGLFZEo1CENOuLOO4gRYbl8wUYqVsjATIiWcTG1XrdVJHqORWhU+1bQR8S6ebhS/UtPNcU0r2njAFjvCruN7iDxor1DXE4prnZINgSuFRvq1QC4UWyo92k1SOU6g3tg3KHYtDEJKvC19cLTE2+vZ1ypNp/7NVuKNXXT7ktrATgA82k7enc+rcHyqCkdB6/q4BMyT7KohnxgPQAAAABJRU5ErkJggg==" width="53" height="26" alt="谁" loading="lazy"></td><td class="m">谁</td><td class="en">who</td></tr><tr id="w110" data-s="为什么 why" data-st="已确认"><td class="no">110</td><td class="g"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFgAAAArBAMAAAAODVJoAAAAGFBMVEX///+8vLy0tLScnJxvb29cXFwuLi4AAAARRBlBAAAACHRSTlP/////////AN6DvVkAAAFaSURBVHjazZRLUsJAFEVPOr2AQHDe6gaghHkruAAHrMSBi8IdKFWZA5q5YlFsgCwgHwfka75YWtqzTp06ffv1yzMe6L4EvwVL3l8P6c6eWs3w9iPbHS6HzTG8U2IgVLozVBvM/O9Ld2Kda1a4K3lVLbxySt772hi78llpjK1H5AGGBWIEqHKMBA4fc1/NETA5A+DNBXlXhKO8IgIQFwD+gquNv9eFagi16yVovlmWmLPAXRdh49YzrJhd7VPWd5kxdQNHF+rc7ydAf5UXyyFSO7G68QV9lykwJnDa4SVyCJiadSscizO1aBdnatFBnKolkP2xxnmVGMxjQSSEi+z556pKDGMncPSXGKFXKU5SSwpjxcqLr3MTZUDgaMl4QNUo2MBT8cIbLbHtzs1fWzpFbfOXV9z83eBj8//niRQ9e3AAeh3g8CWZ/U2nfSeGuMm9mN0CG5PJT1fjE0ofZR+BbFShAAAAAElFTkSuQmCC" width="53" height="26" alt="为什么" loading="lazy"></td><td class="m">为什么</td><td class="en">why</td></tr><tr id="w111" data-s="含有/带有 with" data-st="已确认"><td class="no">111</td><td class="g"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFgAAABZBAMAAABI5/6iAAAAGFBMVEX////MzMy5ubmvr6+srKxISEgcHBwAAAAIwIAkAAAACHRSTlP/////////AN6DvVkAAAGuSURBVHjatdfbbcJAEIXhwyTvASUFbGRXQAeQ9JTmEuiACmxlCwjCFZg84MvePHNQFJ7A+rV88mWsXX2A/wj+K34sHm38BQBwAbAZjm1kX4z7r27+cRm/POyLjLbjGf0Jz276+2l1KcaNl3dHno3+iMqxp67tVlv2PPcnvDg2brzs2Su4LC7Ey+I8VsR5rIizWBNncaOI07g/KuI0bjpFnMS6OIl1cRwb4jg2xFFsiaPYEoexKQ5jUxzEtjiIbfEcE+I5JsRTzIinmBGPMSUeY0o8xJx4iFtKfIvVWZHG6qxIYlYMCC8GhBcDwosBwTcrvvvd/YrW03Ht+gMdyxY/njZX6+uJjmXHqgXg1QLwagF4tQC8+nYFSfUtJtXDvVGtrwc6lh2z9HjX1Y5Yeowp9XQ/M+opZtTzk0Ko55hQB8+grQ5iWx0+3aY6jE11NDcsdRRb6ngiGeo4NtTJrNPVSayr0ymqqtNYVWfzWZshWazNkHzyKzMkjxV14Z2yrC7Ey+rS3qp2/vMp2IJttP2gbP35jGxHuLAfrNZ3bEvlzSPYkA6ry8Ietq7//jr+BbjFrRCgN0kRAAAAAElFTkSuQmCC" width="53" height="53" alt="含有/带有" loading="lazy"></td><td class="m">含有/带有</td><td class="en">with</td></tr><tr id="w112" data-s="不含/没有 without" data-st="已确认"><td class="no">112</td><td class="g"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFgAAABZBAMAAABI5/6iAAAAGFBMVEX////Kysq4uLi0tLSurq5ZWVkNDQ0AAADGQoA2AAAACHRSTlP/////////AN6DvVkAAAIBSURBVHjarZe9SsNgFIbfHB2cJEI3QYLpBUhml6pX4k14Wc6CVgfnzg6t5AIKyRhBEockzfeX870Fs7RNH74+nJy/Jk/gLzmCxen8Vx3q/k2SqvCu/gYAVAAuhnvXSRGE29d6+lANr9+nhYQP5p3bDRY3/u0kCG9Luc/I0LXvyDM2zrs6KdiH0m6wyFh4W8od+7jnjQPwvLEPK8Y+rBh7sGbswVvF2IXbd8XYhbe1YuzAurED68Z2PnvG3ViESD14Mh5r0KxCuwYN4/2H+QNVoAZjxqaGabx48MnfTwM2Y5wHjn3pptDFYmzFOW48wZGssOFIVlgwY3yAGeMRpoxHmDIeYM54gHeUcQ+rvcKF1V7hwKwxILwxILwxILwxIKhY4yNnt+ACu5KGl1m7pmEpsC9p5zztNjQsK9ZaAN5aAN5aAN5aAN66f4KkdQ+T1kNu5Gm3pmFZMUePWbfMiKNHmLI+5DNjfYB9666r+qv2B9AyK9ePyi56ZS6BUpT7MjAHp13UrMG4tTFhZfU8Hh2ag84uOlnn8VYQjbXVN2LWFhzLELsjRTLEhiPWTq/TrR1Yt3a7qGrtwqq115+1HuLBWg/xO7/SQ3xYsQ7MlHnrk1s/b8+/6su030Wbpmma5qc5m/0jtszKt/PILmpV4z6yi5rWR/yHlYc6WoPG0f8wjv8AU1nZ4XeT4vAAAAAASUVORK5CYII=" width="53" height="53" alt="不含/没有" loading="lazy"></td><td class="m">不含/没有</td><td class="en">without</td></tr><tr id="w113" data-s="词 word" data-st="已确认"><td class="no">113</td><td class="g"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFgAAAA3BAMAAAB6GZCIAAAAGFBMVEX////Q0NC5ubm2tra0tLSDg4MUFBQAAACduVbOAAAACHRSTlP/////////AN6DvVkAAAFBSURBVHja7dXBTcMwGIbhz398J5XJAogzSuQJqrJARmAKpkJZIGICrEScUQegRPUARObSqrZjbCMoF+jJjV49ciLnD7tH/o9wrpg7/97GSFqs3VjF429sQxan9epJg232luzFl7en9WvPLvTzXdbTMB2qFjvtxtMQjCddtFVtBjd+eQzCD5Alk1A6Yxs7XTSAqOcuHZsOsgSYdHZNMRgQtelS8QH2aYrCHk1R2KMpDrs0xWGXpgTs0JSAHZpSsE1TCrZpSsIWTUnYoilwjhv/2pH2Y6MWMMAkJh2Ip3EJA6Keh2UchIHDK0M+zJrQaRHlPPixUajKUMxaKO3NjWlkN33whK9KPfizDqb/dHipn5p1yykamXW/+pn4j/9UzAEobI/vA4B9YA1cAdRw4L3PQLcAb764jWuefXscQpznaXwAvnp7uvnRNVEAAAAASUVORK5CYII=" width="53" height="33" alt="词" loading="lazy"></td><td class="m">词</td><td class="en">word</td></tr><tr id="w114" data-s="词行 wordline" data-st="已确认"><td class="no">114</td><td class="g"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEgAAABZBAMAAABvSX9KAAAAGFBMVEX////w8PDNzc2zs7OIiIhUVFQaGhoAAAB0imVkAAAACHRSTlP/////////AN6DvVkAAAGSSURBVHja7ZZNboJAFMd/jMMePw5ADN1j6gFq7QEaE8/SW/UE2rBtgtED0IYDlErSLUgXFTojH9KEVZXVhPzze//3Zt6bMZ44/wm6EsnfZbaJfxZ7+qpkOFFF62qOOflrOGMe58sN9NwiHBJi6yia5r9fkUk6cpXsPkpWUo/5HWu1BFEQ6prMx3SnJLumOn16LOipKEF8KgowbVBRZVLqsQANVRJlPqYNGkpUOkJHiWpHOkpUOwLoPeYoUeMI4CZHiRpHACJHiTpHAM4RJeocqa50ka+BCpRoABW1Ek2gvFaiCZSjpAaSUQRkMXDsmC+SnauIDh7JqqINXlwlXNamW8R9iN6WsAccraWmDmBYugT6mnHjBFNgu5sq/1skgShqUvSFLYFVM+fGbhEuRDLQN5XSMXCROMszpAESY3zxG3x4byF6e45bkNK4I09xhyezmM/V0IGl3uZ+WH0yZ+oQ21YH284UT0arIbasy001Pr6Onqvoku+WIChf4KX3+KaZY04EVptwo9szkiGS4UM32X0DOH11KR8QhJgAAAAASUVORK5CYII=" width="43" height="53" alt="词行" loading="lazy"></td><td class="m">词行</td><td class="en">wordline</td></tr><tr id="w115" data-s="词类 wordtype" data-st="已确认"><td class="no">115</td><td class="g"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFgAAAAiBAMAAAApAgOgAAAAGFBMVEX////x8fHj4+O2traMjIxdXV03NzcAAACj9FmIAAAACHRSTlP/////////AN6DvVkAAAGcSURBVHjazZRBTtwwFIY/O6G7Ss6oeyLPHGCgc4AAC07AWbhLr9AWzboCwZo2bfbTVin7KKN2CTgs7MR2mEGgdtG3cp5+ffliP0ec8vySL8iS9osW2qGbQeYzrVBx2Hyq4zee5P2yu351EGuYOBs+N1W5jsNi7KcGcMn9t17j+80hIE8Aug8gjxTAxIOlKfeUJf/4CiC01lrfkRbmUmuttfLgWe7Q0daZJUcz7iL9ppIHh1jrKLwinU8KzoJWVzJTb+YWLUdgxILbOgYjphYtR2BICj6G4KmCqbWWIzCwCKybSu4DwlrLMRgSb92VzHIAay0fgcFbN5W0J22tffizA0NScBEag7MewuaqB8OCpgYw1hhn7cMr0t3W1e+iOwPonLG1DkZ0yet3bohbMm7rHJK3i8FSTHd8OBr/Fuqc6AaQ/Xl6RM155RtfLgayHdGgJkC35Q4K/a9v938SToGfwe+FfncnCsCUYS+F+/ebKMdzO12+ku0a640auopO1R23zAGZ/1K+pxGn3XojOXMz4kuoFJFt//zsL7buAVYlkudvh/NRAAAAAElFTkSuQmCC" width="53" height="20" alt="词类" loading="lazy"></td><td class="m">词类</td><td class="en">wordtype</td></tr><tr id="w116" data-s="占位符 x x" data-st="已确认"><td class="no">116</td><td class="g"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFgAAAA8BAMAAAAQ3mBLAAAAGFBMVEX////y8vLb29u0tLSMjIxgYGA3NzcAAADM/gFVAAAACHRSTlP/////////AN6DvVkAAADSSURBVHja7ZY/CsIwFId/qXF/9QS2g57Ag+gVPETv4hUELyDoATooOApm0dW00FGJk4XmT9tQcDFvy8dH+JG8F8Iy9K8Iw2RVWIEqbHJ+0MERAK47cHNjcdfAqQIA8RycOchB9pc5VEk6lNIl55e1xl4bQ/rGcG0zPLNZo1Vzva9aZJY2ZzD0RpBdRb+YQaNBp2MXsPTzYu4ClhgRuUC47j97+YFblzShWn5vu+TZ0iOGqGOkZyBuMSWQAEDyAMuMn5nldScAqiQOFvc7CkZ+R/cBl4QsJMHVfKEAAAAASUVORK5CYII=" width="53" height="36" alt="占位符 x" loading="lazy"></td><td class="m">占位符 x</td><td class="en">x</td></tr><tr id="w117" data-s="占位符 x5 x5" data-st="已确认"><td class="no">117</td><td class="g"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFgAAAAmBAMAAACyk0G2AAAAGFBMVEX////b29u4uLiEhIRbW1tISEgdHR0AAAAYhhWzAAAACHRSTlP/////////AN6DvVkAAAEUSURBVHja7ZVNTsMwEEafkxwgoT0AiWAfCS6AGjgAEmfhUIgDoEbiBBQkVqh/6RaVyhtWqDYLOy6hmKYgWCBmkRmPnuRvZjyKOKe9BXwRHksb6IHL6QGgbtdgVV7baNm/q5PzsoJRaQ7RCtby2UYL6jtYaAlTLeNvaf6HI+b3R24sFwAkygvfrODlZJMMqbeQ8cZEagc/bQFHhfEvbWAS4x5NuZeAYjhE0QfC08iv8MmUO6k/wbZ99lonA1SVgZqlQNiEm00MzoCHaj/nanb8m48/eec/KTDs1YfwIN/YjUN3XfGX1so+laZlPthuXmMLTvL2MrT0aI4/SrvkjoghFbGVUXTXWeFUdItd2LNDEj/2T3kFQjFHYfxJASwAAAAASUVORK5CYII=" width="53" height="23" alt="占位符 x5" loading="lazy"></td><td class="m">占位符 x5</td><td class="en">x5</td></tr><tr id="w118" data-s="占位符 x6 x6" data-st="已确认"><td class="no">118</td><td class="g"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFgAAAAmBAMAAACyk0G2AAAAGFBMVEX////t7e3Ozs6wsLB/f39PT08hISEAAAAyxTQ2AAAACHRSTlP/////////AN6DvVkAAAEZSURBVHja3ZVNboMwEEafDV1WgqbqOm0vQAQnSOkNcpceKr1BUU6Ak0hZk6Buq0RIbAN0wY8CKQShtovMxp9Gz/Y39lgWb/QPyUA4iAqRLQuxD8t0ENXh1F+V6mOdC39ZpJP3sLFyWMKHcodoB1m4gozdRc9RXQ4u8Cphnf3npLoWDwAzbYX9TQUn6ldtnM6cNBqpC9bsfDz2gTHz4SsvdwGZByRzE249OdXbHR4UoIB0CwRo0+EF1uPOJogtUJoF6tmQXbB0s0C4JEq6HFU8+7dGMuon2FWgfLmv3I4vnoZTTbOv6VnB9jz91AYn8/P9Xq3+NtLGLRVSP000Qxg3IMYPIHgEdJwfGk8ULpwYpDMCbTYCxJ/9Kd9v609D0ZRlTQAAAABJRU5ErkJggg==" width="53" height="23" alt="占位符 x6" loading="lazy"></td><td class="m">占位符 x6</td><td class="en">x6</td></tr><tr id="w119" data-s="占位符 x7 x7" data-st="已确认"><td class="no">119</td><td class="g"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFgAAAAmBAMAAACyk0G2AAAAGFBMVEX////Hx8eXl5dubm5cXFxISEggICAAAAAAXfI9AAAACHRSTlP/////////AN6DvVkAAADtSURBVHjaYyxnIB4wkaCWgQWJfUdEAML4v9+JgYHh/140pQ5Iiv/tZUuEsP6cZnJgYPhzFs0RKIo/sEJZ7xk+MDAwvEdzxH98bhbE8B4LbsWsoRAL17IGEFbMoATxAIxBYtANEsUsDK+PBMI4f1fDQhSX4n2PENFyj5AzPvwnKyExMArA45uwYhZInDH8nk+EYlhyeDW4I4UJNXkPAmcwwjOSAOEYZDYShQkqOxCMFFe4dSFDJ1KISc/3cBUZWBT/X40hymjmQLwz/n/A4Was0YUkyCQgiHBG8AEsRiC5gslZBKGYxYVAGKiQF3QAs7MtYheBr8YAAAAASUVORK5CYII=" width="53" height="23" alt="占位符 x7" loading="lazy"></td><td class="m">占位符 x7</td><td class="en">x7</td></tr><tr id="w120" data-s="占位符 y y" data-st="已确认"><td class="no">120</td><td class="g"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFgAAAAyBAMAAAAq1AE7AAAAGFBMVEX////r6+vT09O0tLSKiopaWlowMDAAAADxfjOaAAAACHRSTlP/////////AN6DvVkAAADmSURBVHja7ZXPDcIgFMa/lg4AGzQ1DqATmLiCI7hDh1IX8OzNmDiA1erRxBTvIh6q5RXtv/RgNOXw4MGPly/wBZwQ9ZuLFnBCEx2bCC1t+L7ckiyayyxivbBhHR9IppTMIpKkneYO/jXYw+U0oBNqY8a3N3i3ysFRVCZD6gYyrBZQd8cVsDcy43MVDEHgzhv/DovcKi/zBpswkvXHpTB6ucLD7lK+83wBe/uzNLce2LCaFZZiU15fRvpdksrig91eohgHwBgHACHghPpg+ZJscX0A+ugDgL5yD05QJOJZwvHTjjc7uge18TrIPqDPeAAAAABJRU5ErkJggg==" width="53" height="30" alt="占位符 y" loading="lazy"></td><td class="m">占位符 y</td><td class="en">y</td></tr><tr id="w121" data-s="是 yes" data-st="已确认"><td class="no">121</td><td class="g"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFgAAABZBAMAAABI5/6iAAAAGFBMVEX///+9vb23t7e0tLSwsLB1dXUFBQUAAADeUY+LAAAACHRSTlP/////////AN6DvVkAAACaSURBVHja7dfNCcIwGIfx55V3gBTcoBu0C/TgTi7Xgwt0hG4gNAMI8eAHRqVNhR6Efy4h5BcI7+2xI+Vrt8Lity3FeVbFADhjhAGonjfTQ7ycW7DGOZ9ywscjgB68Wftn78qo4cTUbjI6YWFhYWFhYWFhYWHhv8YOkGxayKpwx8GGrAffazDrQS791x7Mz7/04P5QSA2n3mh0VwE8GzUqV3bPAAAAAElFTkSuQmCC" width="53" height="53" alt="是" loading="lazy"></td><td class="m">是</td><td class="en">yes</td></tr><tr id="w122" data-s="你 you" data-st="已确认"><td class="no">122</td><td class="g"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFgAAAAqBAMAAADFUYHNAAAAGFBMVEX////Pz8+4uLi2travr69TU1MiIiIAAAAvmBsWAAAACHRSTlP/////////AN6DvVkAAAHKSURBVHjatVVBUoMwFH2krJ2qdJ8hPQATL2B7FC/hYbyDXkCpe6eUA1AmB2gt7i24CAk/kHR0YRZl8nnz+iDvPaJH/H4x/Am8L7w3zLjdKjtgqHLlA5tx96qvbZWDAefaS92Pu35blwCDQOGjFigasm33kGBIMy91mp2fybYuZykYmPRSM4FPRYkFBwOSIHVNiVcAAyIRorbjdg8514cSVp1TxRp8UXUEoH2D4Oa4k4HDS101s5X1RiRw8FMfFIB2AzkfjJRmnZ+6yzVxSlzH5AXqq51WbC2aBKnf8a3YyvFzWPURO4i5a/6Q6vsODZP9LjYcsjwoTv38ZQ+Kf3wASCNpwEiyMn+gSSkHY+jfWNoMBlQ7KyZP7lCLROdlAySZpiPgkeqlttsT7rbHWz6pAt+7rpoZeU8E7FHdbiDTYcymVhgRkzEFTxzSbiC4Nd+ovsaqa+1jS+2AIyfRJnlD0Fk40SZ5Q2RcsJNG3RW0Q0aVSztEdwX9xxGYdIhRbDqkmZb5oNoq7scvUzBLodt7UGwioxCjUicHzlXNXcW9J2seU5f3q1gDIIo1dVmswx8golhTAzGWs2tnesINACwX3H2Y5QLRv30HfwDHudxsm4yB8AAAAABJRU5ErkJggg==" width="53" height="25" alt="你" loading="lazy"></td><td class="m">你</td><td class="en">you</td></tr><tr id="w123" data-s="占位符 z z" data-st="已确认"><td class="no">123</td><td class="g"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFgAAAAqBAMAAADFUYHNAAAAGFBMVEX////t7e28vLycnJxtbW1FRUUgICAAAADOroRmAAAACHRSTlP/////////AN6DvVkAAADfSURBVHjaYyxnIB4wMZCr+O+aDzDm/90X4CRE+M4+VMXv7j6AMf+duw8n3959wMDAcPccquL3mByE0If/FLiZGoo/0MzkwaaYheHtI0OkCD/L8J6BgYFRAIfiM5eRFO8h4IwP/0lwBioQhKW6D4QVuwpCXPv//RrCipkUoQz+4RKDQ16xIAM8tTHCIx5XDAq7KsANCWEmoJjJCMFWHo0U7EAAOehWY1WiaoAtnP/dw6r4swEWZwjgdQIi0gUYGVgYlD+hCsMqBlUGBgYmI1EGBgZhZQUGBgZlVgZGmtWDAPQRNkt9NeHlAAAAAElFTkSuQmCC" width="53" height="25" alt="占位符 z" loading="lazy"></td><td class="m">占位符 z</td><td class="en">z</td></tr></tbody></table></section>
@@ -209,10 +1145,45 @@ h2.rhead button:hover { color: var(--gold); border-color: var(--gold-dim); }
 </div>
 <div id="radView" class="hide">
   <div class="rgrid" id="rgrid"></div>
-  <section id="radSec"><h2 class="rhead"><img id="rimg" alt=""><span id="rname"></span><small id="ren"></small><button type="button" id="rup">↑ 字根表</button></h2>
+  <section id="radSec"><h2 class="rhead"><img id="rimg" alt=""><span id="rname"></span><small id="ren"></small><button type="button" id="rup">↑ 回到字根表</button></h2>
   <table><thead><tr><th>#</th><th>字形</th><th>释义</th><th>原名</th></tr></thead><tbody id="rbody"></tbody></table></section>
 </div>
+<div id="emptyState" class="empty-state hide">
+  <p>没有匹配当前条件的词条</p>
+  <button type="button" id="resetAllBtn">清空全部筛选</button>
+</div>
 </main>
+
+<div class="modal-backdrop" id="glyphModal" hidden role="dialog" aria-modal="true" aria-labelledby="modalMeaning">
+  <div class="modal-card">
+    <div class="modal-head">
+      <span id="modalId">#001</span>
+      <button type="button" class="modal-close" id="modalClose" aria-label="关闭窗口">×</button>
+    </div>
+    <div class="modal-stage"><img id="modalImg" alt=""></div>
+    <div class="modal-body">
+      <div class="modal-meaning" id="modalMeaning"></div>
+      <div class="modal-meta" id="modalMeta"></div>
+      <div class="modal-rads" id="modalRadsWrap" hidden>
+        <div class="modal-rads-title">关联字根（点击查看同字根词族）</div>
+        <div class="modal-rad-list" id="modalRadList"></div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="modal-btn" id="copyEntryLink">复制词条定位链接</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<button type="button" id="backTop" aria-label="回到顶部" title="回到顶部">↑</button>
+
+<footer>
+  <div class="wrap footer-inner">
+    <span>外星来信 · Message From Aliens 翻译表（共 1,418 词条）</span>
+    <a href="/">返回 gustaf2084.cc.cd 首页 ↗</a>
+  </div>
+</footer>
+
 <script>
 var RAD = [["大","big",298,[298,353,44,38,45,37,240,241,1392,1408,1278,1315,211,284,1387,1393,659,661,541,474,856,888,897,893,907,845,873,1332,1378,1204,1324,1338,222,243,219,214,1224,1287,841,686,831,909,946,1057,942,227,249,230,250,228,229,285,280,447,468,372,465,377,475,1119,1118,1386,1336,592,585,578,568,610,586,612,567,765,692,771,343,727,623,619,1358,583,257,248,584,1288,1225,1176,1175,1403]],["正","positive",271,[334,354,1145,1167,218,270,256,269,255,271,262,522,464,455,369,376]],["数量","amount",207,[207,1401,331,439,443,444,291,515,548,499,217,1258,238,266,497,352,293,479,449,437,423,402,453,399,421,462,557,215,290,482,386,422,412,427,460,313,397,213,309,325,367,514,495,556,554,1174,1176,1175,212,1082,208,116,120,123,265,761,1017,489,239,236,264,268,448,426,368,407,463,457,211,284,1391,533,551,542,537,504,524,529,527,507,511,516,415,379,438,88,210,1284,395,216,283,433,390,222,235,287,305,242,263,259,276,218,285,280,374,563,1392,1408,380,1018,278,232,231,277,244,1329,273,96,18]],["是","yes",121,[486,450,918,887,1177,16,17,1391,962,1054,964,990,1363,321,296,1244,735,62,1185,1187,1233,1165,1170,1333,1322,359,307,319,308,24,54,209,998,867,1101,1139,876,868,667,634,530,333,318,216,283,473,1117,1184,1405,1191,1218,1382,1375,278,232,231,277,244,400,371,1183,1157,804,812,788,825,792,1325,1262,1203,809,1264,808,986,1280,1364,1411,889,829,846,1366,1399,1373,1365,416,431,1095,1389,1352,40,97,96,18,1104,1112,1105,1113,608,1388,1397,1140,1102,1109,1107,917,838,877,847,50,6,1115,664,630,292,303,1376,1404,721,648,1269,1312,657,358,297,1379,1344,121,53,1002,996,1351,1327,1229,1245,1398,1074,55,1110,1138,1099,837,1126,644,1098,1100,760,1005,1235,1392,1408,1402,1310,1275,819,828,1164,1347,337,304,335,1221,937,1205,905,1350,882,668,1403,63,112,526,1146,242,263,451,1217,1293,791,650,938,615,355,1348,967,642,1016,665,467,566,1339,658,9,12,1128,1131,1111,555,1120,681,660,1186,338,789,1252,779,772,588,751,1121,1135]],["组","group",29,[352,29,503,504,524,1372,1374,24,84,54,267,1357,952,1332,1378,95,1059,61,1043,478,384,237,1097,85,778,770,987,795,806,813,209,1072,927,815,1038,618,1136,115,349,771,948,949]],["加入","join",1247,[935,1247,1291,1206,1219,817,858,851,260,220,259,276,261,221,419,1390,776,550,333,318,1396,1359,395,216,283,320,243,219,1192,1273,889,272]],["循环","loop",251,[870,251,252,253,254,587,1009,590,560,616,268,646,508,302,345,813,1261,734,347,597,1272,842,879,881,348,683,602,1227,538,711,1151,761,1329,275,653,273,480,1155,274,1166,40,97,96,18]],["改变","change",1197,[368,215,290,39,697,1197,1308,1274,1297,390,389,418,1051,941,1036,1050,396,370,1259,1255,1189,398,420,1069,236,916,528,529,527,413,393,487,36,64,1062,1018,713,1042,1004,1006,997,1011,1184,1405,1382,1375,222,279,1188,260,220,259,276,218,270,256,261,221,227,226,249,230,250,228,229,285,280,269,255,1090,910,1384,1089,902,911,878,1376,1404,1269,1312,1317,385,953,1191,1218,243,219,931,468,835,272]],["相同","same",78,[1209,1246,1202,1201,339,1181,839,906,61,79,1342,78,1335,1400,1385,1334,1410,450,258,225,289,224,288,1366,1399,1373,1365,234]],["等于","eq",223,[1406,108,953,258,225,289,257,248,224,288,884,223,9,12,234]],["地方","place",341,[601,293,1235,343,505,826,1179,623,1210,715,756,971,1133,855,311,1253,1237,944,988,1059,1043,937,816,1003,338,329,926,976,1004,305,1217,978,791,961,936,985,650,938,401,951,924,341,344,643,355,1348,347,1295,1223,967,933,1078,949,931,993,1049,1055,814,983,539,577,798,803,1037,954,947,642,992,1038,1016,540,1075,1034,1071,671,662,1125,1148,1103,1079,1123,1073,680,658,968,1320,1121,1135,349,448,426,1231,1328,1323,1250,821,848,576,1281,1262,1203,809,1264,808,986,1280,1214,946,1057,942,641,622,625,675,611,598,1147,1153,105,980,819,828,304,335,889,615,665,1230,1379,1344]],["道路","road",1030,[313,93,1030,520,414,768,430,656,679,1016,292,303,657]],["天空","sky",594,[411,496,544,1015,564,576,638,668,394,1067,1300,594,611,599,591,580,588,596,575,609,597,595,607,635,600,670,584,618,566,656,598,481,1129,655,565,485,720,880,1248,624,924]],["时刻（时间）","time",605,[397,1154,1156,279,1047,1020,864,704,690,582,1077,605,606,572,573,570,581,11,2,589,574,1369,1362,98,81,1371,1158,706,743,403,1085,1341,10,83,1161,697,739,108,936,985,869,901,58,50,6,590,592,585,578,568,610,586,612,567,562,563,104,1398,1074,1173,583,1089,85,1115,1045]],["光","light",428,[471,469,470,429,433,583,432,320,478,434,459,430,466,1086,467,428,502,885,473,1117,371,484,1104,1112,1105,1113,608,1140,1102,1110,1138,905,1350,882,566]],["方向","direction",312,[407,1207,1001,975,1010,1231,309,325,367,74,51,312,301,322,295,330,346,327,351,310,364,315,323,1328,1323,1395,1356,1031,1337,1000,531,533,551,558,532,525,674,624,1270,1268,235,287,373,625,675,75,52,28,1363,365,336,361,321,296,339,334,354,1354,1331,366,316,1210,523,735,1149,294,732,716,470,1277,1234,1049,1055,814,983,1230,604,603,1321,1002,996,311]],["人（本族个体）","person",895,[1249,943,987,749,952,1267,1008,945,999,1040,960,966,965,1346,1029,1026,1021,1013,1023,895,894,1025,883,65,66,67,761,1017,695,1066,1254,1240,1292,896,562,563,980,446,1033,826,1001,975,962,1054,964,1032,1015,564,932,1060,1064,1041,1035,756,1027,934,1024,927,816,530,1208,1047,1020,864,725,858,851,1364,1411,841,686,831,909,704,690,43,122,101,79,91,908,1009,582,961,803,1037,954,947,992,1093,47,969,109,923,928,991,963,1048,1044,948,984,972,995,990,1213,1010,1169,892,1141,940,1187,1165,1019,937,876,868,979,1146,1051,797,861,1281,986,946,1057,942,936,985,650,938,967,933,1180,881,1099,644,866,957,213,853,794,1231,1199,889,949]],["性别","gender",723,[744,717,784,723,844,1062,856,888,897,893,839,906,907,845,873,855]],["外星人","alien",830,[830,552,631,446,445,473,1117]],["地球人（人类）","terran",913,[913,601]],["神","god",982,[982,1007,959,925,1019,1027,885,934,1024,1065,484,411,944,988,394,599,1129,880]],["手","hand",729,[729,463,457,1177,16,17,1307,3,1391,991,963,1048,1044,948,984,972,995,990,1213,1010,1169,892,1070,1212,1209,1246,1202,1201,1141,1211,1063,1257,1256,922,1031,1337,1000,541,1196,380,994,973,981,707,1173,1241,1299,1306,1243,1253,1270,1268,1284,455,1019,865,1309,217,1258,1204,950,870,1267,859,921,30,903,1265,1065,766,1302,854,914,930,1313,385,277,244,1206,1219,1224,1287,1259,1255,1285,824,800,790,823,807,789,369,376,811,1361,966,965,535,912,1251,1180,1094,1300,1114,860,743,1283,758,836,1182,28,730,866,565,929,1392,1408,1278,1315,1301,727,1207,1296,1198,1168,213,853,794,1179,1210,1282,1289,1221,944,212,1043,1205,816,1003,697,526,1271,1193,470,941,1036,1050,1082,370,1217,1183,1157,788,825,793,1280,1199,951,949,983,540,1034,1071,1240,600,1105,1113,1124,852,348,1002,996,1126,1310,937,882,1004,829,846,1269,1312]],["相反","anti",8,[1266,8,14,981,859,921,1249,1215,1056,745,469,1311,1228,543,542,537,940,939,1237,925,1239,919,890,834,1263,1195,956,1346,1029,1026,600,706,1316,833,1235,955,957,1045,1216,1200,1046,976,1264,808,1254,902,993]],["移动","move",1260,[479,449,402,453,1220,1250,720,865,1309,919,385,392,509,1314,1303,1192,1273,1260,1277,1234,1293,1261,1208,1276,1226,1252,861,1281,1152,1304,545,1083,1230,1248,480,1298,1182,1318,866,1288,1225,1238,368,407,534,433,1189,978,1305,924,377,475,561,1263]],["做","do",23,[399,421,427,460,1190,1294,1222,1341,1355,1370,23,77,1084,1377,950,1239,1134,99,1131,943,987,39,516,390,1021,1013,951,374,31,1135,962,1054,1000,991,963,275,1002,996]],["物品","item",805,[1064,805,1028,1022,381,739,1186,498,1195,526,1313,1160,1271,1200,827,964,530,1146,967]],["武器","weapon",1061,[1060,927,1061,1263,970,1012,1058,956,930,1178,835,1052,1216,1282,1383,1324,1338,1406,979,1193,1046,926,976,974,933]],["头","head",731,[1349,731,732,716,850,863,904,832,880,1343,840,905,1350,882,843,872,834,914,734,694,755,787,775,752,700,750,910,1384,842,1089,902,911,878,879,881,1163,955,957,1045,1286,538,998,867,733,736,876,868,989,835,1101,1139,790,993]],["脑","brain",698,[698,900,857,747,918,887,1387,1393,874,510,1402]],["嘴","mouth",746,[794,780,746,799,1188,781,815,793,1166,804,812,796,797,1290,820,817,818,802,792]],["眼","eye",714,[714,1279,899,1236,1035,819,828,848,552,1244,715]],["思考","think",915,[853,1289,1171,854,1087,852,915,871,869,901,920,849,46,1097,14,1081,1380,32,89,34,1003,1095,1091,896,891,1386,1336,884,1073,1334,1410,877,847,110,848,62,917,838,860,879]],["鼻","nose",748,[448,426,766,748,779,626,1214,725,753]],["鳃","gill",724,[724,518]],["科学","science",1092,[1092,1090,1093,1180,1094,234,1091,1096,214,1078,1088,1083,1069,1077,1068,1080,1087,521,1067,1066,497,1162,1178,1086,1081,1076,208,1075,377,475,912,1251,1082,1034,1071,273]],["这个","this",92,[1311,1256,707,91,92,58]],["和","and",7,[7,60]],["符号","symbol",86,[616,268,213,646,350,332,294,317,306,302,362,357,340,326,345,314,1076,1164,795,813,1340,1347,304,335,342,212,1205,979,1193,1046,974,1082,208,242,263,116,120,123,265,86,1127,47,237,1114,822,264,211,284,747,513,711,88,210,1151,1333,1322,311,328,1101,1139,429,432,235,287,305,1303,587,282,1329,275,653,273,1292,1125,1148,1103,1079,1123,324,114,1099,837,1121,1126,644,1098,1100,532,359,307,319,308,337,278,232,231,277,244,1155,274,1166,40,97,96,18,1147,1153,1110,1138,1128,1131,1111,555,1120,1135]],["表面","surface",360,[463,457,1302,728,360,708,751,738,546,740,773,553,1150,342,59,1304,1108,547,1124,1106,1136,558,525,850,1343,1305,1132,1119,1118,1122,1143,1144,483,1116,1109,1107,1142,319,308,1140,1102,1129,1130]],["词","word",113,[1228,1141,922,1080,1272,898,113,80,886,875,1368,1394,114,1137,20,76,115,1128,899,75,52,1134,1085,916,1163,1,99,57,55,225,289,236,1182,28,264]],["的","de",21,[405,1198,1168,21,1360,5,476,688,702,95,1072,30,1383,1396,1359,395,1305,1326,1199,908,1155,274,1108,1124,1106,1136,435,103,1,850,1343,381,755,775,1132,1119,1118,1122,1143,1144,483,1116,1109,1107,115,1142,1140,1102,1129,1130]],["性质后缀","ness",48,[48,406,853,1190,477,1194,1381,418,787,752,695,852,871,436,1177]],["属于/在…内","in",35,[874,1402,1310,1301,1275,1242,810,337,328,1243,1221,1403,1358,35,63,59,111,112,641,615,622,665,1409,1339,93,1186,498,338,329,1226,1252,861,779,626,696,772,580,588,751,738,753,978]],["到","to",94,[991,963,1048,1044,948,984,366,316,233,281,286,245,246,247,88,210,1194,1381,26,94,15,25,13,27,36,64,33,90,1081,1380,32,89,34,10,83,1241,1299,1306,1284,455,796,797,1290,43,122,101,912,1251,1278,1315,900,857,1294,1222,1084,1377,519,500,404,614,415,62,1028,1022,392,509,1295,1223,949,382,461,1034,1071,708,98,81,722,764,684,777,1368,1394,427,460,1056,745,1070,1212,1202,1201,270,256,261,221,230,250,701,911,878,837,941,1036,997,1011,823]],["是否","whether",106,[1172,106,102,109,104,31,239,107,110,105,836,833,898,103,992,1071]],["物体","object",1367,[437,423,1215,1056,745,1213,1070,1212,1211,1063,1257,1372,1367,73,42,4,282,535,1088,891,57,631,794,1179,506,507,511,1279,33,90,350,1076,389,1191,1218,278,232,231,799,815,793,82,72,1023,1326,1145,1167,750,344,272,1400,540,1039,1254,1240,595,917,838,1369,1362,685,102,1379,1344,1229,1245,349,773,1244,981,1333,1322,509,1325,809,1292,1168]],["游戏","game",1159,[1169,892,1159,1161,1174,1176,1175,1173,1151,1150,1160,1265,1162,324,559,1185,1187,1233,1165,1181,1172,1133,1289,1349,1171,1154,1156,1031,1149,1170]],["船","boat",501,[501,1033,496,544,549,536,1220,546,505,826]],["鱼","fish",719,[462,557,955,957,972,995,1045,711,703,940,939,994,973,733,736,1271,1200,827,713,1068,689,742,719,710,749,810,699,757,688,702,971,1170,1183,1157,1276,993,767,1115,1351,1327,720,756,768,735,707,800,721]],["鸟","bird",693,[693,786,1238,763,958,754]],["鳍","fin",718,[536,718,786,560,1238]],["野兽","beast",691,[691,737,753]],["蛇","snake",774,[774,1227,929,958,928,712,760,1005,783,451,467,681,660,789]],["分支","branch",300,[300,620,621,632,727,699,1122,1301,1242,1236,863,670,1310,1275]],["鳞片","scale",762,[1374,762,374,458,687,459,700,447,419,468,372,373,452,398,420,465,416,431,522,464,490,472,382,456,535,461,455,540]],["壳","shell",769,[989,1018,1006,997,1011,384,1053,1329,275,769,653,1039,696,772,273,701,1147,1153,783,770,667,634,953,400,792,931,1038,1155,274,1389,1352,1166,40,97,96,18,771,668]],["尖刺","spike",356,[617,649,1357,1146,1285,356,654,1345,767,209,781,1152,1388,1397,671]],["水草","weed",785,[391,757,1116,785,777,778,969,726,758,759,832,741,765,692,822,687,776,740,559,968,742,807]],["树","tree",782,[461,722,764,685,633,628,782,1316,741,701,823]],["空气","air",613,[613,406,676,379,472,547,1130,486,408,409,410,454,391,471,405,872,616,450,411,666]],["泥土（土壤）","earth",571,[571,477,1052,1216,1282,438,651,505,1296,617,649,659,661,1014,935,531,533,551,558,532,676,476,677,645,525,666,806,1314,643,472,456,1130,663,726,623,646,619,1250,523,872,641,829,846,584,980,615,671]],["火","fire",627,[651,412,1032,619,677,645,627,404,614,415,1196,1232,666,380,414,1096,375,818,382,456,1143,652,1319,904,798,821]],["热","hot",1353,[482,386,422,932,1354,1331,1353,1330,1407,413,393,487,378,485,629,673,903,890,802,379,438,474,674,624,577,1075,380]],["水","water",678,[454,549,768,640,417,451,824,800,790,823,807,789,369,376,811,1361,820,1144,678,436,663,348,683,679,682,604,603,602,681,660,445,378,629,843,396,788,825,545,694,671,662,618,481,1390,652,664,630,655,680,292,303,1409,435,721,648,480,1298,657,1231,645,485,474,775,752,642,622,625,675,598,1376,1404,1339,1269,1312,658,624,665,1230]],["冰","ice",636,[636,639,637,579,483,1120,754,801,673,840,638,640,651,674,667,634,668]],["金属","metal",647,[1041,1042,647,375,417,466,394,400,371,484,384,370,451,808]],["波","wave",488,[488,669,672,569,684,489,1283,1111,763,1232,359,307,319,308,434,358,297,403]],["电","elec",517,[517,512,514,495,543,542,502,550,537,519,508,513,556,554,503,504,524,528,529,527,506,507,511,516,520,712,553,510,523,821,710,500,1286,538,801,534,518,521,555,539,541]],["X 物（含未知粒子的物体）","xx",491,[491,730,492,493,494,1142,490,1321,1317,561,923,1320,1319,1318]],["改变词","changeword",19,[19]],["连接词","linkword",41,[41]],["0","0",124,[124,452,1340,422,1361]],["1","1",155,[408,1307,1296,365,1014,806,84,267,155,161,183,189,149,143,137,82,272,226,1132,860,85,1401,439,548,1207,1198,1168,1360,74,51,1355,233,245,317,314,1072,1274,65,1199,829,846,728,107,1137,449,423,453,421,557,386,495,554,811,116,1123,426,457,551,558,537,524,527,511,231]],["2","2",156,[409,3,156,168,150,184,190,144,138,72,443,5,1370,281,246,1297,1051,941,1036,1050,370,1325,66,238,1385,20,76,576,1309,859,381,1018,1004,1006,997,1011,1382,1375,258,120,228,892,1284,953,931,285]],["3","3",157,[410,157,175,151,185,191,145,139,444,286,247,362,67,266,123,229,280]],["4","4",158,[336,1149,158,180,152,186,192,146,140,357,795,1155]],["5","5",159,[159,181,153,187,193,147,141,340]],["6","6",160,[361,160,182,154,188,194,148,142,326]]];
 var RADIMG = {};
@@ -220,6 +1191,8 @@ var RADIMG = {};
 <script>
 (function () {
   var q = document.getElementById("q");
+  var searchBox = document.getElementById("searchBox");
+  var clearQ = document.getElementById("clearQ");
   var hideUnk = document.getElementById("hideUnk");
   var hideKnown = document.getElementById("hideKnown");
   var count = document.getElementById("count");
@@ -227,6 +1200,8 @@ var RADIMG = {};
   var chips = Array.prototype.slice.call(chipBox.querySelectorAll(".chip"));
   var sections = Array.prototype.slice.call(document.querySelectorAll("section[data-cat]"));
   var modeBtns = Array.prototype.slice.call(document.querySelectorAll(".modes button"));
+  var viewBtns = Array.prototype.slice.call(document.querySelectorAll(".view-switch button"));
+  var statBtns = Array.prototype.slice.call(document.querySelectorAll(".stat[data-st-filter]"));
   var themeView = document.getElementById("themeView");
   var radView = document.getElementById("radView");
   var grid = document.getElementById("rgrid");
@@ -235,17 +1210,70 @@ var RADIMG = {};
   var rimg = document.getElementById("rimg");
   var rname = document.getElementById("rname");
   var ren = document.getElementById("ren");
-  var cat = "", mode = "theme", rad = 0, cells = [], rows = {};
+  var emptyState = document.getElementById("emptyState");
+  var backTop = document.getElementById("backTop");
+  var modal = document.getElementById("glyphModal");
+  var modalId = document.getElementById("modalId");
+  var modalImg = document.getElementById("modalImg");
+  var modalMeaning = document.getElementById("modalMeaning");
+  var modalMeta = document.getElementById("modalMeta");
+  var modalRadsWrap = document.getElementById("modalRadsWrap");
+  var modalRadList = document.getElementById("modalRadList");
+  var copyEntryLink = document.getElementById("copyEntryLink");
+  var alienDetails = document.querySelector("details.alien");
+  var alienToggleText = document.querySelector(".alien-sum-toggle");
+
+  var cat = "", mode = "theme", stFilter = "", rad = 0, cells = [], rows = {}, rowCat = {}, wordRads = {};
+  var activeEntryId = "";
+
   sections.forEach(function (sec) {
-    sec.querySelectorAll("tbody tr").forEach(function (tr) { rows[tr.id.slice(1)] = tr; });
+    var c = sec.dataset.cat || "";
+    sec.querySelectorAll("tbody tr").forEach(function (tr) {
+      var id = tr.id.slice(1);
+      rows[id] = tr;
+      rowCat[id] = c;
+      tr.dataset.wid = id;
+    });
+  });
+
+  // 构建 词条ID -> 包含字根索引 反向表
+  RAD.forEach(function (r, idx) {
+    r[3].forEach(function (id) {
+      var k = String(id);
+      if (!wordRads[k]) wordRads[k] = [];
+      wordRads[k].push(idx);
+    });
   });
 
   function load(k) { try { return localStorage.getItem("mfa." + k); } catch (e) { return null; } }
   function save(k, v) { try { localStorage.setItem("mfa." + k, v); } catch (e) {} }
 
+  if (alienDetails && alienToggleText) {
+    alienDetails.addEventListener("toggle", function () {
+      alienToggleText.textContent = alienDetails.open ? "收起档案 ▴" : "展开档案 ▾";
+    });
+  }
+
+  function setView(v) {
+    var isList = v === "list";
+    document.body.classList.toggle("view-list", isList);
+    document.body.classList.toggle("view-cards", !isList);
+    viewBtns.forEach(function (b) { b.classList.toggle("on", b.dataset.view === (isList ? "list" : "cards")); });
+    save("view", isList ? "list" : "cards");
+  }
+
+  function syncStatUI() {
+    statBtns.forEach(function (b) {
+      b.classList.toggle("is-active", b.dataset.stFilter === stFilter);
+    });
+  }
+
   function passes(tr, terms) {
-    return !(hideUnk.checked && tr.dataset.st === "待确认") && !(hideKnown.checked && tr.dataset.st === "已确认") &&
-      terms.every(function (t) { return tr.dataset.s.indexOf(t) >= 0; });
+    var st = tr.dataset.st || "";
+    if (stFilter && st !== stFilter) return false;
+    if (hideUnk.checked && st === "待确认") return false;
+    if (hideKnown.checked && st === "已确认") return false;
+    return terms.every(function (t) { return tr.dataset.s.indexOf(t) >= 0; });
   }
 
   function applyTheme(terms) {
@@ -262,9 +1290,9 @@ var RADIMG = {};
       shown += n;
     });
     count.textContent = "显示 " + shown + " 条";
+    emptyState.classList.toggle("hide", shown > 0);
   }
 
-  // 字根：每个字根下的词按游戏词典的顺序排列；一个词含几个字根就出现在几个字根下
   function applyRad(terms) {
     cells.forEach(function (c, i) {
       var n = 0;
@@ -277,6 +1305,7 @@ var RADIMG = {};
       if (!passes(rows[id], terms)) return;
       var tr = rows[id].cloneNode(true);
       tr.removeAttribute("id");
+      tr.dataset.wid = String(id);
       tr.classList.remove("hide");
       frag.appendChild(tr);
       shown++;
@@ -284,9 +1313,11 @@ var RADIMG = {};
     rbody.textContent = "";
     rbody.appendChild(frag);
     count.textContent = "显示 " + shown + " 条";
+    emptyState.classList.toggle("hide", shown > 0);
   }
 
   function apply() {
+    searchBox.classList.toggle("has-val", q.value.length > 0);
     var terms = q.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
     if (mode === "rad") applyRad(terms); else applyTheme(terms);
   }
@@ -343,10 +1374,102 @@ var RADIMG = {};
   }
 
   function reset() {
-    q.value = ""; hideUnk.checked = false; hideKnown.checked = false; cat = "";
+    q.value = "";
+    stFilter = "";
+    hideUnk.checked = false;
+    hideKnown.checked = false;
+    cat = "";
+    syncStatUI();
     chips.forEach(function (c) { c.classList.toggle("on", c.dataset.cat === ""); });
     setMode("theme");
   }
+
+  function openModal(wid) {
+    var tr = rows[wid];
+    if (!tr) return;
+    activeEntryId = "w" + wid;
+    var img = tr.querySelector("td.g img");
+    var mCell = tr.querySelector("td.m");
+    var enCell = tr.querySelector("td.en");
+    var noCell = tr.querySelector("td.no");
+    var st = tr.dataset.st || "已确认";
+
+    modalId.textContent = "#" + (noCell ? noCell.textContent : wid) + " · " + (rowCat[wid] || "词典");
+    if (img) {
+      modalImg.src = img.src;
+      modalImg.alt = img.alt || "";
+    }
+    modalMeaning.innerHTML = mCell ? mCell.innerHTML : "";
+    modalMeta.innerHTML = "";
+    var sEn = document.createElement("span");
+    sEn.textContent = "原名: " + (enCell ? enCell.textContent : "");
+    var sSt = document.createElement("span");
+    sSt.textContent = "状态: " + st;
+    modalMeta.appendChild(sEn);
+    modalMeta.appendChild(sSt);
+
+    var rads = wordRads[wid] || [];
+    modalRadList.innerHTML = "";
+    if (rads.length) {
+      modalRadsWrap.hidden = false;
+      rads.forEach(function (rIdx) {
+        var r = RAD[rIdx];
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "modal-rad-btn";
+        var ri = document.createElement("img");
+        setGlyph(ri, rIdx, 0.36);
+        ri.alt = r[0];
+        var label = document.createElement("span");
+        label.textContent = r[0] + " (" + r[3].length + ")";
+        btn.appendChild(ri);
+        btn.appendChild(label);
+        btn.addEventListener("click", function () {
+          closeModal();
+          setMode("rad");
+          pick(rIdx, true);
+        });
+        modalRadList.appendChild(btn);
+      });
+    } else {
+      modalRadsWrap.hidden = true;
+    }
+
+    copyEntryLink.textContent = "复制词条定位链接";
+    modal.hidden = false;
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeModal() {
+    modal.hidden = true;
+    document.body.style.overflow = "";
+  }
+
+  document.getElementById("modalClose").addEventListener("click", closeModal);
+  modal.addEventListener("click", function (ev) {
+    if (ev.target === modal) closeModal();
+  });
+  copyEntryLink.addEventListener("click", function () {
+    var url = location.origin + location.pathname + "#" + activeEntryId;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(function () {
+        copyEntryLink.textContent = "已复制定位链接 ✓";
+      }, function () {
+        location.hash = activeEntryId;
+        copyEntryLink.textContent = "已定位至地址栏";
+      });
+    } else {
+      location.hash = activeEntryId;
+      copyEntryLink.textContent = "已定位至地址栏";
+    }
+  });
+
+  // 点击词条行/卡片弹出检视窗
+  document.querySelector("main").addEventListener("click", function (ev) {
+    var tr = ev.target.closest && ev.target.closest("tbody tr");
+    if (!tr || !tr.dataset.wid) return;
+    openModal(tr.dataset.wid);
+  });
 
   chips.forEach(function (c) {
     c.addEventListener("click", function () {
@@ -355,14 +1478,50 @@ var RADIMG = {};
       apply();
     });
   });
+
+  statBtns.forEach(function (b) {
+    b.addEventListener("click", function () {
+      var f = b.dataset.stFilter;
+      stFilter = (stFilter === f && f !== "") ? "" : f;
+      if (stFilter) {
+        hideKnown.checked = false;
+        hideUnk.checked = false;
+      }
+      syncStatUI();
+      apply();
+    });
+  });
+
   modeBtns.forEach(function (b) {
     b.addEventListener("click", function () { if (b.dataset.mode !== mode) setMode(b.dataset.mode); });
   });
+  viewBtns.forEach(function (b) {
+    b.addEventListener("click", function () { setView(b.dataset.view); });
+  });
+
   document.getElementById("rup").addEventListener("click", function () { grid.scrollIntoView({ block: "start" }); });
+  document.getElementById("resetAllBtn").addEventListener("click", reset);
+  clearQ.addEventListener("click", function () { q.value = ""; q.focus(); apply(); });
   q.addEventListener("input", apply);
-  hideUnk.addEventListener("change", apply);
-  hideKnown.addEventListener("change", apply);
-  // 点击字形链接跳转时，目标被筛掉就先清空筛选
+  hideUnk.addEventListener("change", function () { if (hideUnk.checked && stFilter === "待确认") { stFilter = ""; syncStatUI(); } apply(); });
+  hideKnown.addEventListener("change", function () { if (hideKnown.checked && stFilter === "已确认") { stFilter = ""; syncStatUI(); } apply(); });
+
+  // 键盘快捷键：/ 聚焦搜索，Esc 关闭弹窗
+  document.addEventListener("keydown", function (ev) {
+    if (ev.key === "Escape" && !modal.hidden) {
+      closeModal();
+      return;
+    }
+    if (ev.key === "/" && !ev.ctrlKey && !ev.metaKey && !ev.altKey) {
+      var tag = (ev.target && ev.target.tagName) || "";
+      if (tag !== "INPUT" && tag !== "TEXTAREA") {
+        ev.preventDefault();
+        q.focus();
+      }
+    }
+  });
+
+  // 点击种族总结内联字形跳转时，目标被筛掉就先清空筛选
   document.addEventListener("click", function (ev) {
     var a = ev.target.closest && ev.target.closest("a.ig");
     if (!a) return;
@@ -370,6 +1529,15 @@ var RADIMG = {};
     if (target && target.offsetParent === null) reset();
   });
 
+  window.addEventListener("scroll", function () {
+    backTop.classList.toggle("show", window.scrollY > 560);
+  }, { passive: true });
+  backTop.addEventListener("click", function () {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+
+  var savedView = load("view");
+  setView(savedView === "list" ? "list" : "cards");
   var savedRad = load("rad");
   RAD.forEach(function (r, i) { if (r[1] === savedRad) rad = i; });
   if (load("mode") === "rad") setMode("rad"); else apply();
