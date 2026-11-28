@@ -1,0 +1,624 @@
+/* 茵臣九华黄精 · 视觉精修、性能减负与交互闭环样式 */
+:root {
+  --ui-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+}
+
+/* ── 1. 性能减负：静态化微纹理层，消除 400% 视口全屏每秒 6 次 SVG 噪声重绘 ── */
+.grain {
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  opacity: 0.042;
+  animation: none !important;
+  will-change: auto;
+  transform: translateZ(0);
+}
+
+/* ── 2. 修复顶栏吸顶遮挡 & 锚点安全滚动距离 ── */
+section[id],
+footer[id] {
+  scroll-margin-top: 24px;
+}
+
+.header.is-footer-hide {
+  transform: translateY(-112%) !important;
+  pointer-events: none;
+}
+
+.join__inner {
+  padding-top: calc(var(--header-h) + 8vh);
+}
+
+.footer {
+  padding-top: clamp(92px, 12vh, 140px);
+}
+
+/* 首屏底部柔和过渡，避免与第二屏接缝显露细线 */
+.hero::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 76px;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(243, 238, 227, 0) 0%, rgba(243, 238, 227, 0.72) 100%);
+}
+
+/* ── 3. 通透玻璃细金光标：悬停放大不再遮挡按钮/标题文字 ── */
+.cursor__ring {
+  border-color: rgba(169, 131, 74, 0.65);
+}
+
+.cursor.is-link .cursor__ring,
+.cursor.is-view .cursor__ring,
+.cursor.is-drag .cursor__ring {
+  width: 56px;
+  height: 56px;
+  margin: -28px 0 0 -28px;
+  background: rgba(243, 238, 227, 0.14);
+  border: 1.5px solid var(--gold);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+  box-shadow: 0 8px 24px -10px rgba(0, 0, 0, 0.25);
+}
+
+.cursor.is-link .cursor__icon,
+.cursor.is-view .cursor__icon,
+.cursor.is-drag .cursor__icon {
+  width: 18px;
+  height: 18px;
+  color: var(--gold);
+}
+
+.cursor.is-link .cursor__dot,
+.cursor.is-view .cursor__dot,
+.cursor.is-drag .cursor__dot {
+  opacity: 0;
+}
+
+body[data-theme="red"] .cursor.is-link .cursor__ring,
+body[data-theme="red"] .cursor.is-view .cursor__ring,
+body[data-theme="dark"] .cursor.is-link .cursor__ring,
+body[data-theme="dark"] .cursor.is-view .cursor__ring {
+  background: rgba(255, 243, 220, 0.12);
+  border-color: var(--gold-hi);
+}
+
+body[data-theme="red"] .cursor .cursor__icon,
+body[data-theme="dark"] .cursor .cursor__icon {
+  color: var(--gold-hi);
+}
+
+/* ── 4. 产品中心三张系列卡片对称美学精修 ── */
+.series__item {
+  border-radius: 6px;
+  box-shadow: inset 0 0 0 1px rgba(243, 230, 200, 0.22);
+}
+
+.series__item:first-child {
+  box-shadow: inset 0 0 0 1px rgba(42, 29, 18, 0.16);
+}
+
+.series__item::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 44%;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(20, 12, 6, 0) 0%, rgba(20, 12, 6, 0.68) 100%);
+  opacity: 0.78;
+  transition: opacity 0.55s var(--ease);
+}
+
+.series__item:first-child::after {
+  background: linear-gradient(180deg, rgba(183, 163, 125, 0) 0%, rgba(44, 30, 17, 0.74) 100%);
+}
+
+.series__item:hover::after {
+  opacity: 0.96;
+}
+
+.series__name {
+  z-index: 2;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.18);
+}
+
+.series__item:first-child .series__name {
+  color: #26180d;
+  text-shadow: 0 2px 14px rgba(243, 238, 227, 0.85);
+}
+
+.series__note {
+  z-index: 2;
+  color: #f6ecda;
+  opacity: 0.82;
+  transform: translateY(4px);
+  padding-right: 48px;
+}
+
+.series__note::after {
+  content: "↗";
+  position: absolute;
+  right: 0;
+  bottom: 2px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(246, 236, 218, 0.42);
+  display: grid;
+  place-items: center;
+  font-family: var(--ui-sans);
+  font-size: 14px;
+  letter-spacing: 0;
+  color: #f6ecda;
+  transition: background-color 0.35s var(--ease), color 0.35s var(--ease), transform 0.35s var(--ease);
+}
+
+.series__item:hover .series__note::after {
+  background: #f6ecda;
+  color: #24160b;
+  transform: translate(2px, -2px);
+}
+
+/* ── 5. 招商加盟手册按钮态 ── */
+.join__book {
+  border: 1px solid rgba(255, 238, 205, 0.45);
+  border-radius: 999px;
+  padding: 0.32em 0.92em 0.32em 0.78em;
+  background: rgba(120, 0, 0, 0.24);
+  transition: background-color 0.45s var(--ease), color 0.45s var(--ease), border-color 0.45s var(--ease), transform 0.35s var(--ease);
+}
+
+.join__book:hover {
+  background: rgba(255, 243, 220, 0.18);
+  border-color: #fff3dc;
+  transform: translateY(-2px);
+}
+
+/* ── 6. 品牌动态精修：悬停左侧细金导条 ── */
+.news a {
+  padding-left: 14px;
+  padding-right: 10px;
+}
+
+.news a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 22%;
+  bottom: 22%;
+  width: 2.5px;
+  border-radius: 2px;
+  background: var(--gold-hi);
+  transform: scaleY(0);
+  transition: transform 0.45s var(--ease);
+}
+
+.news a:hover::after,
+.news a:focus-visible::after {
+  transform: scaleY(1);
+}
+
+/* ── 7. 九华道地 · 基地小笺与快捷点位切换 ── */
+.origin__panel {
+  padding-bottom: 56px;
+}
+
+.origin__panel .label {
+  margin-bottom: 18px;
+}
+
+.origin__heading {
+  margin-bottom: 18px;
+}
+
+.origin__note-box {
+  margin-top: 16px;
+  padding: 13px 16px;
+  border-radius: 10px;
+  background: rgba(246, 238, 221, 0.66);
+  border: 1px solid rgba(90, 70, 50, 0.22);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  font-family: var(--ui-sans);
+  box-shadow: 0 12px 28px -18px rgba(42, 26, 14, 0.35);
+}
+
+.origin__pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 11px;
+}
+
+.origin__pill {
+  font-family: var(--ui-sans);
+  font-size: 12px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(90, 70, 50, 0.28);
+  background: rgba(255, 252, 245, 0.55);
+  color: #4b3928;
+  transition: background-color 0.22s, color 0.22s, border-color 0.22s;
+}
+
+.origin__pill:hover {
+  border-color: #7b1e22;
+  color: #7b1e22;
+}
+
+.origin__pill.is-on {
+  background: #7b1e22;
+  border-color: #7b1e22;
+  color: #fdf4e2;
+}
+
+.origin__note-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 5px;
+}
+
+.origin__note-head strong {
+  font-size: 14.5px;
+  color: #24170c;
+  font-weight: 700;
+}
+
+.origin__note-head span {
+  font-size: 11.5px;
+  color: #7b1e22;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.origin__note-desc {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.65;
+  color: #544332;
+}
+
+/* ── 8. 页脚克制返回主站栏 ── */
+.footer__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.footer__portal {
+  font-family: var(--ui-sans);
+  font-size: 12.5px;
+  letter-spacing: 0.08em;
+  color: rgba(239, 227, 204, 0.68);
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(233, 220, 196, 0.2);
+  background: rgba(255, 255, 255, 0.02);
+  transition: color 0.25s, border-color 0.25s, background-color 0.25s;
+}
+
+.footer__portal:hover {
+  color: var(--gold-hi);
+  border-color: rgba(230, 200, 143, 0.52);
+  background: rgba(230, 200, 143, 0.08);
+}
+
+/* ── 9. 东方宣纸 / 暗金详情抽屉弹窗与三码商城弹窗 ── */
+.yc-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 140;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(14, 9, 5, 0.72);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0s linear 0.3s;
+  font-family: var(--ui-sans);
+}
+
+.yc-modal.is-open {
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+.yc-modal__panel {
+  position: relative;
+  width: 100%;
+  max-width: 680px;
+  max-height: min(86vh, 760px);
+  overflow-y: auto;
+  border-radius: 16px;
+  background: linear-gradient(180deg, #faf5ea 0%, #f3ead8 100%);
+  color: #1f1711;
+  border: 1px solid rgba(169, 131, 74, 0.35);
+  box-shadow: 0 32px 72px -18px rgba(0, 0, 0, 0.65);
+  transform: translateY(16px) scale(0.97);
+  transition: transform 0.36s var(--ease);
+}
+
+.yc-modal.is-open .yc-modal__panel {
+  transform: none;
+}
+
+.yc-modal__panel::before {
+  content: "";
+  display: block;
+  height: 4px;
+  background: linear-gradient(90deg, #b8191e, #d7141a 45%, #c59b57 100%);
+}
+
+.yc-modal__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 22px 26px 16px;
+  border-bottom: 1px solid rgba(42, 26, 14, 0.11);
+}
+
+.yc-modal__eyebrow {
+  display: inline-block;
+  font-size: 11.5px;
+  letter-spacing: 0.16em;
+  color: #9e753c;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.yc-modal__title {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: #1d150f;
+}
+
+.yc-modal__close {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(42, 26, 14, 0.18);
+  background: rgba(255, 255, 255, 0.65);
+  color: #3b2d20;
+  font-size: 20px;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.yc-modal__close:hover {
+  background: #c42525;
+  border-color: #c42525;
+  color: #fff;
+}
+
+.yc-modal__body {
+  padding: 20px 26px 26px;
+  font-size: 14.5px;
+  line-height: 1.8;
+  color: #46382b;
+}
+
+.yc-modal__body p {
+  margin: 0 0 12px;
+}
+
+.yc-modal__hero {
+  display: grid;
+  grid-template-columns: 188px 1fr;
+  gap: 20px;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.yc-modal__thumb {
+  border-radius: 10px;
+  overflow: hidden;
+  background: #23180f;
+  padding: 10px;
+  aspect-ratio: 4 / 4.2;
+  display: grid;
+  place-items: center;
+}
+
+.yc-modal__thumb img {
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.yc-modal__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 10px 0 12px;
+}
+
+.yc-modal__tag {
+  font-size: 12px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(169, 131, 74, 0.14);
+  border: 1px solid rgba(169, 131, 74, 0.32);
+  color: #7c5925;
+  font-weight: 600;
+}
+
+.yc-modal__list {
+  margin: 12px 0 16px;
+  padding: 14px 16px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.56);
+  border: 1px solid rgba(42, 26, 14, 0.1);
+}
+
+.yc-modal__list li {
+  position: relative;
+  padding-left: 16px;
+  margin: 6px 0;
+  font-size: 14px;
+}
+
+.yc-modal__list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.68em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #c42525;
+}
+
+/* 三码商城网格 */
+.yc-mall-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 10px 0 18px;
+}
+
+.yc-mall-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 16px 12px 14px;
+  border-radius: 12px;
+  background: #fffdf8;
+  border: 1px solid rgba(42, 26, 14, 0.12);
+  box-shadow: 0 8px 20px -14px rgba(42, 26, 14, 0.35);
+  transition: transform 0.22s ease, border-color 0.22s ease;
+}
+
+.yc-mall-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(196, 37, 37, 0.45);
+}
+
+.yc-mall-card img {
+  width: 124px;
+  height: 124px;
+  object-fit: contain;
+  image-rendering: pixelated;
+  margin-bottom: 12px;
+}
+
+.yc-mall-card strong {
+  display: block;
+  font-size: 15px;
+  color: #1f1711;
+  margin-bottom: 3px;
+}
+
+.yc-mall-card span {
+  display: block;
+  font-size: 12px;
+  color: #7c6d5f;
+}
+
+.yc-modal__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(42, 26, 14, 0.1);
+}
+
+.yc-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s, transform 0.2s;
+}
+
+.yc-btn--primary {
+  background: #c42525;
+  color: #fff;
+  border: 1px solid #c42525;
+}
+
+.yc-btn--primary:hover {
+  background: #a51c1c;
+  transform: translateY(-1px);
+}
+
+.yc-btn--ghost {
+  background: rgba(255, 255, 255, 0.72);
+  color: #36271a;
+  border: 1px solid rgba(42, 26, 14, 0.22);
+}
+
+.yc-btn--ghost:hover {
+  border-color: #9e753c;
+  color: #7c5925;
+}
+
+@media (max-width: 767px) {
+  .series__note {
+    padding-right: 42px;
+  }
+  .yc-modal {
+    padding: 12px;
+  }
+  .yc-modal__head {
+    padding: 18px 18px 14px;
+  }
+  .yc-modal__body {
+    padding: 16px 18px 20px;
+  }
+  .yc-modal__title {
+    font-size: 19px;
+  }
+  .yc-modal__hero {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .yc-modal__thumb {
+    max-width: 180px;
+    margin: 0 auto;
+  }
+  .yc-mall-grid {
+    grid-template-columns: 1fr;
+  }
+  .yc-mall-card {
+    flex-direction: row;
+    text-align: left;
+    gap: 14px;
+    padding: 12px 14px;
+  }
+  .yc-mall-card img {
+    width: 82px;
+    height: 82px;
+    margin-bottom: 0;
+    flex: none;
+  }
+  .footer__bar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+}
