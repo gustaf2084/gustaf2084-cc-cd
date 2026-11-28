@@ -89,7 +89,7 @@
     align-items: center;
     justify-content: space-between;
     gap: 16px;
-    padding: 18px 0 16px;
+    padding: 22px 0 18px;
     border-bottom: 1px solid var(--border);
   }
 
@@ -100,7 +100,7 @@
     color: var(--ink);
     text-decoration: none;
     font-family: var(--mono);
-    font-size: 13.5px;
+    font-size: 14px;
     letter-spacing: 0.04em;
   }
 
@@ -112,133 +112,14 @@
     box-shadow: 0 0 0 4px rgba(231, 200, 141, 0.16), 0 0 14px rgba(231, 200, 141, 0.55);
   }
 
-  .topbar-meta {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    font-family: var(--mono);
-    font-size: 11.5px;
-    letter-spacing: 0.12em;
-    color: var(--ink-3);
-    text-transform: uppercase;
-  }
-
-  .meta-pill {
-    padding: 4px 10px;
-    border-radius: 999px;
-    border: 1px solid var(--border);
-    background: rgba(255, 255, 255, 0.02);
-    color: var(--gold);
-  }
-
-  /* ── 策展头区 ── */
-  .hero {
-    display: grid;
-    grid-template-columns: 1.35fr 0.65fr;
-    align-items: end;
-    gap: 28px;
-    padding: 26px 0 22px;
-  }
-
-  .eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    font-family: var(--mono);
-    font-size: 11px;
-    letter-spacing: 0.2em;
-    color: var(--gold);
-    text-transform: uppercase;
-    margin-bottom: 10px;
-  }
-
-  .eyebrow::before {
-    content: "";
-    width: 24px;
-    height: 1px;
-    background: linear-gradient(90deg, var(--gold), transparent);
-  }
-
-  .hero h1 {
-    margin: 0;
-    font-family: var(--serif);
-    font-size: clamp(30px, 3.8vw, 44px);
-    font-weight: 600;
-    line-height: 1.18;
-    letter-spacing: 0.02em;
-    color: var(--ink);
-  }
-
-  .hero h1 span {
-    color: var(--gold);
-  }
-
-  .hero-desc {
-    margin: 10px 0 0;
-    max-width: 580px;
-    font-size: 14.5px;
-    line-height: 1.68;
-    color: var(--ink-2);
-  }
-
-  .hero-aside {
-    justify-self: end;
-    text-align: right;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    padding-bottom: 4px;
-  }
-
-  .aside-stat {
-    display: inline-flex;
-    align-items: baseline;
-    justify-content: flex-end;
-    gap: 8px;
-    font-family: var(--mono);
-  }
-
-  .aside-stat strong {
-    font-size: 32px;
-    font-weight: 500;
-    color: var(--ink);
-    letter-spacing: -0.04em;
-    line-height: 1;
-  }
-
-  .aside-stat span {
-    font-size: 12px;
-    color: var(--ink-3);
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-  }
-
-  .kbd-hint {
-    font-family: var(--mono);
-    font-size: 11.5px;
-    color: var(--ink-3);
-    display: inline-flex;
-    align-items: center;
-    justify-content: flex-end;
-    gap: 5px;
-  }
-
-  .kbd-hint kbd {
-    font-family: inherit;
-    font-size: 11px;
-    padding: 1px 6px;
-    border-radius: 5px;
-    border: 1px solid var(--border-strong);
-    background: rgba(255, 255, 255, 0.03);
-    color: var(--ink-2);
-  }
-
   /* ── Bento 策展网格 ── */
   .bento {
+    flex: 1;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-content: center;
     gap: 18px;
-    padding-bottom: 28px;
+    padding: 24px 0;
   }
 
   .work-card {
@@ -319,7 +200,7 @@
   .stage {
     position: relative;
     z-index: 1;
-    height: 148px;
+    height: 158px;
     border-radius: var(--radius-lg);
     overflow: hidden;
     border: 1px solid rgba(255, 255, 255, 0.07);
@@ -554,41 +435,21 @@
 
   /* ── 响应式适配 ── */
   @media (max-width: 900px) {
-    .hero {
-      grid-template-columns: 1fr;
-      gap: 20px;
-      padding: 36px 0 30px;
-    }
-    .hero-aside {
-      justify-self: start;
-      text-align: left;
-      flex-direction: row;
-      align-items: center;
-      gap: 18px;
-    }
-    .kbd-hint { display: none; }
     .bento {
       grid-template-columns: 1fr;
+      align-content: start;
       gap: 16px;
+      padding: 24px 0 32px;
     }
   }
 
   @media (max-width: 560px) {
     .shell { padding: 0 18px; }
     .topbar { padding: 18px 0 16px; }
-    .topbar-meta .meta-text { display: none; }
-    .hero { padding: 28px 0 24px; }
-    .hero h1 { font-size: 30px; }
-    .hero-desc { font-size: 14px; }
     .work-card { padding: 14px; border-radius: 18px; }
     .stage { height: 158px; margin-bottom: 14px; }
     .card-title { font-size: 18px; }
-    .footer {
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 8px;
-      padding: 18px 0 24px;
-    }
+    .footer { padding: 18px 0 24px; }
   }
 </style>
 </head>
@@ -602,28 +463,7 @@
         <span class="domain-dot" aria-hidden="true"></span>
         <span>gustaf2084.cc.cd</span>
       </a>
-      <div class="topbar-meta">
-        <span class="meta-text">PERSONAL ARCHIVE</span>
-        <span class="meta-pill">04 PAGES</span>
-      </div>
     </header>
-
-    <section class="hero">
-      <div>
-        <div class="eyebrow">CURATED INDEX · 2026</div>
-        <h1>一方站台，<span>四处风景</span></h1>
-        <p class="hero-desc">
-          收纳于 gustaf2084.cc.cd 的四个独立专题页面——从温暖的群聊 AI 伙伴、九华山道地风物官网，到七腕海洋文明的异星译表与深空净水实验台。
-        </p>
-      </div>
-      <div class="hero-aside">
-        <div class="aside-stat">
-          <strong>04</strong>
-          <span>专题网页</span>
-        </div>
-        <div class="kbd-hint">按 <kbd>1</kbd>–<kbd>4</kbd> 快速直达</div>
-      </div>
-    </section>
 
     <main class="bento" aria-label="子站点列表">
       <!-- 01 咕咕唧唧 -->
@@ -865,11 +705,8 @@
 
     <footer class="footer">
       <div class="footer-left">
-        <span>GUSTAF2084.CC.CD</span>
-        <span class="footer-sep" aria-hidden="true"></span>
-        <span>STATIC PAGES INDEX</span>
+        <span>gustaf2084.cc.cd</span>
       </div>
-      <div>四个独立专题 · 各自完整保留风格与功能</div>
     </footer>
   </div>
 
