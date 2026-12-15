@@ -451,9 +451,45 @@
     .card-title { font-size: 18px; }
     .footer { padding: 18px 0 24px; }
   }
+
+  /* ── 碧蓝航线立绘轮换背景（100 张，点背景换一张） ── */
+  .bg-rotator { position: fixed; inset: 0; z-index: 0; overflow: hidden; background: var(--bg); }
+  .bg-rotator img {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: cover; object-position: center 18%;
+    opacity: 0; transition: opacity 1.2s ease;
+    filter: brightness(0.52) saturate(1.05);
+  }
+  .bg-rotator img.on { opacity: 1; }
+  .bg-rotator::after {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(11,10,9,.55), rgba(11,10,9,.25) 40%, rgba(11,10,9,.72));
+  }
+  .ambient, .grid-overlay { z-index: 0; }
+  .shell { z-index: 1; }
+  .work-card { background: linear-gradient(180deg, rgba(255,255,255,.045), rgba(255,255,255,.015)), rgba(23,21,18,.78); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+  body { cursor: pointer; }
+  .work-card, .domain-mark { cursor: pointer; }
+  .bg-tag {
+    position: fixed; left: 16px; bottom: 16px; z-index: 2;
+    font-size: 13px; color: var(--ink-2); letter-spacing: .02em;
+    background: rgba(11,10,9,.55); border: 1px solid var(--border);
+    padding: 6px 12px; border-radius: 999px; backdrop-filter: blur(8px);
+    pointer-events: none; max-width: 70vw; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .bg-next {
+    position: fixed; right: 16px; bottom: 16px; z-index: 2;
+    font: inherit; font-size: 13px; color: var(--ink);
+    background: rgba(11,10,9,.55); border: 1px solid var(--border-strong);
+    padding: 7px 14px; border-radius: 999px; cursor: pointer; backdrop-filter: blur(8px);
+  }
+  .bg-next:hover { border-color: var(--gold); color: var(--gold); }
 </style>
 </head>
 <body>
+    <div class="bg-rotator" aria-hidden="true"><img alt=""><img alt=""></div>
+  <div class="bg-tag" id="bgTag">看板娘背景 · 加载中…</div>
+  <button class="bg-next" id="bgNext" type="button" title="换一张背景（也可以直接点背景）">换一张 ⟳</button>
   <div class="ambient" aria-hidden="true"></div>
   <div class="grid-overlay" aria-hidden="true"></div>
 
@@ -736,6 +772,50 @@
           window.location.href = target.getAttribute('href');
         }
       });
+    })();
+  </script>
+
+  <script>
+    /* 100 张立绘轮换背景（碧蓝/妮姬/棕色尘埃2）：点背景/按钮换一张，15 秒自动轮换 */
+    (function () {
+      var BG = [{"n": "碧蓝航线 · 伊14立绘", "u": "https://patchwiki.biligame.com/images/blhx/a/a9/1y2fyn15p2m6bpj77oce099at7pxclr.jpg"}, {"n": "碧蓝航线 · Z15立绘", "u": "https://patchwiki.biligame.com/images/blhx/8/8e/hfbnr0wnvertud0xitxvyvq8m1c8xwx.jpg"}, {"n": "碧蓝航线 · Z47立绘", "u": "https://patchwiki.biligame.com/images/blhx/7/7d/gue8flyfpo4o7pi51xu3qcbb4bvmxsk.jpg"}, {"n": "妮姬 · 尼夫", "u": "https://patchwiki.biligame.com/images/nikke/thumb/7/73/rx648etih61q2lb8l665wn5v80i3jqv.png/1200px-C193_00.png"}, {"n": "棕色尘埃2 · Costume 020701", "u": "https://static.wikitide.net/browndust2wiki/thumb/d/d5/Costume_020701.png/1200px-Costume_020701.png"}, {"n": "碧蓝航线 · 鹦鹉螺立绘", "u": "https://patchwiki.biligame.com/images/blhx/6/61/q4axrr5u6l62r6iirgfqn3fjp6o22b2.jpg"}, {"n": "棕色尘埃2 · Costume 061003", "u": "https://static.wikitide.net/browndust2wiki/thumb/7/7c/Costume_061003.png/1200px-Costume_061003.png"}, {"n": "妮姬 · 米卡：雪地伙伴", "u": "https://patchwiki.biligame.com/images/nikke/7/7e/lqoh4docjkpjhan3qu6q2flomy2neeu.png"}, {"n": "碧蓝航线 · 射水鱼换装2", "u": "https://patchwiki.biligame.com/images/blhx/d/d8/s13z8dmlvyia0slzbiyy45515uygd4e.jpg"}, {"n": "碧蓝航线 · 曾克海军上将立绘", "u": "https://patchwiki.biligame.com/images/blhx/f/f1/4mdsg5c6sk9vov4kva9btfq05nhhgnc.jpg"}, {"n": "妮姬 · 迪赛尔", "u": "https://patchwiki.biligame.com/images/nikke/a/ab/o7avs7rf025unn45w6c4docmfrhngpa.png"}, {"n": "妮姬 · 豺狼", "u": "https://patchwiki.biligame.com/images/nikke/1/1e/1sqlp2w708duyzlho8mbos8dqzwr1pb.png"}, {"n": "棕色尘埃2 · Costume 020901", "u": "https://static.wikitide.net/browndust2wiki/thumb/f/fa/Costume_020901.png/1200px-Costume_020901.png"}, {"n": "碧蓝航线 · Z16立绘", "u": "https://patchwiki.biligame.com/images/blhx/a/a4/6xl55pgw5qi5yxi9y9zjb47wm94jc93.jpg"}, {"n": "碧蓝航线 · 塞瓦斯托波尔立绘", "u": "https://patchwiki.biligame.com/images/blhx/1/18/fgf75vs3fvvrfn7lc6gxnzji5y543jj.jpg"}, {"n": "碧蓝航线 · 半人马立绘", "u": "https://patchwiki.biligame.com/images/blhx/1/16/6xt16h5dxlun44of04sm992rln3zagj.jpg"}, {"n": "妮姬 · 帕瓦", "u": "https://patchwiki.biligame.com/images/nikke/thumb/e/ed/0n8izaerbnnao3e9tairpghr3k7sg96.png/1200px-C801_00.png"}, {"n": "碧蓝航线 · 朴茨茅斯冒险号立绘", "u": "https://patchwiki.biligame.com/images/blhx/9/9f/p4hp6wmlpr8mqwi7u8j03n6wauqctyg.jpg"}, {"n": "棕色尘埃2 · Costume 004302", "u": "https://static.wikitide.net/browndust2wiki/thumb/0/07/Costume_004302.png/1200px-Costume_004302.png"}, {"n": "碧蓝航线 · 小武藏立绘", "u": "https://patchwiki.biligame.com/images/blhx/0/03/pimx8g1ipmaaxcf9xwjcygj8c98uf3k.jpg"}, {"n": "棕色尘埃2 · Costume 020301", "u": "https://static.wikitide.net/browndust2wiki/thumb/8/83/Costume_020301.png/1200px-Costume_020301.png"}, {"n": "碧蓝航线 · 利托里奥换装3", "u": "https://patchwiki.biligame.com/images/blhx/5/5f/3gf1qkfot290j7q1dv9w247z3lr5nxa.jpg"}, {"n": "碧蓝航线 · 皇家橡树立绘", "u": "https://patchwiki.biligame.com/images/blhx/3/3a/834w97qwdl8kgdh6qopl4vpvbsowc15.jpg"}, {"n": "碧蓝航线 · U-2501立绘", "u": "https://patchwiki.biligame.com/images/blhx/0/02/ggdqguwvrxz2nlg6wfxofl9gfst17sr.jpg"}, {"n": "棕色尘埃2 · Costume 002403", "u": "https://static.wikitide.net/browndust2wiki/7/75/Costume_002403.png"}, {"n": "棕色尘埃2 · Costume 020102", "u": "https://static.wikitide.net/browndust2wiki/thumb/6/61/Costume_020102.png/1200px-Costume_020102.png"}, {"n": "碧蓝航线 · 北安普敦II换装2", "u": "https://patchwiki.biligame.com/images/blhx/6/6d/gz3frwzlnxvz1vp0ynmjue4xezj4xp0.jpg"}, {"n": "妮姬 · 红莲：暗影", "u": "https://patchwiki.biligame.com/images/nikke/thumb/3/3f/6x5kn665665r15qi9bna1am7adbzjxy.png/1200px-C325_00.png"}, {"n": "妮姬 · 诺薇儿", "u": "https://patchwiki.biligame.com/images/nikke/thumb/d/da/8lywhtkvwbbjpzceekilomv566vtufb.png/1200px-C212_02.png"}, {"n": "棕色尘埃2 · Costume 021301", "u": "https://static.wikitide.net/browndust2wiki/thumb/e/ec/Costume_021301.png/1200px-Costume_021301.png"}, {"n": "棕色尘埃2 · Costume 020101", "u": "https://static.wikitide.net/browndust2wiki/thumb/0/04/Costume_020101.png/1200px-Costume_020101.png"}, {"n": "碧蓝航线 · U-1206立绘", "u": "https://patchwiki.biligame.com/images/blhx/f/f0/t7kzmm341oclnv0uv9w9kn0hyp2ktfh.jpg"}, {"n": "妮姬 · 波莉", "u": "https://patchwiki.biligame.com/images/nikke/e/ec/754gjbtk13ljjvul4xjleua968a6q2p.png"}, {"n": "妮姬 · 尼恩", "u": "https://patchwiki.biligame.com/images/nikke/1/18/j0di5waiwlplld468zsb1sdf6wf4skf.png"}, {"n": "碧蓝航线 · 千代田立绘", "u": "https://patchwiki.biligame.com/images/blhx/2/20/kfr9fzixyn0otu7cbxrjvfs7pjqtxsi.jpg"}, {"n": "碧蓝航线 · U-81换装2", "u": "https://patchwiki.biligame.com/images/blhx/0/01/qoesbzp3ha7192vn9qfc9pb3zfls8k6.jpg"}, {"n": "碧蓝航线 · U-73换装2", "u": "https://patchwiki.biligame.com/images/blhx/c/c6/tgtlvu45i5nu6nalct10cv0mxq55xhd.jpg"}, {"n": "妮姬 · 姬野", "u": "https://patchwiki.biligame.com/images/nikke/thumb/4/4c/8qv89jm1y4vetur227138vda68zpxd2.png/1200px-C802_00.png"}, {"n": "棕色尘埃2 · Costume 020601", "u": "https://static.wikitide.net/browndust2wiki/thumb/b/bc/Costume_020601.png/1200px-Costume_020601.png"}, {"n": "妮姬 · 杨", "u": "https://patchwiki.biligame.com/images/nikke/thumb/e/e0/58gbv3g0qpcghcbz5qd6xzxmqt6insx.png/1200px-C201_01.png"}, {"n": "妮姬 · 拉毗", "u": "https://patchwiki.biligame.com/images/nikke/thumb/f/f0/0jg4oupp7j8zgxvd0czurm202rmxtbc.png/1200px-C010_01.png"}, {"n": "碧蓝航线 · 乌戈里诺·维瓦尔迪立绘", "u": "https://patchwiki.biligame.com/images/blhx/e/ec/87vgk8u1k52p50rdnduf5b6bvfpfukq.jpg"}, {"n": "碧蓝航线 · 冈依沙瓦号换装2", "u": "https://patchwiki.biligame.com/images/blhx/6/65/55qurhkltjxtoawzqayckkccb9knd2x.jpg"}, {"n": "妮姬 · 托比", "u": "https://patchwiki.biligame.com/images/nikke/thumb/2/2b/9p1mecgvwzft0lyd7j8u9ets1fr34bg.png/1200px-C192_00.png"}, {"n": "碧蓝航线 · 伏波立绘", "u": "https://patchwiki.biligame.com/images/blhx/2/2d/05okymsy7b95plgrm3s3g43jl7ehx1b.jpg"}, {"n": "妮姬 · 罗珊娜", "u": "https://patchwiki.biligame.com/images/nikke/e/eb/o8uur870fnhrz9jhpa7gf4kbq34tnav.png"}, {"n": "碧蓝航线 · 伊25换装2", "u": "https://patchwiki.biligame.com/images/blhx/3/37/ckadb94lh4r3rg2fbd9cfe798cd6hkv.jpg"}, {"n": "妮姬 · 小红帽", "u": "https://patchwiki.biligame.com/images/nikke/4/43/du97lh0apd0giad2v3oaqiyrx1hyk05.png"}, {"n": "棕色尘埃2 · Costume 020201", "u": "https://static.wikitide.net/browndust2wiki/thumb/2/25/Costume_020201.png/1200px-Costume_020201.png"}, {"n": "碧蓝航线 · 七省立绘", "u": "https://patchwiki.biligame.com/images/blhx/6/64/2tpdeatb5snh4crn3ibkitb6e9hqm7m.jpg"}, {"n": "碧蓝航线 · 小可畏立绘", "u": "https://patchwiki.biligame.com/images/blhx/1/12/foo09q2etra96ortj9c3mhemjcphaob.jpg"}, {"n": "棕色尘埃2 · Costume 020801", "u": "https://static.wikitide.net/browndust2wiki/thumb/5/50/Costume_020801.png/1200px-Costume_020801.png"}, {"n": "碧蓝航线 · 华甲换装2", "u": "https://patchwiki.biligame.com/images/blhx/1/19/d6y7cpdydn1cgh5rml50hzfczj6ccjo.jpg"}, {"n": "棕色尘埃2 · Costume 004201", "u": "https://static.wikitide.net/browndust2wiki/9/90/Costume_004201.png"}, {"n": "棕色尘埃2 · Costume 021201", "u": "https://static.wikitide.net/browndust2wiki/thumb/d/d9/Costume_021201.png/1200px-Costume_021201.png"}, {"n": "棕色尘埃2 · Costume 004202", "u": "https://static.wikitide.net/browndust2wiki/8/8a/Costume_004202.png"}, {"n": "棕色尘埃2 · Costume 061306", "u": "https://static.wikitide.net/browndust2wiki/thumb/4/4c/Costume_061306.png/1200px-Costume_061306.png"}, {"n": "妮姬 · 布丽德", "u": "https://patchwiki.biligame.com/images/nikke/thumb/a/a9/ci4807mw3va570g6ox3njc43nndcwzh.png/1200px-C070_01.png"}, {"n": "碧蓝航线 · 博尔扎诺换装3", "u": "https://patchwiki.biligame.com/images/blhx/9/99/1pvm96dw3niguahs9za5l1iqk1ehcwx.jpg"}, {"n": "碧蓝航线 · 图林根立绘", "u": "https://patchwiki.biligame.com/images/blhx/d/db/12kdegwmy9ca58csrcq6a6dlh17nhdk.jpg"}, {"n": "妮姬 · 鲁德米拉：冬日之主", "u": "https://patchwiki.biligame.com/images/nikke/thumb/9/9d/0ldilb0yf31x10ufq8x5w7fdhi698hp.png/1200px-C329_00.png"}, {"n": "妮姬 · 帕斯卡", "u": "https://patchwiki.biligame.com/images/nikke/thumb/e/ec/bgdme0eml6w4sxsrz166st0x3rrsqkv.png/1200px-C812_00.png"}, {"n": "碧蓝航线 · 华盛顿换装2", "u": "https://patchwiki.biligame.com/images/blhx/7/7e/jw4lkvt98kh2ayz0ybp7299cys6go2v.jpg"}, {"n": "棕色尘埃2 · Costume 067203", "u": "https://static.wikitide.net/browndust2wiki/thumb/9/9b/Costume_067203.png/1200px-Costume_067203.png"}, {"n": "妮姬 · 麦斯威尔", "u": "https://patchwiki.biligame.com/images/nikke/thumb/7/70/eus9i3dpm7bo2pegtle9lh8gj1lm3kv.png/1200px-C102_01.png"}, {"n": "妮姬 · 莱昂纳", "u": "https://patchwiki.biligame.com/images/nikke/thumb/f/f0/spngojc81xmlkaprtxzx09s9ibabgiw.png/1200px-C382_00.png"}, {"n": "妮姬 · 桃乐丝", "u": "https://patchwiki.biligame.com/images/nikke/thumb/0/0f/2x98k4ewngc1zixyl5ojj2vtsuhz8c4.png/1200px-C233_01.png"}, {"n": "棕色尘埃2 · Costume 067803 alt", "u": "https://static.wikitide.net/browndust2wiki/4/4e/Costume_067803_alt.png"}, {"n": "棕色尘埃2 · Costume 003502", "u": "https://static.wikitide.net/browndust2wiki/thumb/e/ef/Costume_003502.png/1200px-Costume_003502.png"}, {"n": "碧蓝航线 · 卡萨布兰卡立绘", "u": "https://patchwiki.biligame.com/images/blhx/a/ac/ggv4mhh6bdma63mbwkyebabi8hqrlpj.jpg"}, {"n": "棕色尘埃2 · Costume 020401", "u": "https://static.wikitide.net/browndust2wiki/thumb/7/7b/Costume_020401.png/1200px-Costume_020401.png"}, {"n": "碧蓝航线 · 珍珠号立绘", "u": "https://patchwiki.biligame.com/images/blhx/3/33/n7xfyd5j0yytnrrdc27jc4cu3uxl8r7.jpg"}, {"n": "碧蓝航线 · 安妮女王复仇号立绘", "u": "https://patchwiki.biligame.com/images/blhx/e/e9/6ra3jz15i9tdymsphauw4h9dalsef3a.jpg"}, {"n": "棕色尘埃2 · Costume 066907", "u": "https://static.wikitide.net/browndust2wiki/thumb/9/90/Costume_066907.png/1200px-Costume_066907.png"}, {"n": "碧蓝航线 · 凉波立绘", "u": "https://patchwiki.biligame.com/images/blhx/1/1b/dic8x41by7j7ab336hzplhrp4ax4rgq.jpg"}, {"n": "棕色尘埃2 · Costume 021101", "u": "https://static.wikitide.net/browndust2wiki/thumb/0/02/Costume_021101.png/1200px-Costume_021101.png"}, {"n": "棕色尘埃2 · Costume 021001", "u": "https://static.wikitide.net/browndust2wiki/0/08/Costume_021001.png"}, {"n": "妮姬 · 樱花", "u": "https://patchwiki.biligame.com/images/nikke/e/e5/a13or3d2sd9ynq8o2q4yr39wceprizi.png"}, {"n": "妮姬 · 露菲：冬日购物狂", "u": "https://patchwiki.biligame.com/images/nikke/thumb/6/6d/6rar5wle9h4mtqktjb9ub52uvy2xqbf.png/1200px-C203_00.png"}, {"n": "碧蓝航线 · Z13立绘", "u": "https://patchwiki.biligame.com/images/blhx/4/48/sha5o857gaijl8xbp1nc3uwe8ar13y5.jpg"}, {"n": "棕色尘埃2 · Costume 060804", "u": "https://static.wikitide.net/browndust2wiki/thumb/4/47/Costume_060804.png/1200px-Costume_060804.png"}, {"n": "碧蓝航线 · U-37立绘", "u": "https://patchwiki.biligame.com/images/blhx/6/65/o3d5fl8ksboqrp67mbvu4m523oc4rc1.jpg"}, {"n": "碧蓝航线 · 伊卡洛斯换装3", "u": "https://patchwiki.biligame.com/images/blhx/9/93/d41i0ptpriwaac84gqi08nbhbhb5l1a.jpg"}, {"n": "碧蓝航线 · Z46换装4", "u": "https://patchwiki.biligame.com/images/blhx/c/cc/5ny640i2zbgdferw8heegmwwdxj5g04.jpg"}, {"n": "碧蓝航线 · Z24换装2", "u": "https://patchwiki.biligame.com/images/blhx/2/24/thn5hqm6g1jhl63mll2rdzi22o7quwf.jpg"}, {"n": "棕色尘埃2 · Costume 020501", "u": "https://static.wikitide.net/browndust2wiki/d/dd/Costume_020501.png"}, {"n": "妮姬 · 吉尔提", "u": "https://patchwiki.biligame.com/images/nikke/6/68/fvsa8l4jbpb22qsb46a6xhox3kw2vy0.png"}, {"n": "妮姬 · 毒蛇", "u": "https://patchwiki.biligame.com/images/nikke/thumb/4/47/394v2epfgumkhm03uyz86mpw5ra3fdv.png/1200px-C112_01.png"}, {"n": "棕色尘埃2 · Costume 061399", "u": "https://static.wikitide.net/browndust2wiki/8/8c/Costume_061399.png"}, {"n": "碧蓝航线 · Z35换装3", "u": "https://patchwiki.biligame.com/images/blhx/9/97/q5b4zq2lfah5vhbacirm09albtfbwy6.jpg"}, {"n": "棕色尘埃2 · Costume 004301", "u": "https://static.wikitide.net/browndust2wiki/1/17/Costume_004301.png"}, {"n": "棕色尘埃2 · Costume 020001", "u": "https://static.wikitide.net/browndust2wiki/thumb/4/4e/Costume_020001.png/1200px-Costume_020001.png"}, {"n": "妮姬 · 梅登", "u": "https://patchwiki.biligame.com/images/nikke/thumb/7/7f/haqhmqi9cjzi7q13mevik4lcak0mpdk.png/1200px-C181_01.png"}, {"n": "碧蓝航线 · 博加特里立绘", "u": "https://patchwiki.biligame.com/images/blhx/6/64/isdlqty6ccfu2z7p6tf52gax20wblzg.jpg"}, {"n": "棕色尘埃2 · Costume 020002", "u": "https://static.wikitide.net/browndust2wiki/thumb/c/c1/Costume_020002.png/1200px-Costume_020002.png"}, {"n": "碧蓝航线 · 休斯敦II立绘", "u": "https://patchwiki.biligame.com/images/blhx/2/2a/hyo438ryzl45oh1h1qs6zahgjvwk3dn.jpg"}, {"n": "棕色尘埃2 · Costume 067801", "u": "https://static.wikitide.net/browndust2wiki/thumb/6/6c/Costume_067801.png/1200px-Costume_067801.png"}, {"n": "碧蓝航线 · U-556换装2", "u": "https://patchwiki.biligame.com/images/blhx/6/6b/oemmouv4544x7unstxm6zfyy094zjhb.jpg"}, {"n": "碧蓝航线 · 努比亚人立绘", "u": "https://patchwiki.biligame.com/images/blhx/5/5c/oepdwqdxajrqm1xnxx94jar4cnr9p57.jpg"}, {"n": "妮姬 · 艾玛", "u": "https://patchwiki.biligame.com/images/nikke/thumb/3/31/ee0dqbm19ptus7focwsuhujnnysc9p1.png/1200px-C090_01.png"}];
+      var imgs = document.querySelectorAll('.bg-rotator img');
+      var tag = document.getElementById('bgTag');
+      var order = BG.map(function (_, i) { return i; });
+      for (var i = order.length - 1; i > 0; i--) {
+        var j = Math.floor(Math.random() * (i + 1));
+        var t = order[i]; order[i] = order[j]; order[j] = t;
+      }
+      var pos = -1, front = 0, timer = null, fails = 0;
+      function preload(idx) { var im = new Image(); im.src = BG[order[idx]].u; }
+      function show(nextPos) {
+        pos = ((nextPos % order.length) + order.length) % order.length;
+        var item = BG[order[pos]];
+        var back = imgs[1 - front];
+        var done = false;
+        back.onload = function () {
+          if (done) return; done = true; fails = 0;
+          back.classList.add('on'); imgs[front].classList.remove('on');
+          front = 1 - front;
+          tag.textContent = '✦ ' + item.n + ' · ' + (pos + 1) + '/' + BG.length + ' · 点背景换一张';
+          preload((pos + 1) % order.length);
+        };
+        back.onerror = function () {
+          if (done) return; done = true;
+          if (++fails < BG.length) show(pos + 1);
+          else tag.textContent = '背景图加载失败，点「换一张」重试';
+        };
+        back.src = item.u;
+        if (back.complete && back.naturalWidth) back.onload();
+      }
+      function restart() { clearInterval(timer); timer = setInterval(function () { show(pos + 1); }, 15000); }
+      function next() { show(pos + 1); restart(); }
+      document.getElementById('bgNext').addEventListener('click', function (e) { e.stopPropagation(); next(); });
+      document.addEventListener('click', function (e) {
+        if (e.target.closest('a, button')) return;
+        next();
+      });
+      show(0); restart();
     })();
   </script>
 </body>
