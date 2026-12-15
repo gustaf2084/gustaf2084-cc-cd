@@ -477,19 +477,33 @@
     padding: 6px 12px; border-radius: 999px; backdrop-filter: blur(8px);
     pointer-events: none; max-width: 70vw; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
-  .bg-next {
+  .bg-controls {
     position: fixed; right: 16px; bottom: 16px; z-index: 2;
+    display: flex; gap: 8px;
+  }
+  .bg-next, .bg-hide {
     font: inherit; font-size: 13px; color: var(--ink);
     background: rgba(11,10,9,.55); border: 1px solid var(--border-strong);
     padding: 7px 14px; border-radius: 999px; cursor: pointer; backdrop-filter: blur(8px);
   }
-  .bg-next:hover { border-color: var(--gold); color: var(--gold); }
+  .bg-next:hover, .bg-hide:hover { border-color: var(--gold); color: var(--gold); }
+  /* 隐藏面板：只看背景图 */
+  .shell, .ambient, .grid-overlay { transition: opacity .45s ease; }
+  body.panel-hidden .shell,
+  body.panel-hidden .ambient,
+  body.panel-hidden .grid-overlay { opacity: 0; pointer-events: none; }
+  body.panel-hidden .bg-rotator img { filter: brightness(0.92) saturate(1.05); }
+  body.panel-hidden .bg-rotator::after { opacity: 0; }
+  .bg-rotator::after { transition: opacity .45s ease; }
 </style>
 </head>
 <body>
     <div class="bg-rotator" aria-hidden="true"><img alt=""><img alt=""></div>
   <div class="bg-tag" id="bgTag">看板娘背景 · 加载中…</div>
-  <button class="bg-next" id="bgNext" type="button" title="换一张背景（也可以直接点背景）">换一张 ⟳</button>
+  <div class="bg-controls">
+    <button class="bg-hide" id="bgHide" type="button" title="隐去导航面板，只看背景图">隐藏面板</button>
+    <button class="bg-next" id="bgNext" type="button" title="换一张背景（也可以直接点背景）">换一张 ⟳</button>
+  </div>
   <div class="ambient" aria-hidden="true"></div>
   <div class="grid-overlay" aria-hidden="true"></div>
 
@@ -811,6 +825,13 @@
       function restart() { clearInterval(timer); timer = setInterval(function () { show(pos + 1); }, 15000); }
       function next() { show(pos + 1); restart(); }
       document.getElementById('bgNext').addEventListener('click', function (e) { e.stopPropagation(); next(); });
+      var hideBtn = document.getElementById('bgHide');
+      hideBtn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        var hidden = document.body.classList.toggle('panel-hidden');
+        hideBtn.textContent = hidden ? '显示面板' : '隐藏面板';
+        hideBtn.title = hidden ? '恢复导航面板' : '隐去导航面板，只看背景图';
+      });
       document.addEventListener('click', function (e) {
         if (e.target.closest('a, button')) return;
         next();
